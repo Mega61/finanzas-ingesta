@@ -176,9 +176,10 @@ class TestRuteo:
 class TestAyuda:
     def test_todo_comando_esta_descrito(self, entorno):
         """La ayuda se arma de DESCRIPCIONES. Si alguien agrega un comando y no
-        lo describe, nadie lo va a usar nunca."""
+        lo describe, nadie lo va a usar nunca. Desde diciembre de 2026 Juan ve
+        cuatro; el resto esta en OCULTOS a proposito, no por olvido."""
         bot, *_ = entorno
-        descritos = {c for c, _ in bot.DESCRIPCIONES}
+        descritos = {c for c, _ in bot.DESCRIPCIONES} | set(bot.OCULTOS)
         # /start no se describe: no se escribe, lo manda Telegram al abrir.
         assert set(bot.COMANDOS) - descritos == {'/start'}
 
@@ -186,6 +187,26 @@ class TestAyuda:
         bot, *_ = entorno
         descritos = {c for c, _ in bot.DESCRIPCIONES}
         assert descritos <= set(bot.COMANDOS)
+        assert {c for c, _ in bot.MENU_DE_SIEMPRE} <= set(bot.COMANDOS)
+
+    def test_juan_ve_cuatro_comandos(self, entorno):
+        bot, *_ = entorno
+        assert [c for c, _ in bot.DESCRIPCIONES] == [
+            '/mes',
+            '/puedo',
+            '/planes',
+            '/pendientes',
+        ]
+        for oculto in ('/tablero', '/hoy', '/resumen', '/productos'):
+            assert oculto not in bot.AYUDA
+            assert oculto in bot.COMANDOS, 'oculto no es borrado: sigue andando'
+
+    def test_el_menu_de_siempre_no_cambia(self, entorno):
+        """El menu por defecto es el mismo para todos los chats: el de los
+        demas se queda como estaba."""
+        bot, *_ = entorno
+        assert len(bot.MENU_DE_SIEMPRE) == 15
+        assert bot.MENU_DE_SIEMPRE[0][0] == '/pendientes'
 
     def test_la_ayuda_los_menciona_todos(self, entorno):
         bot, *_ = entorno

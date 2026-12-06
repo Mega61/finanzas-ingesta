@@ -125,7 +125,10 @@ def test_mercado_es_de_juan(cx, enviados):
 
 def _sin_firefly(monkeypatch):
     x = disponible.calcular(HOY, [], [], 0)
-    monkeypatch.setattr(bot.disponible, 'leer', lambda cx=None: x)
+    # /hoy lee lo libre con los planes del mes y el aporte (mes.disponible_de).
+    monkeypatch.setattr(
+        bot.mes_juan, 'disponible_de', lambda alm, uid, hoy=None, cx=None: (None, x)
+    )
     monkeypatch.setattr(bot.db, 'resumen', lambda cx, uid: [])
 
 

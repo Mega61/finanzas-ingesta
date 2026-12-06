@@ -793,6 +793,23 @@ class TestMenosMensajes:
             bot.preguntar_pendientes(alm.cx)
         assert len(tg.enviados) == bot.TOPE_DIARIO
 
+    def test_juan_en_calma_no_frena_las_de_ella(self, mundo):
+        """Desde diciembre de 2026 a Juan no se le pregunta suelto (sus
+        transferencias sin identificar van el domingo). A Mariana todo le
+        sigue llegando igual."""
+        alm, tg, _ff, _act, juan, ella = mundo
+        self._varias(alm, ella, 2)
+        _alerta(alm, juan, 'j1', instrumento='5868', fecha=date(2026, 9, 1))
+        bot.preguntar_pendientes(alm.cx, excepto={juan})
+        chats = [chat for chat, *_ in tg.enviados]
+        assert chats == [ELLA, ELLA]
+
+    def test_la_ayuda_de_ella_es_la_de_siempre(self, mundo):
+        alm, tg, *_ = mundo
+        _texto(alm, '/ayuda', chat=ELLA)
+        assert tg.ultimo()[1] == bot_libros.AYUDA
+        assert '/mes' not in tg.ultimo()[1]
+
     def test_de_noche_no_pregunta(self, mundo, monkeypatch):
         alm, _tg, *_rest, ella = mundo
         self._varias(alm, ella, 2)

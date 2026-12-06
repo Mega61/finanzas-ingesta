@@ -329,6 +329,13 @@ def actualizar_split(
 # lista de cuentas, cada una con su `current_amount`.
 
 
+def saldo_al(cuenta_id: str, dia: str, conexion: Conexion | None = None) -> float:
+    """El saldo de una cuenta al final de ese dia ('YYYY-MM-DD'). Es como se
+    sabe cuanto debia una tarjeta el dia del corte: lo del extracto."""
+    a = call('GET', f'/api/v1/accounts/{cuenta_id}?date={dia}', conexion=conexion)
+    return float(a['data']['attributes'].get('current_balance') or 0)
+
+
 def alcancias(conexion: Conexion | None = None) -> list[dict[str, Any]]:
     return get_all('/api/v1/piggy-banks', conexion=conexion)
 

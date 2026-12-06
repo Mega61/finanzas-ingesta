@@ -32,7 +32,7 @@ from finanzas.adaptadores import db, firefly, telegram
 from finanzas.aplicacion import conciliador, libros, plan_firefly, por_factura
 from finanzas.aplicacion import plan as plan_caja
 from finanzas.dominio import dinero, fechas
-from finanzas.entrada import bot, bot_libros, demonio
+from finanzas.entrada import avisos, bot, bot_libros, demonio
 
 # Cada cuanto se revisa el correo.
 INTERVALO_MIN = int(config.get('INGESTA_INTERVALO_MIN', '15'))
@@ -98,16 +98,26 @@ def _sincronizar_plan(cx, u):
         log('plan', f'ERROR ({u["nombre"]}): {ex}')
 
 
-def _contar_por_factura(cx, c):
+def _en_calma(cx):
+    """Los usuarios a los que el bot no les escribe por cada cosa: Juan, si
+    MODO_JUAN no dice «antes». Lo de las demas personas sigue igual."""
+    if not bot.juan_en_calma():
+        return set()
+    u = avisos.juan(db.almacen(cx))
+    return {u['id']} if u else set()
+
+
+def _contar_por_factura(cx, c, callar=False):
     """Le dice a quien compro que su compra cambio de categoria por la
-    factura. Sin botones: si no es, se corrige como cualquier otra."""
+    factura. Sin botones: si no es, se corrige como cualquier otra. A Juan en
+    calma no: queda en el log y en Firefly."""
     plata = dinero.formatear(abs(c['valor']), 'COP')
     log(
         'factura',
         f'#{c["pendiente_id"]} {plata} {c["contraparte"]}: '
         f'{c["antes"]} -> {c["categoria"]} ({c["razon"]})',
     )
-    if not EN_SERIO:
+    if not EN_SERIO or callar:
         return
     u = next((x for x in db.almacen(cx).usuarios() if x['id'] == c['usuario_id']), None)
     if not u or not u['telegram_chat_id']:
@@ -131,8 +141,10 @@ def pasada(cx, uid):
     if nuevos:
         demonio.paso_procesar(cx, uid)
     conteo = demonio.paso_publicar(cx, en_serio=EN_SERIO) or {}
-    # lo que no se supo clasificar se pregunta de una
-    mandadas = bot.preguntar_pendientes(cx)
+    # Lo que no se supo clasificar se pregunta de una, menos a Juan: a el le
+    # llegan juntas el domingo (ver entrada/avisos.py).
+    calma = _en_calma(cx)
+    mandadas = bot.preguntar_pendientes(cx, excepto=calma)
     # Las transferencias de clientas que esperaban a la Caja: si ya
     # aparecieron, se enlazan. Va DESPUES de preguntar y aislada: habla con el
     # puente de Actual, y un puente lento o caido tumbaba la pasada entera
@@ -147,16 +159,17 @@ def pasada(cx, uid):
     # Con la factura a la mano, la compra que la regla mando a Mercado y era
     # un almuerzo o un mecato se corrige, y se cuenta.
     for c in por_factura.revisar(cx, dry_run=not EN_SERIO):
-        _contar_por_factura(cx, c)
+        _contar_por_factura(cx, c, callar=c['usuario_id'] in calma)
     # Y la de Farmatodo que es de todo un poco no se adivina: se pregunta.
-    for m in por_factura.mezclas_por_preguntar(cx):
+    # Las facturas son de Juan; con el en calma, ni esa ni los productos.
+    for m in [] if calma else por_factura.mezclas_por_preguntar(cx):
         if not EN_SERIO:
             continue
         try:
             bot.preguntar_mezcla(cx, m)
         except Exception as ex:  # una pregunta que falla no tumba la pasada
             log('factura', f'no pude preguntar #{m["pendiente"]["id"]}: {ex}')
-    productos = bot.preguntar_productos(cx)
+    productos = 0 if calma else bot.preguntar_productos(cx)
     if nuevos or conteo or mandadas or productos:
         log(
             'ingesta',
@@ -197,9 +210,14 @@ def hilo_ingesta(uid):
             ahora = fechas.ahora()
             if proximo_resumen and ahora >= proximo_resumen:
                 # A cada persona, el suyo. Antes solo Juan lo recibia, y con
-                # los numeros de todos.
+                # los numeros de todos. Juan en calma ya no: su resumen es el
+                # del domingo. El plan se le sincroniza igual.
+                calma = _en_calma(cx)
                 for u in db.almacen(cx).usuarios():
                     if not u['telegram_chat_id']:
+                        continue
+                    if u['id'] in calma:
+                        _sincronizar_plan(cx, u)
                         continue
                     try:
                         bot.cmd_resumen(cx, u['telegram_chat_id'])
@@ -211,13 +229,23 @@ def hilo_ingesta(uid):
 
             if proxima_manana and ahora >= proxima_manana:
                 chat = config.get('TELEGRAM_CHAT_ID_JUAN')
-                if chat:
+                # El /hoy de las 8 era de Juan; en calma lo reemplaza /mes.
+                if chat and not bot.juan_en_calma():
                     try:
                         bot.cmd_hoy(cx, chat)
                         log('hoy', 'mandado')
                     except Exception as ex:
                         log('hoy', f'ERROR: {type(ex).__name__}: {ex}')
                 proxima_manana = _proxima_hora(HORA_MANANA)
+
+            # Los avisos de Juan: la VISA, la Rappi, la quincena, fin de mes,
+            # el domingo y las alertas de presupuesto. Aislados: un Firefly
+            # lento no puede tumbar la conciliacion ni el dashboard.
+            try:
+                for k in avisos.de_juan(cx):
+                    log('avisos', f'mandado {k}')
+            except Exception as ex:
+                log('avisos', f'ERROR: {type(ex).__name__}: {ex}')
 
             if proxima_concil and ahora >= proxima_concil:
                 try:
@@ -312,8 +340,14 @@ def _proxima_hora(hhmm):
 def hilo_bot():
     cx = db.conectar()
     try:
+        # El menu por defecto es el de siempre (lo ven los demas chats); el de
+        # Juan, solo sus cuatro comandos.
         with contextlib.suppress(Exception):
-            telegram.poner_comandos(list(bot.DESCRIPCIONES))
+            telegram.poner_comandos(list(bot.MENU_DE_SIEMPRE))
+        chat_juan = config.get('TELEGRAM_CHAT_ID_JUAN')
+        if chat_juan and bot.juan_en_calma():
+            with contextlib.suppress(Exception):
+                telegram.poner_comandos(list(bot.DESCRIPCIONES), chat=chat_juan)
         log('bot', f'escuchando como @{telegram.yo().get("username")}')
         while not _parar.is_set():
             try:

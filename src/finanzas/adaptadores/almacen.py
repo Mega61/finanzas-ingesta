@@ -1086,6 +1086,93 @@ class Almacen:
         )
         self.cx.commit()
 
+    # ------------------------------------------- compras planeadas y avisos
+
+    def compras_planeadas(
+        self, usuario_id: int, con_hechas: bool = True
+    ) -> list[sqlite3.Row]:
+        """Las compras que esa persona planeo: las del mes mas cercano
+        primero, las sin mes al final."""
+        return self.cx.execute(
+            """SELECT * FROM compras_planeadas
+               WHERE usuario_id = ? AND (? OR hecha = 0)
+               ORDER BY mes IS NULL, mes, hecha, id""",
+            (usuario_id, 1 if con_hechas else 0),
+        ).fetchall()
+
+    def compra_planeada(self, compra_id: int) -> sqlite3.Row | None:
+        return self.cx.execute(
+            'SELECT * FROM compras_planeadas WHERE id = ?', (compra_id,)
+        ).fetchone()
+
+    def guardar_compra_planeada(
+        self,
+        usuario_id: int,
+        nombre: str,
+        precio: float,
+        mes: str | None,
+        presupuesto: str,
+    ) -> int:
+        cur = self.cx.execute(
+            """INSERT INTO compras_planeadas
+                   (usuario_id, nombre, precio, mes, presupuesto)
+               VALUES (?, ?, ?, ?, ?)""",
+            (usuario_id, nombre, precio, mes, presupuesto),
+        )
+        self.cx.commit()
+        return int(cur.lastrowid)
+
+    def marcar_compra_hecha(self, compra_id: int) -> None:
+        self.cx.execute(
+            """UPDATE compras_planeadas SET hecha = 1, hecha_en = datetime('now')
+               WHERE id = ?""",
+            (compra_id,),
+        )
+        self.cx.commit()
+
+    def aviso_enviado(self, usuario_id: int, clave: str) -> bool:
+        return (
+            self.cx.execute(
+                'SELECT 1 FROM avisos_enviados WHERE usuario_id = ? AND clave = ?',
+                (usuario_id, clave),
+            ).fetchone()
+            is not None
+        )
+
+    def marcar_aviso(self, usuario_id: int, clave: str) -> None:
+        self.cx.execute(
+            'INSERT OR IGNORE INTO avisos_enviados (usuario_id, clave) VALUES (?, ?)',
+            (usuario_id, clave),
+        )
+        self.cx.commit()
+
+    def avisos_con_prefijo(self, usuario_id: int, prefijo: str) -> set[str]:
+        return {
+            r[0]
+            for r in self.cx.execute(
+                'SELECT clave FROM avisos_enviados WHERE usuario_id = ? AND clave LIKE ?',
+                (usuario_id, prefijo + '%'),
+            )
+        }
+
+    def sin_identificar(
+        self, usuario_id: int, tipos: tuple[str, ...], limite: int = 20
+    ) -> list[sqlite3.Row]:
+        """Lo que el bot no supo de quien es: transferencias y QR a cuentas
+        que no conoce, con la pregunta de categoria abierta. Es lo unico que
+        se le pregunta a Juan; lo demas ya entro a Firefly con su mejor
+        adivinanza."""
+        marcas_e = ', '.join('?' for _ in ESTADOS_ABIERTOS)
+        marcas_t = ', '.join('?' for _ in tipos)
+        return self.cx.execute(
+            f"""SELECT p.*, u.telegram_chat_id, u.nombre AS usuario
+                FROM pendientes p JOIN usuarios u ON u.id = p.usuario_id
+                WHERE p.usuario_id = ? AND p.pregunta = 'categoria'
+                  AND p.estado IN ({marcas_e}) AND p.tipo IN ({marcas_t})
+                ORDER BY p.fecha DESC, p.id DESC LIMIT ?""",
+            (usuario_id, *ESTADOS_ABIERTOS, *tipos, limite),
+        ).fetchall()
+
     # ------------------------------- la conversacion sobre un movimiento
 
     def agregar_turno(self, pendiente_id: int, rol: str, texto_: str) -> None:

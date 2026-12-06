@@ -24,6 +24,7 @@ from finanzas.aplicacion import (
     catalogo,
     categorias,
     clasificador,
+    compras,
     disponible,
     interprete,
     libros,
@@ -41,6 +42,7 @@ from finanzas.aplicacion import (
     tablero,
     taxonomia,
 )
+from finanzas.aplicacion import mes as mes_juan
 from finanzas.aplicacion import plan as plan_caja
 from finanzas.dominio import dinero as _dinero
 from finanzas.dominio import fechas, intencion
@@ -138,7 +140,7 @@ def sugerir_categorias(cx, usuario_id, p, todas=None):
 # ---------------------------------------------------------------- preguntar
 
 
-def preguntar_pendientes(cx, limite=MAX_PREGUNTAS, pedido=False):
+def preguntar_pendientes(cx, limite=MAX_PREGUNTAS, pedido=False, excepto=()):
     """Manda las preguntas abiertas, cada una con el Firefly de su persona.
     Devuelve cuantas mando.
 
@@ -147,6 +149,9 @@ def preguntar_pendientes(cx, limite=MAX_PREGUNTAS, pedido=False):
 
     `pedido` es cuando la persona las pidio con /pendientes: ahi no aplican ni
     el silencio de la noche ni el tope del dia.
+
+    `excepto` son los usuarios a los que no se les pregunta solo: a Juan sus
+    transferencias sin identificar le llegan juntas el domingo.
     """
     if not pedido and _es_de_noche():
         return 0
@@ -156,6 +161,8 @@ def preguntar_pendientes(cx, limite=MAX_PREGUNTAS, pedido=False):
     mandadas = 0
     por_persona = {}
     for p in filas:
+        if p['usuario_id'] in excepto:
+            continue
         por_persona.setdefault(p['usuario_id'], []).append(p)
     for uid, todas in por_persona.items():
         suyas = todas
@@ -603,7 +610,25 @@ def _version_texto():
 # ayuda se arma de esta tabla. Antes estaban separados y la ayuda solo
 # mencionaba tres de los siete: /presupuestos y /version existian sin que
 # nadie los supiera. Una prueba verifica que las dos listas coincidan.
+#
+# Desde diciembre de 2026 Juan ve cuatro: con quince no usaba ninguno y el bot
+# se sentia como ruido. Los demas siguen andando (escritos a mano, o desde
+# texto libre), pero no salen en la ayuda ni en su menu: estan en OCULTOS.
 DESCRIPCIONES = (
+    ('/mes', 'el mes: qué entra, qué sale, lo libre de verdad y lo que va a Nu'),
+    ('/puedo', '«/puedo 180000 restaurante»: si te alcanza, y cómo quedas'),
+    (
+        '/planes',
+        'lo que quieres comprar: «/quiero sofá 1,2M marzo» lo agrega, '
+        '«/compre sofá» lo marca',
+    ),
+    ('/pendientes', 'las transferencias que no supe de quién son'),
+)
+
+# El menu de siempre, tal cual, para los chats que no son el de Juan: el menu
+# por defecto de Telegram es uno solo para todos los chats del bot, y a ellos
+# no se les cambia nada.
+MENU_DE_SIEMPRE = (
     ('/pendientes', 'lo que falta por clasificar'),
     ('/resumen', 'cómo vas: presupuestos, caja y lo que viene'),
     ('/tablero', 'lo mismo que /resumen, la imagen con las gráficas'),
@@ -621,15 +646,30 @@ DESCRIPCIONES = (
     ('/ayuda', 'esto'),
 )
 
+# Los que existen y no se anuncian. Una prueba verifica que todo comando este
+# en DESCRIPCIONES o aqui.
+OCULTOS = (
+    *(c for c, _ in MENU_DE_SIEMPRE if c not in {d for d, _ in DESCRIPCIONES}),
+    '/quiero',
+    '/compre',
+)
+
 AYUDA = (
     '<b>Qué hago</b>\n\n'
-    'Leo las alertas de Bancolombia de tu correo, saco los movimientos y los '
-    'meto a Firefly. Cuando no sé qué categoría poner, te pregunto acá.\n\n'
-    'Cada respuesta queda aprendida: un comercio se pregunta <b>una sola vez</b>.'
-    '\n\nTambién me puedes escribir de corrido: «fue la comida de la gata en '
+    'Leo las alertas de Bancolombia de tu correo y las meto a Firefly. Te '
+    'escribo poco: el 2 por la VISA, el 10 por la Rappi, el 15 con la quincena, '
+    'el último día con lo que va a Nu, y el domingo con tu semana.\n\n'
+    'También me puedes escribir de corrido: «fue la comida de la gata en '
     'Tierragro», o preguntarme si me alcanza para algo.\n\n'
     '<b>Comandos</b>\n' + '\n'.join(f'{c} — {d}' for c, d in DESCRIPCIONES)
 )
+
+
+def juan_en_calma():
+    """Si Juan recibe el bot de pocos mensajes (el de diciembre de 2026) o el
+    de antes. MODO_JUAN=antes devuelve las preguntas al momento, el tablero de
+    las 21 y el /hoy de las 8, por si hay que echar atras sin redesplegar."""
+    return str(config.get('MODO_JUAN', 'planes') or 'planes').lower() != 'antes'
 
 
 def _uid(cx, chat):
@@ -2548,6 +2588,9 @@ def _el_toque_es_suyo(cx, t):
     if t.accion in TOQUES_DE_PENDIENTE:
         p = _a(cx).pendiente(t.pid)
         return p is not None and p['usuario_id'] == _uid(cx, t.chat)
+    if t.accion in TOQUES_DE_COMPRA:
+        c = _a(cx).compra_planeada(t.pid)
+        return c is not None and c['usuario_id'] == _uid(cx, t.chat)
     # Los que nombran un id de Firefly ya van contra el Firefly de quien toca
     # (`manejar_update` lo fija): el de otra persona no existe ahi.
     return True
@@ -2573,6 +2616,8 @@ TOQUES_DE_PENDIENTE = {
 }
 # Los del catalogo de productos del super, que es de Juan.
 TOQUES_DE_CATALOGO = {'fg', 'fc', 'fv', 'fp', 'fx'}
+# Los que nombran una compra planeada.
+TOQUES_DE_COMPRA = {'pc'}
 
 
 TOQUES = {
@@ -2646,6 +2691,9 @@ def _cmd_ayuda(_cx, chat, _texto):
 def _cmd_pendientes(cx, chat, _texto):
     """A proposito usa la lista completa: si el usuario lo pide, se le muestra
     aunque ya se le hubiera preguntado hoy."""
+    if _es_juan(cx, chat) and juan_en_calma():
+        cmd_sin_identificar(cx, chat)
+        return
     abiertos = db.pendientes_abiertos(cx, limite=MAX_PREGUNTAS)
     if not abiertos:
         telegram.enviar(chat, 'No tengo nada por preguntarte. ✅')
@@ -2771,7 +2819,8 @@ def cmd_hoy(cx, chat, _texto=''):
     if not _es_juan(cx, chat):
         telegram.enviar(chat, 'Esto todavía es solo de Juan.')
         return
-    texto = disponible.texto_hoy(disponible.leer(cx=cx))
+    _m, d = mes_juan.disponible_de(_a(cx), _uid(cx, chat), cx=cx)
+    texto = disponible.texto_hoy(d)
     try:
         texto += '\n\n' + sobres.texto_bloque(sobres.leer(cx))
     except Exception as ex:
@@ -2824,7 +2873,9 @@ def _cmd_puedo(cx, chat, texto):
             'Dime cuánto y en qué: «/puedo 180000 restaurante», «/puedo 60k steam».',
         )
         return
-    d = disponible.leer(cx=cx)
+    # Con los planes del mes ya apartados y el aporte de Mariana: es lo libre
+    # de verdad, no lo que dice el presupuesto.
+    _m, d = mes_juan.disponible_de(_a(cx), _uid(cx, chat), cx=cx)
     cual = disponible.presupuesto_de(_MONTO.sub(' ', resto))
     if cual is None:
         # Sin saber en que, se dice en donde cabe.
@@ -2840,6 +2891,177 @@ def _cmd_puedo(cx, chat, texto):
     telegram.enviar(
         chat, disponible.texto_puedo(d, disponible.puedo(d, monto, cual), monto)
     )
+
+
+# ------------------------------------------------- el mes y los planes de Juan
+
+# Lo que el bot no sabe de quien es: plata que sale o entra a una cuenta o un
+# QR sin nombre. Lo demas (una compra con tarjeta en un comercio dudoso) entra
+# a Firefly con su mejor adivinanza y no se pregunta.
+TIPOS_SIN_IDENTIFICAR = ('transferencia_salida', 'transferencia_entrada', 'pago_qr')
+MAX_SIN_IDENTIFICAR = 5
+
+
+def sin_identificar(cx, uid, limite=MAX_SIN_IDENTIFICAR):
+    return _a(cx).sin_identificar(uid, TIPOS_SIN_IDENTIFICAR, limite)
+
+
+def cmd_sin_identificar(cx, chat):
+    """/pendientes de Juan: solo las transferencias sin dueño, cada una con
+    sus botones de categoria (un toque y queda)."""
+    uid = _uid(cx, chat)
+    filas = sin_identificar(cx, uid) if uid is not None else []
+    if not filas:
+        telegram.enviar(chat, 'No hay transferencias sin identificar. ✅')
+        return
+    _a(cx).reabrir_preguntas([p['id'] for p in filas])
+    _preguntar_de_siempre(cx, filas)
+    cx.commit()
+
+
+def _solo_juan(cx, chat):
+    if _es_juan(cx, chat):
+        return True
+    telegram.enviar(chat, 'Esto todavía es solo de Juan.')
+    return False
+
+
+def _cmd_mes(cx, chat, _texto=''):
+    if not _solo_juan(cx, chat):
+        return
+    try:
+        x = mes_juan.leer(_a(cx), _uid(cx, chat), cx=cx)
+    except firefly.ApiError as ex:
+        # Sin Firefly no hay mes que mostrar; callarse parece un bot roto.
+        telegram.enviar(chat, f'No pude leer Firefly: {_escapar(str(ex)[:200])}')
+        return
+    telegram.enviar(chat, mes_juan.texto_mes(x))
+
+
+def _planes(cx, chat):
+    """El texto y los botones de /planes. Lo libre y las ideas salen de
+    Firefly; si no responde, la lista igual se muestra."""
+    uid = _uid(cx, chat)
+    hoy = fechas.hoy()
+    lista = compras.de(_a(cx), uid)
+    libres, fondo = None, mes_juan.MODELO['fondo']
+    try:
+        m, d = mes_juan.disponible_de(_a(cx), uid, hoy, cx=cx)
+        libres, fondo = {n: d.libre(n) for n in d.bolsillos}, m.fondo
+    except firefly.ApiError as ex:
+        registro.aviso(f'planes: {ex}')
+    try:
+        ideas = compras.ideas_de_firefly(excluir=(fondo,))
+    except firefly.ApiError:
+        ideas = []
+    return (
+        compras.texto_planes(lista, hoy, libres, ideas),
+        compras.botones_planes(lista, hoy) or None,
+    )
+
+
+def _cmd_planes(cx, chat, _texto=''):
+    if not _solo_juan(cx, chat):
+        return
+    telegram.enviar(chat, *_planes(cx, chat))
+
+
+def _argumento(texto):
+    partes = (texto or '').split(maxsplit=1)
+    return partes[1].strip() if len(partes) > 1 else ''
+
+
+def _cmd_quiero(cx, chat, texto):
+    """«/quiero audifonos 250k enero»: un plan de compra. Si es de este mes,
+    aparta su precio desde ya."""
+    if not _solo_juan(cx, chat):
+        return
+    hoy = fechas.hoy()
+    p = compras.leer_pedido(_argumento(texto), hoy)
+    if p is None:
+        telegram.enviar(
+            chat,
+            'Dime qué y cuánto: «/quiero audífonos 250k», «/quiero sofá 1,2M marzo», '
+            '«/quiero viaje 3M sin mes».',
+        )
+        return
+    uid = _uid(cx, chat)
+    compras.guardar(_a(cx), uid, p)
+    cuando = compras.nombre_del_mes(p.mes).lower() if p.mes else 'sin mes, como idea'
+    lineas = [
+        f'🎯 Anotado: <b>{_escapar(p.nombre)}</b> {_plata_r(p.precio)}, '
+        f'{cuando}, de {p.presupuesto}.'
+    ]
+    if p.mes == compras.mes_de(hoy):
+        try:
+            _m, d = mes_juan.disponible_de(_a(cx), uid, hoy, cx=cx)
+            b = d.bolsillos.get(p.presupuesto)
+            if b is not None and b.libre < 0:
+                lineas.append(
+                    f'⚠️ No cabe: en {p.presupuesto} faltarían {_plata_r(-b.libre)}.'
+                )
+            elif b is not None:
+                lineas.append(
+                    f'Ya lo aparto: en {p.presupuesto} quedan '
+                    f'{_plata_r(d.libre(p.presupuesto))} libres de verdad.'
+                )
+        except firefly.ApiError as ex:
+            registro.aviso(f'quiero: {ex}')
+    telegram.enviar(chat, '\n'.join(lineas))
+
+
+def _plata_r(v):
+    return _dinero.formatear(round(v, -3), 'COP')
+
+
+def _cmd_compre(cx, chat, texto):
+    """«/compre zapatos»: el plan ya se cumplio y deja de apartar. Si el texto
+    nombra varios, se elige con un toque."""
+    if not _solo_juan(cx, chat):
+        return
+    uid = _uid(cx, chat)
+    abiertas = compras.de(_a(cx), uid, con_hechas=False)
+    que = _argumento(texto)
+    hits = compras.buscar(abiertas, que) if que else abiertas
+    if len(hits) == 1 and que:
+        _a(cx).marcar_compra_hecha(hits[0].id)
+        telegram.enviar(
+            chat,
+            f'✅ <b>{_escapar(hits[0].nombre)}</b>: hecho. Ya no lo aparto; el gasto '
+            'lo cuenta Firefly cuando entre.',
+        )
+        return
+    if not hits:
+        telegram.enviar(
+            chat,
+            f'No encuentro «{_escapar(que)}» en tus planes. /planes'
+            if que
+            else 'No tienes planes abiertos. /planes',
+        )
+        return
+    telegram.enviar(
+        chat,
+        '¿Cuál compraste?',
+        [[(f'✅ {c.nombre[:30]}', f'pc:{c.id}:0')] for c in hits[:8]],
+    )
+
+
+def _toque_compra_hecha(t):
+    c = _a(t.cx).compra_planeada(t.pid)
+    if c is None or c['hecha']:
+        t.aviso('ya estaba')
+        return
+    _a(t.cx).marcar_compra_hecha(t.pid)
+    t.aviso(f'{c["nombre"][:40]}: hecho')
+    try:
+        texto, botones = _planes(t.cx, t.chat)
+        telegram.editar(t.chat, t.mid, texto, botones)
+    except Exception as ex:
+        registro.aviso(f'planes: {type(ex).__name__}: {ex}')
+        t.reemplazar(f'✅ <b>{_escapar(c["nombre"])}</b>: hecho.')
+
+
+TOQUES['pc'] = _toque_compra_hecha
 
 
 def _cmd_presupuestos(_cx, chat, _texto):
@@ -2869,6 +3091,10 @@ COMANDOS = {
     '/ultimos': _cmd_ultimos,
     '/listo': _cmd_listo,
     '/productos': _cmd_productos,
+    '/mes': _cmd_mes,
+    '/planes': _cmd_planes,
+    '/quiero': _cmd_quiero,
+    '/compre': _cmd_compre,
 }
 
 

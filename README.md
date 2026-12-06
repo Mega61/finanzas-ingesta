@@ -215,6 +215,37 @@ bank) sobre su cuenta, al día con el saldo, y cada compromiso mensual es una
 factura fija (bill). La primera vez se importa solo desde `PLAN_JSON` o
 `plan.toml`; desde ahí esas dos ya no se leen.
 
+### Lo de Juan: pocos mensajes, solo texto
+
+Desde diciembre de 2026 el chat de Juan tiene cuatro comandos y nada de
+imágenes:
+
+```
+/mes                         qué entra (✓ o ⏳), qué sale y cuándo, lo libre de
+                             verdad por presupuesto, los planes y lo que va a Nu
+/puedo 180000 restaurante    sí o no, ya descontando lo comprometido y los planes
+/planes                      las compras planeadas; «/quiero sofá 1,2M marzo»
+                             agrega, «/compre sofá» o el botón la marca hecha
+/pendientes                  solo las transferencias y QR que no se sabe de quién son
+```
+
+Y solo estos avisos (`entrada/avisos.py`), nunca de 22 a 7: el **2** pagar la
+VISA (el total, no el mínimo), el **10** la Rappicard, el **15** la quincena
+(arriendo, Mastercard, AMEX y cuánto pasar a Nu), el **último día** lo que pasa
+de 2M en Bancolombia se va a Nu, el **domingo** la semana en tres líneas con las
+transferencias sin identificar, y una alerta cuando Vivir, Antojos o
+Imprevistos cruzan el 80% o el 100% de lo libre de verdad (una vez al mes).
+Ya no le llegan el `/hoy` de las 8, el tablero de las 21 ni preguntas sueltas
+por movimiento o por producto; los comandos viejos siguen andando, ocultos.
+
+«Libre de verdad» = tope − gastado − cuentas fijas por pagar − mercado que falta
+para la meta − compras planeadas del mes. Si Esencial no alcanza, lo tapa el
+aporte de Mariana, después Imprevistos, Antojos y Vivir. El modelo de plata
+(sueldos, aporte, prima, tarjetas con corte y pago, colchón de 2M, meta de 25M)
+está en `aplicacion/mes.py` (`MODELO`) y se cambia sin tocar código con
+`MES_JSON` o la llave `mes` del plan. `MODO_JUAN=antes` devuelve todo como era.
+El chat de Mariana no cambia.
+
 ---
 
 ## La conciliación

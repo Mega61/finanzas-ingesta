@@ -23,6 +23,10 @@ CUENTAS = [
 
 
 def _nov(**kw):
+    """Con la regla de noviembre: el hueco de Esencial salia de Antojos y
+    Vivir, nunca de Imprevistos. Desde diciembre el orden es otro (ver
+    test_mes.py), y `calcular` lo recibe para poder decir los dos."""
+    kw.setdefault('cubren', (d.ANTOJOS, d.DIARIO))
     return d.calcular(HOY, ESTADO, CUENTAS, 328_766, meta_mercado=1_200_000, **kw)
 
 
