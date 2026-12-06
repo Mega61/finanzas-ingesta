@@ -8,9 +8,14 @@ despues de apartar lo que ya se sabe que viene:
 1. Las cuentas fijas de Firefly (bills) que vencen antes de fin de mes y no
    se han pagado: el arriendo, EPM.
 2. Lo que falta de mercado para llegar a la meta del mes.
+3. Las compras planeadas de este mes (aplicacion/compras.py), en el
+   presupuesto del que salen: los regalos de diciembre ya tienen nombre.
 
-Si con eso Esencial no alcanza, el hueco sale primero de Antojos y despues de
-Vivir: se come y se paga el arriendo antes que comprar un sofa.
+Si con eso Esencial no alcanza, el hueco lo tapa primero el aporte de Mariana
+(su parte del arriendo y del mercado), despues Imprevistos, despues Antojos y
+al final Vivir: se come y se paga el arriendo antes que comprar un sofa. El
+orden lo acordo Juan el 2026-12-05; en noviembre Imprevistos no se tocaba, y
+`calcular` recibe el orden como argumento para poder decir las dos cosas.
 
 El calculo es puro (`calcular`) para poder probarlo sin Firefly; `leer` trae
 los datos.
@@ -36,8 +41,9 @@ DIARIO = 'Vivir'
 # Se gasta de a pedazos: lo que se quiere y no se necesita.
 ANTOJOS = 'Antojos'
 IMPREVISTOS = 'Imprevistos Esenciales'
-# De donde sale el hueco de Esencial, en ese orden.
-CUBREN_EL_HUECO = (ANTOJOS, DIARIO)
+# De donde sale el hueco de Esencial, en ese orden, despues del aporte.
+CUBREN_EL_HUECO = (IMPREVISTOS, ANTOJOS, DIARIO)
+APORTE = 'aporte de Mariana'
 MERCADO = 'Mercado'
 META_MERCADO = float(config.get('MERCADO_META', '1200000') or 1200000)
 
@@ -78,11 +84,20 @@ class Bolsillo:
     limite: float
     gastado: float
     apartado: float = 0.0  # cuentas fijas y mercado por venir
+    reservado: float = 0.0  # compras planeadas para este mes
     prestado: float = 0.0  # lo que se le da a Esencial
 
     @property
     def libre(self) -> float:
-        return self.limite - self.gastado - self.apartado - self.prestado
+        return (
+            self.limite - self.gastado - self.apartado - self.reservado - self.prestado
+        )
+
+    @property
+    def usado(self) -> float:
+        """Que parte del tope ya tiene dueño (1.0 = todo). Es lo que mira la
+        alerta del 80%: gastado MAS comprometido, no solo gastado."""
+        return (self.limite - self.libre) / self.limite if self.limite else 0.0
 
 
 @dataclass
@@ -94,8 +109,11 @@ class Disponible:
     mercado_gastado: float
     mercado_falta: float
     hueco: float  # lo que a Esencial le falta, antes de cubrirlo
-    sin_cubrir: float  # lo que ni Antojos ni Vivir alcanzaron a cubrir
+    sin_cubrir: float  # lo que ni el aporte ni los otros alcanzaron a cubrir
     notas: list[str] = field(default_factory=list)
+    aporte: float = 0.0  # lo que Mariana pone para Esencial este mes
+    # Quien tapo el hueco y con cuanto, en orden: [('aporte de Mariana', 508612)].
+    cubierto_por: list[tuple[str, float]] = field(default_factory=list)
 
     def libre(self, nombre: str) -> float:
         b = self.bolsillos.get(nombre)
@@ -111,8 +129,13 @@ def calcular(
     cuentas: list[Cuenta],
     mercado_gastado: float,
     meta_mercado: float = META_MERCADO,
+    reservas: dict[str, float] | None = None,
+    aporte: float = 0.0,
+    cubren: tuple[str, ...] = CUBREN_EL_HUECO,
 ) -> Disponible:
-    """`estado` es lo de presupuestos.estado(); `cuentas`, las fijas que faltan."""
+    """`estado` es lo de presupuestos.estado(); `cuentas`, las fijas que faltan;
+    `reservas`, lo que apartan las compras planeadas por presupuesto; `aporte`,
+    lo que Mariana pone este mes para Esencial."""
     bolsillos = {
         e['nombre']: Bolsillo(e['nombre'], float(e['limite']), float(e['gastado']))
         for e in estado
@@ -121,25 +144,48 @@ def calcular(
     for c in cuentas:
         if c.presupuesto in bolsillos:
             bolsillos[c.presupuesto].apartado += c.monto
+    for nombre, monto in (reservas or {}).items():
+        if nombre in bolsillos:
+            bolsillos[nombre].reservado += monto
     mercado_falta = max(meta_mercado - mercado_gastado, 0.0)
     hueco = sin_cubrir = 0.0
+    cubierto: list[tuple[str, float]] = []
     esencial = bolsillos.get(ESENCIAL)
     if esencial:
         esencial.apartado += mercado_falta
         hueco = max(-esencial.libre, 0.0)
         falta = hueco
-        for nombre in CUBREN_EL_HUECO:
+        # El aporte no es un presupuesto de Firefly: es plata que entra para
+        # Esencial, asi que tapa antes que cualquier bolsillo.
+        toma = min(max(aporte, 0.0), falta)
+        if toma:
+            esencial.prestado -= toma
+            falta -= toma
+            cubierto.append((APORTE, toma))
+        for nombre in cubren:
             b = bolsillos.get(nombre)
             if not b or falta <= 0:
                 continue
             toma = min(max(b.libre, 0.0), falta)
+            if not toma:
+                continue
             b.prestado += toma
             esencial.prestado -= toma
             falta -= toma
+            cubierto.append((nombre, toma))
         sin_cubrir = falta
     dias = (_fechas.fin_de_mes(hoy) - hoy).days + 1
     return Disponible(
-        hoy, dias, bolsillos, cuentas, mercado_gastado, mercado_falta, hueco, sin_cubrir
+        hoy,
+        dias,
+        bolsillos,
+        cuentas,
+        mercado_gastado,
+        mercado_falta,
+        hueco,
+        sin_cubrir,
+        aporte=aporte,
+        cubierto_por=cubierto,
     )
 
 
@@ -250,7 +296,12 @@ def _gastos_del_mes(hoy: date) -> list[dict]:
     return salida
 
 
-def leer(hoy: date | None = None, cx=None) -> Disponible:
+def leer(
+    hoy: date | None = None,
+    cx=None,
+    reservas: dict[str, float] | None = None,
+    aporte: float = 0.0,
+) -> Disponible:
     hoy = hoy or _fechas.hoy()
     gastos = _gastos_del_mes(hoy)
     categorias = [
@@ -262,6 +313,8 @@ def leer(hoy: date | None = None, cx=None) -> Disponible:
         presupuestos.estado(hoy),
         _cuentas_por_pagar(hoy, gastos, categorias, cx),
         mercado,
+        reservas=reservas,
+        aporte=aporte,
     )
 
 
@@ -292,10 +345,9 @@ def texto_hoy(d: Disponible) -> str:
             + ', '.join(f'{c.nombre} {_p(c.monto)} ({c.vence.day})' for c in d.cuentas)
         )
     if d.hueco:
+        de_donde = ' y '.join(n for n, _ in d.cubierto_por) or 'ningún lado'
         lineas.append(
-            f'⚠️ {ESENCIAL} no alcanza por {_p(d.hueco)}: ya lo descuento de '
-            + ' y '.join(CUBREN_EL_HUECO)
-            + '.'
+            f'⚠️ {ESENCIAL} no alcanza por {_p(d.hueco)}: ya lo descuento de {de_donde}.'
         )
     if d.sin_cubrir:
         lineas.append(f'🚨 Y aun así faltan {_p(d.sin_cubrir)}: eso sale del ahorro.')
@@ -304,6 +356,19 @@ def texto_hoy(d: Disponible) -> str:
 
 
 def texto_puedo(d: Disponible, r: Respuesta, monto: float) -> str:
+    """Si o no, y como queda el presupuesto. Si hay compras planeadas en el,
+    se dice que ya estan descontadas: si no, «te quedan 950 mil» suena a que
+    los regalos no existen."""
+    b = d.bolsillos.get(r.presupuesto)
+    nota = (
+        f'\n<i>Ya sin los {_p(b.reservado)} de tus planes del mes (/planes).</i>'
+        if b and b.reservado
+        else ''
+    )
+    return _texto_puedo(d, r, monto) + nota
+
+
+def _texto_puedo(d: Disponible, r: Respuesta, monto: float) -> str:
     if r.cabe:
         cola = f'Te quedan {_p(r.queda)} en {r.presupuesto}' + (
             f', <b>{_p(r.por_dia)}</b> al día.' if r.por_dia is not None else '.'

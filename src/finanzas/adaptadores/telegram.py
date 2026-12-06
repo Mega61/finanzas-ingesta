@@ -283,18 +283,23 @@ def borrar_comandos() -> Any:
     return call('deleteMyCommands')
 
 
-def poner_comandos(comandos: list[tuple[str, str]]) -> Any:
+def poner_comandos(
+    comandos: list[tuple[str, str]], chat: str | int | None = None
+) -> Any:
     """El menu que Telegram muestra al escribir «/».
 
     La lista llega de afuera a proposito: aqui habia una copia escrita a mano
     con cuatro de los siete comandos, o sea una tercera lista para
     desincronizarse. El duenio de esa informacion es el bot, no el transporte.
+
+    Con `chat`, el menu es solo para ese chat (scope de Telegram): Juan ve
+    cuatro comandos y los demas chats siguen con el de siempre.
     """
-    return call(
-        'setMyCommands',
-        {
-            'commands': [
-                {'command': c.lstrip('/'), 'description': d[:256]} for c, d in comandos
-            ]
-        },
-    )
+    payload: dict[str, Any] = {
+        'commands': [
+            {'command': c.lstrip('/'), 'description': d[:256]} for c, d in comandos
+        ]
+    }
+    if chat is not None:
+        payload['scope'] = {'type': 'chat', 'chat_id': str(chat)}
+    return call('setMyCommands', payload)

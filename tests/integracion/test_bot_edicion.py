@@ -386,10 +386,12 @@ class TestListo:
         bot.manejar_update(alm.cx, _msg('/listo'))
         assert 'No tengo nada abierto' in tg.todo
 
-    def test_esta_en_la_ayuda(self, entorno):
-        """Un comando que nadie sabe que existe no sirve."""
-        assert '/listo' in bot.AYUDA
-        assert '/ultimos' in bot.AYUDA
+    def test_sigue_andando_aunque_no_se_anuncie(self, entorno):
+        """Desde diciembre de 2026 la ayuda de Juan muestra cuatro comandos;
+        /listo y /ultimos quedan ocultos, pero existen y estan en el menu de
+        los demas chats."""
+        assert {'/listo', '/ultimos'} <= set(bot.OCULTOS) & set(bot.COMANDOS)
+        assert {'/listo', '/ultimos'} <= {c for c, _ in bot.MENU_DE_SIEMPRE}
 
 
 class TestMenuCompleto:

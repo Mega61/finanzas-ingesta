@@ -1,0 +1,130 @@
+"""Los avisos que le llegan a Juan sin pedirlos. Son los unicos.
+
+Antes le llegaban el /hoy a las 8, el tablero a las 21, una pregunta por cada
+movimiento y otra por cada producto del super. Ahora (ver aplicacion/mes.py):
+
+  dia 2       paga la VISA, el total
+  dia 10      el saldo de la Rappicard
+  dia 15      la quincena: que pagar y cuanto pasar a Nu
+  fin de mes  cuanto pasar a Nu
+  domingo     la semana en tres lineas y las transferencias sin identificar
+  y una alerta cuando un presupuesto cruza el 80% o el 100% de lo libre de
+  verdad, una vez por presupuesto y por mes.
+
+El servicio llama `de_juan` en cada vuelta (cada 15 minutos). Cada aviso
+queda anotado en `avisos_enviados`, asi que un reinicio no lo repite. De noche
+(22 a 7) no sale nada.
+
+Los chats de las demas personas no pasan por aqui: lo de Mariana sigue igual.
+"""
+
+from __future__ import annotations
+
+import time
+from datetime import datetime
+
+from finanzas import registro
+from finanzas.adaptadores import firefly, telegram
+from finanzas.adaptadores.almacen import Almacen
+from finanzas.aplicacion import libros
+from finanzas.aplicacion import mes as _mes
+from finanzas.dominio import fechas
+from finanzas.entrada import bot
+
+# Las alertas de presupuesto leen Firefly entero (presupuestos, cuentas fijas,
+# gastos del mes): una vez por hora basta, no cada 15 minutos.
+MINUTOS_ENTRE_ALERTAS = 60
+_ultima_revision: dict[int, float] = {}
+
+
+def juan(alm: Almacen):
+    """El usuario de Juan con chat, o None."""
+    return next(
+        (u for u in alm.usuarios() if u['nombre'] == 'Juan' and u['telegram_chat_id']),
+        None,
+    )
+
+
+def de_juan(cx, ahora: datetime | None = None) -> list[str]:
+    """Manda lo que toque ahora. Devuelve las claves de lo que mando."""
+    if not bot.juan_en_calma():
+        return []
+    alm = Almacen(cx)
+    u = juan(alm)
+    if u is None:
+        return []
+    ahora = ahora or fechas.ahora()
+    if bot._es_de_noche(ahora.hour):
+        return []
+    with firefly.usar(libros.conexion_firefly_de(alm, u['id'])):
+        mandados = _recordatorios(cx, alm, u, ahora)
+        mandados += _alertas(cx, alm, u, ahora)
+    return mandados
+
+
+def _recordatorios(cx, alm: Almacen, u, ahora: datetime) -> list[str]:
+    hoy, uid, chat = ahora.date(), u['id'], u['telegram_chat_id']
+    m = _mes.modelo((_mes._vigente(alm, uid) or {}).get('mes'))
+    claves = _mes.recordatorios(m, hoy, ahora.hour)
+    # La nomina se busca solo el dia de la quincena, antes de la hora de
+    # siempre y si el aviso no ha salido: es una consulta a Firefly.
+    if (
+        'quincena' not in claves
+        and not alm.aviso_enviado(uid, f'quincena:{hoy}')
+        and 'quincena' in _mes.recordatorios(m, hoy, 23)
+    ):
+        try:
+            if _mes.llego_nomina(m, hoy):
+                claves = _mes.recordatorios(m, hoy, ahora.hour, llego_nomina=True)
+        except firefly.ApiError as ex:
+            registro.aviso(f'avisos: {ex}')
+    faltan = [k for k in claves if not alm.aviso_enviado(uid, f'{k}:{hoy}')]
+    if not faltan:
+        return []
+    x = _mes.leer(alm, uid, hoy, cx=cx)
+    mandados = []
+    for k in faltan:
+        texto = _texto(cx, x, k, uid)
+        if texto:
+            telegram.enviar(chat, texto)
+            mandados.append(k)
+        # Se anota aunque no haya salido nada (la VISA ya estaba pagada): asi
+        # no se vuelve a leer Firefly cada 15 minutos para decidir lo mismo.
+        alm.marcar_aviso(uid, f'{k}:{hoy}')
+    return mandados
+
+
+def _texto(cx, x: _mes.Mes, clave: str, uid: int) -> str | None:
+    if clave.startswith('tarjeta:'):
+        return _mes.texto_tarjeta(x, clave.split(':', 1)[1])
+    if clave == 'quincena':
+        return _mes.texto_quincena(x)
+    if clave == 'fin_de_mes':
+        return _mes.texto_fin_de_mes(x)
+    if clave == 'domingo':
+        return _mes.texto_domingo(x, bot.sin_identificar(cx, uid))
+    return None
+
+
+def _alertas(cx, alm: Almacen, u, ahora: datetime) -> list[str]:
+    uid = u['id']
+    ahora_s = time.monotonic()
+    if ahora_s - _ultima_revision.get(uid, -1e9) < MINUTOS_ENTRE_ALERTAS * 60:
+        return []
+    _ultima_revision[uid] = ahora_s
+    try:
+        m, d = _mes.disponible_de(alm, uid, ahora.date(), cx=cx)
+    except firefly.ApiError as ex:
+        registro.aviso(f'alertas: {ex}')
+        return []
+    mes_ = f'{ahora.year:04d}-{ahora.month:02d}'
+    ya = alm.avisos_con_prefijo(uid, f'bolsillo:{mes_}:') | alm.avisos_con_prefijo(
+        uid, f'sin_cubrir:{mes_}'
+    )
+    mandados = []
+    for nombre, umbral, claves in _mes.alertas(m, d, ya):
+        telegram.enviar(u['telegram_chat_id'], _mes.texto_alerta(d, nombre, umbral))
+        for k in claves:
+            alm.marcar_aviso(uid, k)
+        mandados.append(claves[-1])
+    return mandados
