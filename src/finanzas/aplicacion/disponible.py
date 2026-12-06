@@ -259,11 +259,12 @@ def _cuentas_por_pagar(
 
 
 def _categoria_de_cuenta(nombre: str, categorias: list[str]) -> str | None:
-    """«Arriendo nuevo» -> Arriendo, «Factura EPM» -> Facturas."""
+    """«Arriendo nuevo» -> Arriendo, «Factura EPM» -> Facturas, «Spotify
+    PPV» -> PPV: el nombre exacto de la categoria vale aunque sea corto."""
     palabras = _texto.normalizar(nombre).split()
     for c in categorias:
         cn = _texto.normalizar(c)
-        if any(len(p) >= 5 and (cn == p or cn.startswith(p)) for p in palabras):
+        if any(cn == p or (len(p) >= 5 and cn.startswith(p)) for p in palabras):
             return c
     return None
 
