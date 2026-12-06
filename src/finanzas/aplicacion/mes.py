@@ -58,8 +58,10 @@ MODELO: dict[str, Any] = {
     # A fin de mes se dejan 2M en Bancolombia: la VISA cobra el 2 y la
     # quincena llega el 15. Lo de encima se va a Nu.
     'colchon_fin_de_mes': 2_000_000,
-    # A mitad de mes basta con menos: la quincena del 30 rellena.
-    'colchon_quincena': 500_000,
+    # A mitad de mes no se baja de 800k: con 500k la quincena del 15 mandaba
+    # 292k sueltos a Nu y dejaba la cuenta al borde. Juan quiere pasar la
+    # prima y lo de fin de mes, no migajas.
+    'colchon_quincena': 800_000,
     'ingresos': [
         {'concepto': 'Quincena', 'dia': 15, 'monto': 4_083_630},
         {'concepto': 'Quincena', 'dia': 30, 'monto': 4_083_630},

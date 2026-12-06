@@ -88,8 +88,10 @@ def test_puedo_dice_si_no_y_cabe_pero():
 
 
 def test_las_cuentas_por_pagar_reconocen_la_categoria():
-    cats = ['Arriendo', 'Facturas', 'Mercado']
+    cats = ['Arriendo', 'Facturas', 'Mercado', 'PPV', 'Gato']
     assert d._categoria_de_cuenta('Arriendo nuevo', cats) == 'Arriendo'
+    assert d._categoria_de_cuenta('Spotify PPV', cats) == 'PPV'
+    assert d._categoria_de_cuenta('Gatorade', cats) is None, 'corta: solo exacta'
     assert d._categoria_de_cuenta('Factura EPM', cats) == 'Facturas'
     assert d._categoria_de_cuenta('Al fondo de emergencia', cats) is None
 

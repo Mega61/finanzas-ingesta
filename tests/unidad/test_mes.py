@@ -181,14 +181,14 @@ class TestANu:
     def test_diciembre(self, m):
         x = _diciembre(m)
         t = [(t.fecha.day, t.monto, t.motivo) for t in x.traslados]
-        # El 16 se van el arriendo y la Mastercard: queda 792.673, y sobre
-        # el colchon de mitad de mes (500k) se pueden pasar 292.000.
-        assert t[0] == (15, 292_000, 'Quincena y Aporte Mariana')
-        # Con la prima, lo que sobra sin bajar de 500k hasta el 30 (EPM e
+        # El 16 se van el arriendo y la Mastercard: queda 792.673, por debajo
+        # del colchon de mitad de mes (800k): esa quincena no se pasa nada.
+        assert t[0] == (15, 0, 'Quincena y Aporte Mariana')
+        # Con la prima, lo que sobra sin bajar de 800k hasta el 30 (EPM e
         # internet incluidos).
-        assert t[1] == (18, 3_075_000, 'Prima')
+        assert t[1] == (18, 3_067_000, 'Prima')
         # Y el 31 lo que quede encima de 2M, con la quincena del 30 adentro.
-        assert t[2] == (31, 2_584_000, 'fin de mes')
+        assert t[2] == (31, 2_884_000, 'fin de mes')
         assert x.a_nu() == 5_951_000
 
     def test_fin_de_mes_es_saldo_menos_colchon(self, m):
@@ -212,9 +212,9 @@ class TestANu:
             mes.Evento(date(2027, 1, 29), 'Quincena', 4_000_000, tipo='ingreso'),
         ]
         t = mes.traslados(m, h, 1_000_000, eventos)
-        assert t[0].monto == 1_500_000  # 1M + 4M - 3M - 500k
-        # El 31: 2M que quedaron - 1,5M pasados + 4M de la quincena - 2M.
-        assert t[-1].monto == 2_500_000
+        assert t[0].monto == 1_200_000  # 1M + 4M - 3M - 800k
+        # El 31: 2M que quedaron - 1,2M pasados + 4M de la quincena - 2M.
+        assert t[-1].monto == 2_800_000
 
 
 class TestRecordatorios:
@@ -310,7 +310,8 @@ class TestTextos:
         assert 'Arriendo nuevo $2.753.612' in t
         assert 'Mastercard $3.589.083 (pago total)' in t
         assert '✓ ya pagadas: AMEX' in t
-        assert 'pasa <b>$292.000</b> a Nu' in t
+        assert 'Esta quincena no pases nada a Nu' in t
+        assert '$3.067.000 con Prima (18 dic)' in t
         assert 'Prima' not in t.split('\n')[1], 'la prima no ha llegado ni es hoy'
 
     def test_visa_pide_el_total(self, m):
