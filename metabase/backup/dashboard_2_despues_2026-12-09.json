@@ -1,0 +1,3601 @@
+{
+ "description": "Arriba: lo que tienes HOY (Firefly en vivo). Abajo: el plan del mes (proyección, como /mes).",
+ "archived": false,
+ "view_count": 277,
+ "collection_position": 1,
+ "dashcards": [
+  {
+   "size_x": 24,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Lo último que registró Firefly (gastos e ingresos), en vivo.",
+    "archived": false,
+    "view_count": 1,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Día",
+      "lib/original-name": "Día",
+      "name": "Día",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Día",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Día",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Día",
+      "display_name": "Día",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 8,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 5.0,
+         "mode-fraction": 0.28,
+         "top-3-fraction": 0.6
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "varchar",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Qué",
+      "lib/original-name": "Qué",
+      "name": "Qué",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Qué",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Qué",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Qué",
+      "display_name": "Qué",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 20,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 23.52,
+         "mode-fraction": 0.12,
+         "top-3-fraction": 0.32
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "varchar",
+      "semantic_type": null,
+      "lib/deduplicated-name": "De",
+      "lib/original-name": "De",
+      "name": "De",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "De",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "De",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "De",
+      "display_name": "De",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 8,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 10.64,
+         "mode-fraction": 0.44,
+         "top-3-fraction": 0.8
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Monto",
+      "lib/original-name": "Monto",
+      "name": "Monto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Monto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Monto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Monto",
+      "display_name": "Monto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 23,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.3721595623497174,
+         "min": 121.0,
+         "q1": 18200.0,
+         "q3": 57600.0,
+         "excess-kurtosis": 0.8271485630608106,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08,
+         "top-3-fraction": 0.2,
+         "max": 198000.0,
+         "sd": 57387.25613781049,
+         "avg": 54247.88000000001
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "varchar",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Categoría",
+      "lib/original-name": "Categoría",
+      "name": "Categoría",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Categoría",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Categoría",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Categoría",
+      "display_name": "Categoría",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 14,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 10.28,
+         "mode-fraction": 0.12,
+         "top-3-fraction": 0.32
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "varchar",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Presupuesto",
+      "lib/original-name": "Presupuesto",
+      "name": "Presupuesto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Presupuesto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Presupuesto",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Presupuesto",
+      "display_name": "Presupuesto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.12
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.12,
+         "average-length": 8.04,
+         "mode-fraction": 0.32,
+         "top-3-fraction": 0.72
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Ojo",
+      "lib/original-name": "Ojo",
+      "name": "Ojo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Ojo",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Ojo",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Ojo",
+      "display_name": "Ojo",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.48
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.48,
+         "average-length": 6.76,
+         "mode-fraction": 0.52,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Últimos movimientos",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:25:49.365259Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 113,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:25:44.669201Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "\nselect to_char(tj.date, 'DD/MM') as \"Día\", tj.description as \"Qué\", src.name as \"De\", round(t.amount) as \"Monto\",\n       c.name as \"Categoría\", b.name as \"Presupuesto\",\n       case when exists (select 1 from tag_transaction_journal x join tags g on g.id = x.tag_id\n                         where x.transaction_journal_id = tj.id and g.tag = 'sin-confirmar') then 'sin confirmar' end as \"Ojo\"\nfrom transaction_journals tj\njoin transaction_types tt on tt.id = tj.transaction_type_id and tt.type in ('Withdrawal', 'Deposit')\njoin transactions t on t.transaction_journal_id = tj.id and t.amount > 0 and t.deleted_at is null\njoin transactions ts on ts.transaction_journal_id = tj.id and ts.amount < 0 and ts.deleted_at is null\njoin accounts src on src.id = ts.account_id\nleft join category_transaction_journal ctj on ctj.transaction_journal_id = tj.id left join categories c on c.id = ctj.category_id\nleft join budget_transaction_journal btj on btj.transaction_journal_id = tj.id left join budgets b on b.id = btj.budget_id\nwhere tj.user_id = 1 and tj.deleted_at is null and tj.date <= now()\norder by tj.date desc, tj.id desc limit 25"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 132,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "vIyZGDfR474ITkAe00DI5",
+    "collection_preview": true,
+    "visualization_settings": {
+     "table.row_index": false,
+     "column_settings": {
+      "[\"name\",\"Monto\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:25:44.669201Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 0,
+   "id": 212,
+   "parameter_mappings": [],
+   "card_id": 132,
+   "entity_id": "c9mt1smd3oeA_AD29wjao",
+   "visualization_settings": {},
+   "size_y": 7,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 10
+  },
+  {
+   "size_x": 5,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:15.930945Z",
+    "description": "Todo lo que debes hoy en tus tarjetas (VISA incluye el celular a 0%).",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "v",
+      "lib/original-name": "v",
+      "name": "v",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "v",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "v",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "v",
+      "display_name": "v",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 8989302.0,
+         "q1": 8989302.0,
+         "q3": 8989302.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 8989302.0,
+         "sd": 0.0,
+         "avg": 8989302.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "💳 Debes en tarjetas",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:26:16.397619Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 37,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:15.929524Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "with s as (\n  select a.name, round(sum(t.amount)) saldo, am.data::text rol\n  from accounts a\n  join account_types at on at.id = a.account_type_id and at.type in ('Asset account', 'Default account')\n  left join account_meta am on am.account_id = a.id and am.name = 'account_role'\n  join transactions t on t.account_id = a.id and t.deleted_at is null\n  join transaction_journals tj on tj.id = t.transaction_journal_id and tj.deleted_at is null and tj.date <= now()\n  where a.user_id = 1 and a.deleted_at is null and a.active\n  group by 1, 3) select -sum(saldo) filter (where rol like '%ccAsset%') as v from s"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 129,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "1veKou8bRMqDoIPC6ZpSM",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"v\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:25:42.787786Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 14,
+   "id": 208,
+   "parameter_mappings": [],
+   "card_id": 129,
+   "entity_id": "5NnfKdBv7IAk9_k1EWXFx",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 1
+  },
+  {
+   "size_x": 5,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:11.625895Z",
+    "description": "Saldo de hoy en Firefly, en vivo. Si no cuadra con la app, falta algo por registrar.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "v",
+      "lib/original-name": "v",
+      "name": "v",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "v",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "v",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "v",
+      "display_name": "v",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 2471987.0,
+         "q1": 2471987.0,
+         "q3": 2471987.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 2471987.0,
+         "sd": 0.0,
+         "avg": 2471987.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "🏦 Bancolombia",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:26:12.168067Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 42,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:11.624026Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "with s as (\n  select a.name, round(sum(t.amount)) saldo, am.data::text rol\n  from accounts a\n  join account_types at on at.id = a.account_type_id and at.type in ('Asset account', 'Default account')\n  left join account_meta am on am.account_id = a.id and am.name = 'account_role'\n  join transactions t on t.account_id = a.id and t.deleted_at is null\n  join transaction_journals tj on tj.id = t.transaction_journal_id and tj.deleted_at is null and tj.date <= now()\n  where a.user_id = 1 and a.deleted_at is null and a.active\n  group by 1, 3) select sum(saldo) filter (where name = 'Bancolombia') as v from s"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 126,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "Q9rLWeb3VHPE9NEdQnjzA",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"v\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:25:40.867417Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 0,
+   "id": 205,
+   "parameter_mappings": [],
+   "card_id": 126,
+   "entity_id": "WizzNlLsWcy3KVjdOo830",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 1
+  },
+  {
+   "size_x": 13,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Solo lo que ya salió este mes (Firefly, en vivo). No descuenta lo que falta pagar: eso está abajo, en el plan.",
+    "archived": false,
+    "view_count": 1,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "varchar",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Presupuesto",
+      "lib/original-name": "Presupuesto",
+      "name": "Presupuesto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Presupuesto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Presupuesto",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Presupuesto",
+      "display_name": "Presupuesto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 12.833333333333334,
+         "mode-fraction": 0.16666666666666666,
+         "top-3-fraction": 0.5
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Tope",
+      "lib/original-name": "Tope",
+      "name": "Tope",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Tope",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Tope",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Tope",
+      "display_name": "Tope",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.1666666666666667
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.5519076293762586,
+         "min": 90000.0,
+         "q1": 383550.0,
+         "q3": 1403290.0,
+         "excess-kurtosis": 2.682282207509715,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.2,
+         "top-3-fraction": 0.6,
+         "max": 3970000.0,
+         "sd": 1532460.6544280346,
+         "avg": 1409368.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Gastado",
+      "lib/original-name": "Gastado",
+      "name": "Gastado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Gastado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Gastado",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Gastado",
+      "display_name": "Gastado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.31973898863186623,
+         "min": 2965.0,
+         "q1": 160000.0,
+         "q3": 498000.0,
+         "excess-kurtosis": -1.331384561203084,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.16666666666666666,
+         "top-3-fraction": 0.5,
+         "max": 536132.0,
+         "sd": 207468.10803590994,
+         "avg": 270049.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Queda del tope",
+      "lib/original-name": "Queda del tope",
+      "name": "Queda del tope",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Queda del tope",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Queda del tope",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Queda del tope",
+      "display_name": "Queda del tope",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.1666666666666667
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.780211031884559,
+         "min": 87035.0,
+         "q1": 223550.0,
+         "q3": 955419.0,
+         "excess-kurtosis": 3.419443281400035,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.2,
+         "top-3-fraction": 0.6,
+         "max": 3433868.0,
+         "sd": 1350722.6191525408,
+         "avg": 1121032.4
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "% gastado",
+      "lib/original-name": "% gastado",
+      "name": "% gastado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "% gastado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "% gastado",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "% gastado",
+      "display_name": "% gastado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.1666666666666667
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.045460861893984114,
+         "min": 3.0,
+         "q1": 14.0,
+         "q3": 35.0,
+         "excess-kurtosis": -1.5773263430635431,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.2,
+         "top-3-fraction": 0.6,
+         "max": 42.0,
+         "sd": 15.770225109363532,
+         "avg": 22.8
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Este mes hasta hoy: gastado de verdad",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:25:48.864314Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 45,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:25:43.868747Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "\nwith lim as (\n  select b.name, sum(bl.amount) tope from budget_limits bl join budgets b on b.id = bl.budget_id\n  where b.user_id = 1 and bl.start_date <= now() and bl.end_date >= date_trunc('month', now()) group by 1),\ng as (\n  select coalesce(b.name, '(sin presupuesto)') name, sum(t.amount) gastado\n  from transaction_journals tj\n  join transaction_types tt on tt.id = tj.transaction_type_id and tt.type = 'Withdrawal'\n  join transactions t on t.transaction_journal_id = tj.id and t.amount > 0 and t.deleted_at is null\n  left join budget_transaction_journal btj on btj.transaction_journal_id = tj.id\n  left join budgets b on b.id = btj.budget_id\n  where tj.user_id = 1 and tj.deleted_at is null and tj.date >= date_trunc('month', now()) and tj.date <= now()\n  group by 1)\nselect coalesce(lim.name, g.name) as \"Presupuesto\", lim.tope as \"Tope\", round(coalesce(g.gastado, 0)) as \"Gastado\",\n       round(lim.tope - coalesce(g.gastado, 0)) as \"Queda del tope\",\n       round(100 * coalesce(g.gastado, 0) / nullif(lim.tope, 0)) as \"% gastado\"\nfrom lim full join g on g.name = lim.name\norder by lim.tope is null, coalesce(g.gastado, 0) desc"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 131,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "ZuZ-NfkA5q6LQSR_A1nbP",
+    "collection_preview": true,
+    "visualization_settings": {
+     "table.row_index": false,
+     "table.column_formatting": [
+      {
+       "columns": [
+        "% gastado"
+       ],
+       "type": "single",
+       "operator": ">=",
+       "value": 100,
+       "color": "#EF8C8C",
+       "highlight_row": false
+      },
+      {
+       "columns": [
+        "% gastado"
+       ],
+       "type": "single",
+       "operator": ">=",
+       "value": 80,
+       "color": "#F2A86F",
+       "highlight_row": false
+      }
+     ],
+     "column_settings": {
+      "[\"name\",\"Tope\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Gastado\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Queda del tope\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:25:43.868747Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 0,
+   "id": 210,
+   "parameter_mappings": [],
+   "card_id": 131,
+   "entity_id": "3vw2dcQbTOtjTjbH-r0jw",
+   "visualization_settings": {},
+   "size_y": 6,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 4
+  },
+  {
+   "size_x": 10,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Fruver, carne y alacena: 200k cada uno por quincena. Aseo y casa: 100k al mes. Sale de las facturas del súper.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Sobre",
+      "lib/original-name": "Sobre",
+      "name": "Sobre",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Sobre",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Sobre",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Sobre",
+      "display_name": "Sobre",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 10.25,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Periodo",
+      "lib/original-name": "Periodo",
+      "name": "Periodo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Periodo",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Periodo",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Periodo",
+      "display_name": "Periodo",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 9.75,
+         "mode-fraction": 0.75,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Gastado",
+      "lib/original-name": "Gastado",
+      "name": "Gastado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Gastado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Gastado",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Gastado",
+      "display_name": "Gastado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.22107091269046006,
+         "min": 44898.0,
+         "q1": 44898.0,
+         "q3": 158694.0,
+         "excess-kurtosis": -2.21765643908158,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 216690.0,
+         "sd": 76160.39774712315,
+         "avg": 126783.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Tope",
+      "lib/original-name": "Tope",
+      "name": "Tope",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Tope",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Tope",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Tope",
+      "display_name": "Tope",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": -2.0,
+         "min": 100000.0,
+         "q1": 100000.0,
+         "q3": 200000.0,
+         "excess-kurtosis": 4.0,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.75,
+         "top-3-fraction": 1.0,
+         "max": 200000.0,
+         "sd": 50000.0,
+         "avg": 175000.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Queda",
+      "lib/original-name": "Queda",
+      "name": "Queda",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Queda",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Queda",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Queda",
+      "display_name": "Queda",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.0013755935586565074,
+         "min": -16690.0,
+         "q1": -16690.0,
+         "q3": 55102.0,
+         "excess-kurtosis": 1.168814843277218,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 113148.0,
+         "sd": 53304.529372902885,
+         "avg": 48216.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Periodo pasado",
+      "lib/original-name": "Periodo pasado",
+      "name": "Periodo pasado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Periodo pasado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Periodo pasado",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Periodo pasado",
+      "display_name": "Periodo pasado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": -0.690708908554055,
+         "min": 3990.0,
+         "q1": 3990.0,
+         "q3": 268682.0,
+         "excess-kurtosis": -2.153662082295517,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 270327.0,
+         "sd": 128453.39109186646,
+         "avg": 166563.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Ojo",
+      "lib/original-name": "Ojo",
+      "name": "Ojo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Ojo",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Ojo",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Ojo",
+      "display_name": "Ojo",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.75
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.75,
+         "average-length": 6.5,
+         "mode-fraction": 0.75,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Sobres de mercado (quincena)",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 122,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:18:45.55887Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select sobre as \"Sobre\", case periodo when 'mes' then 'mes' else extract(day from desde)::int || ' ' || (array['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[extract(month from desde)::int] || '–' || extract(day from hasta)::int || ' ' || (array['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[extract(month from hasta)::int] end as \"Periodo\",\n       gastado as \"Gastado\", tope as \"Tope\", queda as \"Queda\", anterior as \"Periodo pasado\",\n       case when sin_clasificar > 0 then sin_clasificar || ' productos sin clasificar' end as \"Ojo\"\nfrom finanzas.mercado_sobre order by orden"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 114,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "dllqugK7_9wL2Hh4QRmso",
+    "collection_preview": true,
+    "visualization_settings": {
+     "table.row_index": false,
+     "table.column_formatting": [
+      {
+       "columns": [
+        "Queda"
+       ],
+       "type": "single",
+       "operator": "<",
+       "value": 0,
+       "color": "#EF8C8C",
+       "highlight_row": false
+      }
+     ],
+     "column_settings": {
+      "[\"name\",\"Gastado\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Tope\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Queda\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Periodo pasado\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:45.55887Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 14,
+   "id": 222,
+   "parameter_mappings": [],
+   "card_id": 114,
+   "entity_id": "Wtqxf-B5lKxmZrLE8xCZ1",
+   "visualization_settings": {},
+   "size_y": 5,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 27
+  },
+  {
+   "size_x": 14,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:32.641885Z",
+    "description": "Todo lo que mueve Bancolombia este mes, con fecha. Lo mismo que /mes en el bot.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Fecha",
+      "lib/original-name": "Fecha",
+      "name": "Fecha",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Fecha",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Fecha",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Fecha",
+      "display_name": "Fecha",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 9,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 5.875,
+         "mode-fraction": 0.1875,
+         "top-3-fraction": 0.5625
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Tipo",
+      "lib/original-name": "Tipo",
+      "name": "Tipo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Tipo",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Tipo",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Tipo",
+      "display_name": "Tipo",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 3,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 4.25,
+         "mode-fraction": 0.5625,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Concepto",
+      "lib/original-name": "Concepto",
+      "name": "Concepto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Concepto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Concepto",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Concepto",
+      "display_name": "Concepto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 15,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 12.3125,
+         "mode-fraction": 0.125,
+         "top-3-fraction": 0.25
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Monto",
+      "lib/original-name": "Monto",
+      "name": "Monto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Monto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Monto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Monto",
+      "display_name": "Monto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 15,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.519688243300607,
+         "min": -3589083.0,
+         "q1": -2753612.0,
+         "q3": 0.0,
+         "excess-kurtosis": -0.20721656164995084,
+         "zero-fraction": 0.0625,
+         "mode-fraction": 0.125,
+         "top-3-fraction": 0.25,
+         "max": 4083630.0,
+         "sd": 2375133.753707269,
+         "avg": -95631.37499999997
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Estado",
+      "lib/original-name": "Estado",
+      "name": "Estado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Estado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Estado",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Estado",
+      "display_name": "Estado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 10.625,
+         "mode-fraction": 0.875,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Nota",
+      "lib/original-name": "Nota",
+      "name": "Nota",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Nota",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Nota",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Nota",
+      "display_name": "Nota",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5,
+        "nil%": 0.75
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.75,
+         "average-length": 5.875,
+         "mode-fraction": 0.75,
+         "top-3-fraction": 0.875
+        }
+       }
+      },
+      "base_type": "type/Text"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Plan: qué entra, qué sale y qué va a Nu",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 77,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:32.640455Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select extract(day from fecha)::int || ' ' || (array['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[extract(month from fecha)::int] as \"Fecha\", que as \"Tipo\", concepto as \"Concepto\", monto as \"Monto\",\n       case estado when 'pagado' then '✅ pagado' when 'recibido' then '✅ llegó' when 'atrasado' then '⚠️ atrasado' else '⏳ pendiente' end as \"Estado\",\n       nota as \"Nota\"\nfrom finanzas.mes_evento order by orden"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 110,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "xSABGRqGGQ296wtTfoHW5",
+    "collection_preview": true,
+    "visualization_settings": {
+     "table.row_index": false,
+     "table.column_formatting": [
+      {
+       "columns": [
+        "Monto"
+       ],
+       "type": "single",
+       "operator": ">",
+       "value": 0,
+       "color": "#84BB4C",
+       "highlight_row": false
+      },
+      {
+       "columns": [
+        "Estado"
+       ],
+       "type": "single",
+       "operator": "contains",
+       "value": "atrasado",
+       "color": "#EF8C8C",
+       "highlight_row": true
+      }
+     ],
+     "column_settings": {
+      "[\"name\",\"Monto\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:43.343667Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 0,
+   "id": 221,
+   "parameter_mappings": [],
+   "card_id": 110,
+   "entity_id": "uvB_1xy_rI4Yuekqrv469",
+   "visualization_settings": {},
+   "size_y": 8,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 27
+  },
+  {
+   "size_x": 5,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:17.35077Z",
+    "description": "Bancolombia + Nu + efectivo + Nequi menos lo que debes en tarjetas. Lo que de verdad es tuyo hoy (sin el estudio ni LgangT).",
+    "archived": false,
+    "view_count": 1,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "v",
+      "lib/original-name": "v",
+      "name": "v",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "v",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "v",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "v",
+      "display_name": "v",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 12388177.0,
+         "q1": 12388177.0,
+         "q3": 12388177.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 12388177.0,
+         "sd": 0.0,
+         "avg": 12388177.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "= Neto hoy",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:26:17.830748Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 37,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:17.349221Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "with s as (\n  select a.name, round(sum(t.amount)) saldo, am.data::text rol\n  from accounts a\n  join account_types at on at.id = a.account_type_id and at.type in ('Asset account', 'Default account')\n  left join account_meta am on am.account_id = a.id and am.name = 'account_role'\n  join transactions t on t.account_id = a.id and t.deleted_at is null\n  join transaction_journals tj on tj.id = t.transaction_journal_id and tj.deleted_at is null and tj.date <= now()\n  where a.user_id = 1 and a.deleted_at is null and a.active\n  group by 1, 3) select sum(saldo) filter (where name in ('Bancolombia', 'Nu', 'Billetera de efectivo', 'Nequi') or rol like '%ccAsset%') as v from s"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 130,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "oIVT3fs1f03EayawlC0EJ",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"v\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:25:43.420377Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 19,
+   "id": 209,
+   "parameter_mappings": [],
+   "card_id": 130,
+   "entity_id": "CNWnpe9O5zynOYWCzst_T",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 1
+  },
+  {
+   "size_x": 5,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:13.096287Z",
+    "description": "Saldo de Nu hoy en Firefly, en vivo.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "v",
+      "lib/original-name": "v",
+      "name": "v",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "v",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "v",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "v",
+      "display_name": "v",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 18876767.0,
+         "q1": 18876767.0,
+         "q3": 18876767.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 18876767.0,
+         "sd": 0.0,
+         "avg": 18876767.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "🐷 Nu (fondo)",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:26:13.657066Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 45,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:13.093906Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "with s as (\n  select a.name, round(sum(t.amount)) saldo, am.data::text rol\n  from accounts a\n  join account_types at on at.id = a.account_type_id and at.type in ('Asset account', 'Default account')\n  left join account_meta am on am.account_id = a.id and am.name = 'account_role'\n  join transactions t on t.account_id = a.id and t.deleted_at is null\n  join transaction_journals tj on tj.id = t.transaction_journal_id and tj.deleted_at is null and tj.date <= now()\n  where a.user_id = 1 and a.deleted_at is null and a.active\n  group by 1, 3) select sum(saldo) filter (where name = 'Nu') as v from s"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 127,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "Qf_zgnfxhu4XsG_JGWOLq",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"v\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:25:41.384464Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 5,
+   "id": 206,
+   "parameter_mappings": [],
+   "card_id": 127,
+   "entity_id": "KaSzMpVV6uNYSU5wLV54m",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 1
+  },
+  {
+   "size_x": 4,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:14.57042Z",
+    "description": "Billetera de efectivo y Nequi, hoy.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "v",
+      "lib/original-name": "v",
+      "name": "v",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "v",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "v",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "v",
+      "display_name": "v",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 28725.0,
+         "q1": 28725.0,
+         "q3": 28725.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 28725.0,
+         "sd": 0.0,
+         "avg": 28725.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "💵 Efectivo + Nequi",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:26:15.089374Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 37,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:14.568977Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "with s as (\n  select a.name, round(sum(t.amount)) saldo, am.data::text rol\n  from accounts a\n  join account_types at on at.id = a.account_type_id and at.type in ('Asset account', 'Default account')\n  left join account_meta am on am.account_id = a.id and am.name = 'account_role'\n  join transactions t on t.account_id = a.id and t.deleted_at is null\n  join transaction_journals tj on tj.id = t.transaction_journal_id and tj.deleted_at is null and tj.date <= now()\n  where a.user_id = 1 and a.deleted_at is null and a.active\n  group by 1, 3) select sum(saldo) filter (where name in ('Billetera de efectivo', 'Nequi')) as v from s"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 128,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "WEw_OjuRVkxXW1TdtxgUC",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"v\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:25:42.287009Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 10,
+   "id": 207,
+   "parameter_mappings": [],
+   "card_id": 128,
+   "entity_id": "Clg0R5KSLTiRqh8iOGOkk",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 1
+  },
+  {
+   "size_x": 6,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:29.867242Z",
+    "description": "Lo mínimo que va a tener Bancolombia de aquí a fin de mes, con todos los pagos y los pasos a Nu del plan. Si es bajo, no gastes desde la cuenta ese día (las tarjetas sí).",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "punto_bajo",
+      "lib/original-name": "punto_bajo",
+      "name": "punto_bajo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "punto_bajo",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "punto_bajo",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "punto_bajo",
+      "display_name": "punto_bajo",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 18.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Plan: punto más bajo de Bancolombia",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 35,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:29.86557Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select '$' || replace(to_char(round(punto_bajo), 'FM999,999,999,990'), ',', '.') || ' el ' || extract(day from punto_bajo_fecha)::int || ' ' || (array['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[extract(month from punto_bajo_fecha)::int] as punto_bajo from finanzas.mes_resumen"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 102,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "gFUYgTozb08deiHJkEJg1",
+    "collection_preview": true,
+    "visualization_settings": {},
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:38.744696Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 6,
+   "id": 215,
+   "parameter_mappings": [],
+   "card_id": 102,
+   "entity_id": "UK3M2z2cvWtkjEpaoKx12",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 18
+  },
+  {
+   "size_x": 6,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:30.78043Z",
+    "description": "Lo libre de Antojos, ya sin las compras planeadas del mes (/planes).",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "libre_antojos",
+      "lib/original-name": "libre_antojos",
+      "name": "libre_antojos",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "libre_antojos",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "libre_antojos",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "libre_antojos",
+      "display_name": "libre_antojos",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 905290.0,
+         "q1": 905290.0,
+         "q3": 905290.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 905290.0,
+         "sd": 0.0,
+         "avg": 905290.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Plan: Antojos libre",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 47,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:30.778943Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select libre_antojos from finanzas.mes_resumen"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 104,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "MbiV2TG-WJKPVyHgG7XXW",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"libre_antojos\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:39.890938Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 18,
+   "id": 217,
+   "parameter_mappings": [],
+   "card_id": 104,
+   "entity_id": "slr3W7HmBlmAR4V6Jiqtn",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 18
+  },
+  {
+   "size_x": 6,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:31.219288Z",
+    "description": "Arriendo, tarjetas y facturas que todavía no se han pagado este mes.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "por_pagar",
+      "lib/original-name": "por_pagar",
+      "name": "por_pagar",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "por_pagar",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "por_pagar",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "por_pagar",
+      "display_name": "por_pagar",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 7087345.0,
+         "q1": 7087345.0,
+         "q3": 7087345.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 7087345.0,
+         "sd": 0.0,
+         "avg": 7087345.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Falta pagar este mes",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 45,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:31.217726Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select por_pagar from finanzas.mes_resumen"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 105,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "RAlSq84WDJF51pk6rpzuH",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"por_pagar\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:40.47891Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 0,
+   "id": 214,
+   "parameter_mappings": [],
+   "card_id": 105,
+   "entity_id": "WKKNgCrcMvfoMEIQK-OzD",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 18
+  },
+  {
+   "size_x": 14,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:32.202737Z",
+    "description": "Cómo va a ir el saldo de Bancolombia cada día si se cumple el plan: entran las quincenas, salen arriendo, tarjetas y facturas, y se pasa a Nu lo que sobra. Pasa el mouse para ver qué pasa cada día.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "date",
+      "semantic_type": null,
+      "lib/deduplicated-name": "fecha",
+      "lib/original-name": "fecha",
+      "name": "fecha",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "fecha",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "fecha",
+       {
+        "base-type": "type/Date"
+       }
+      ],
+      "effective_type": "type/Date",
+      "lib/desired-column-alias": "fecha",
+      "display_name": "fecha",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 23,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/DateTime": {
+         "earliest": "2026-12-09",
+         "latest": "2026-12-31",
+         "mode-fraction": 0.043478260869565216,
+         "top-3-fraction": 0.13043478260869565
+        }
+       }
+      },
+      "base_type": "type/Date"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Saldo",
+      "lib/original-name": "Saldo",
+      "name": "Saldo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Saldo",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Saldo",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Saldo",
+      "display_name": "Saldo",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 8,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 2.428004368217413,
+         "min": 628273.0,
+         "q1": 800273.0,
+         "q3": 2252337.0,
+         "excess-kurtosis": 6.639950853241167,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.30434782608695654,
+         "top-3-fraction": 0.7391304347826086,
+         "max": 6970968.0,
+         "sd": 1491829.4266218194,
+         "avg": 1768468.1739130432
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "No bajar de",
+      "lib/original-name": "No bajar de",
+      "name": "No bajar de",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "No bajar de",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "No bajar de",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "No bajar de",
+      "display_name": "No bajar de",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 4.795831523312719,
+         "min": 800000.0,
+         "q1": 800000.0,
+         "q3": 800000.0,
+         "excess-kurtosis": 22.999999999999993,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.9565217391304348,
+         "top-3-fraction": 1.0,
+         "max": 2000000.0,
+         "sd": 250217.29686848974,
+         "avg": 852173.9130434783
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Qué pasa",
+      "lib/original-name": "Qué pasa",
+      "name": "Qué pasa",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Qué pasa",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Qué pasa",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Qué pasa",
+      "display_name": "Qué pasa",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 9,
+        "nil%": 0.6521739130434783
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.6521739130434783,
+         "average-length": 7.304347826086956,
+         "mode-fraction": 0.6521739130434783,
+         "top-3-fraction": 0.7391304347826086
+        }
+       }
+      },
+      "base_type": "type/Text"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Plan: Bancolombia día a día",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 65,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:32.201206Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select fecha, saldo as \"Saldo\", colchon as \"No bajar de\", movimientos as \"Qué pasa\" from finanzas.mes_dia order by fecha"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 109,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "combo",
+    "archived_directly": false,
+    "entity_id": "qrMDGgZDRz7FBiH-8SbFd",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "fecha"
+     ],
+     "series_settings": {
+      "Saldo": {
+       "display": "area",
+       "color": "#509EE3"
+      },
+      "No bajar de": {
+       "display": "line",
+       "color": "#EF8C8C",
+       "line.style": "dashed"
+      }
+     },
+     "graph.x_axis.title_text": "",
+     "graph.y_axis.title_text": "",
+     "column_settings": {
+      "[\"name\",\"Saldo\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"No bajar de\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     },
+     "graph.metrics": [
+      "Saldo",
+      "No bajar de"
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:42.487646Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 0,
+   "id": 218,
+   "parameter_mappings": [],
+   "card_id": 109,
+   "entity_id": "nGH-NrogW2cz7XfQt_WSw",
+   "visualization_settings": {},
+   "size_y": 6,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 21
+  },
+  {
+   "size_x": 6,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:30.343943Z",
+    "description": "Lo que queda de Vivir de verdad (ya sin Spotify, Prime y lo comprometido), y cuánto da por día hasta fin de mes.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "vivir",
+      "lib/original-name": "vivir",
+      "name": "vivir",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "vivir",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "vivir",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "vivir",
+      "display_name": "vivir",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 24.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Plan: Vivir libre si pagas todo",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 56,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:30.342299Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select '$' || replace(to_char(round(libre_vivir), 'FM999,999,999,990'), ',', '.') || '  ·  ' || '$' || replace(to_char(round(por_dia), 'FM999,999,999,990'), ',', '.') || '/día' as vivir from finanzas.mes_resumen"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 103,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "77opRlyskOwHrfLpJpx2o",
+    "collection_preview": true,
+    "visualization_settings": {},
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:39.231066Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 12,
+   "id": 216,
+   "parameter_mappings": [],
+   "card_id": 103,
+   "entity_id": "VkV-8tvv1b7_ycyOVy0HQ",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 18
+  },
+  {
+   "size_x": 10,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Lo que agregas con /quiero en el bot.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Qué",
+      "lib/original-name": "Qué",
+      "name": "Qué",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Qué",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Qué",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Qué",
+      "display_name": "Qué",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 20.0,
+         "mode-fraction": 0.5,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Precio",
+      "lib/original-name": "Precio",
+      "name": "Precio",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Precio",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Precio",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Precio",
+      "display_name": "Precio",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 150000.0,
+         "q1": 150000.0,
+         "q3": 198000.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.5,
+         "top-3-fraction": 1.0,
+         "max": 198000.0,
+         "sd": 33941.12549695428,
+         "avg": 174000.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "De",
+      "lib/original-name": "De",
+      "name": "De",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "De",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "De",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "De",
+      "display_name": "De",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 7.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Estado",
+      "lib/original-name": "Estado",
+      "name": "Estado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Estado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Estado",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Estado",
+      "display_name": "Estado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 10.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Compras planeadas (/planes)",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 101,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:18:44.420683Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select nombre as \"Qué\", precio as \"Precio\", presupuesto as \"De\", case estado when 'comprado' then '✅ comprado' when 'este mes' then '⏳ este mes' else '📅 ' || mes end as \"Estado\"\nfrom finanzas.mes_plan order by estado desc, mes, nombre"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 112,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "nVB54T_3Z4BoKYAMrBIVG",
+    "collection_preview": true,
+    "visualization_settings": {
+     "table.row_index": false,
+     "column_settings": {
+      "[\"name\",\"Precio\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:44.420683Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 14,
+   "id": 220,
+   "parameter_mappings": [],
+   "card_id": 112,
+   "entity_id": "6YvR7zLq-NQUzS3ker03N",
+   "visualization_settings": {},
+   "size_y": 4,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 23
+  },
+  {
+   "size_x": 10,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Cuándo el bot copió los números por última vez.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "actualizado",
+      "lib/original-name": "actualizado",
+      "name": "actualizado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "actualizado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "actualizado",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "actualizado",
+      "display_name": "actualizado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 48.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Actualizado",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 55,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:18:46.05386Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select 'Actualizado ' || to_char(actualizado_en at time zone 'America/Bogota', 'DD/MM HH24:MI') || ' · quedan ' || dias || ' días del mes' as actualizado from finanzas.mes_resumen"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 115,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "qsKHFgg-aQMOy_JLaMT_Y",
+    "collection_preview": true,
+    "visualization_settings": {},
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:46.05386Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 14,
+   "id": 223,
+   "parameter_mappings": [],
+   "card_id": 115,
+   "entity_id": "eUJ3VpFAkH20uTGy_D3UT",
+   "visualization_settings": {},
+   "size_y": 2,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 32
+  },
+  {
+   "size_x": 11,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Solo tus tarjetas. La VISA incluye el celular a 0% (unos 4M que se pagan por cuotas, no de una). Lo que se paga este mes está en la tabla de qué sale.",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "varchar",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Tarjeta",
+      "lib/original-name": "Tarjeta",
+      "name": "Tarjeta",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Tarjeta",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Tarjeta",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Tarjeta",
+      "display_name": "Tarjeta",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 11.75,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Deuda hoy",
+      "lib/original-name": "Deuda hoy",
+      "name": "Deuda hoy",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Deuda hoy",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Deuda hoy",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Deuda hoy",
+      "display_name": "Deuda hoy",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.22512836779762033,
+         "min": 53962.0,
+         "q1": 53962.0,
+         "q3": 3729307.0,
+         "excess-kurtosis": -4.694802399328392,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 5035783.0,
+         "sd": 2523017.4045826555,
+         "avg": 2247325.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Tarjetas: lo que debes hoy",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 47,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:18:45.001562Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select a.name as \"Tarjeta\", round(-sum(t.amount)) as \"Deuda hoy\"\nfrom accounts a\njoin account_meta am on am.account_id = a.id and am.name = 'account_role' and am.data::text like '%ccAsset%'\njoin transactions t on t.account_id = a.id and t.deleted_at is null\njoin transaction_journals tj on tj.id = t.transaction_journal_id and tj.deleted_at is null and tj.date <= now()\nwhere a.user_id = 1 and a.deleted_at is null and a.active\ngroup by 1 having round(-sum(t.amount)) <> 0 order by 2 desc"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 113,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "row",
+    "archived_directly": false,
+    "entity_id": "5RaRil43y_NKlC1_tq9sT",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "Tarjeta"
+     ],
+     "graph.show_values": true,
+     "column_settings": {
+      "[\"name\",\"Deuda hoy\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     },
+     "graph.metrics": [
+      "Deuda hoy"
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:45.001562Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 13,
+   "id": 211,
+   "parameter_mappings": [],
+   "card_id": 113,
+   "entity_id": "CPUQyuIyECHDF3ceyvX7g",
+   "visualization_settings": {},
+   "size_y": 6,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 4
+  },
+  {
+   "size_x": 10,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:26:31.752898Z",
+    "description": "Lo que el plan manda a Nu de aquí a fin de mes (ver fechas en la tabla).",
+    "archived": false,
+    "view_count": 2,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "a_nu",
+      "lib/original-name": "a_nu",
+      "name": "a_nu",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "a_nu",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "a_nu",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "a_nu",
+      "display_name": "a_nu",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 5786000.0,
+         "q1": 5786000.0,
+         "q3": 5786000.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 5786000.0,
+         "sd": 0.0,
+         "avg": 5786000.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Plan: pasar a Nu (todavía no hecho)",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:23:44.494678Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 43,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:26:31.751416Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select a_nu from finanzas.mes_resumen"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 107,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "DPPdbU9e9YMVVLZkzT-1q",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"a_nu\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:41.394436Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 14,
+   "id": 219,
+   "parameter_mappings": [],
+   "card_id": 107,
+   "entity_id": "TI-ZpRJz0x6-rm8IV8VWl",
+   "visualization_settings": {},
+   "size_y": 2,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 21
+  },
+  {
+   "size_x": 24,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "query_average_duration": null,
+    "download_perms": "none"
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 0,
+   "id": 213,
+   "parameter_mappings": [],
+   "card_id": null,
+   "entity_id": "MixVP8sFsOvVUiFwoL797",
+   "visualization_settings": {
+    "virtual_card": {
+     "name": null,
+     "display": "heading",
+     "visualization_settings": {},
+     "dataset_query": {},
+     "archived": false
+    },
+    "text": "PLAN — proyección: lo que pasaría si todo sale como está previsto",
+    "dashcard.background": false
+   },
+   "size_y": 1,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 17
+  },
+  {
+   "size_x": 24,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "query_average_duration": null,
+    "download_perms": "none"
+   },
+   "updated_at": "2026-12-10T02:26:34.744235Z",
+   "col": 0,
+   "id": 204,
+   "parameter_mappings": [],
+   "card_id": null,
+   "entity_id": "ML3mhnW2K1QKeAlBUYvYX",
+   "visualization_settings": {
+    "virtual_card": {
+     "name": null,
+     "display": "heading",
+     "visualization_settings": {},
+     "dataset_query": {},
+     "archived": false
+    },
+    "text": "HOY — lo que tienes de verdad (Firefly en vivo)",
+    "dashcard.background": false
+   },
+   "size_y": 1,
+   "dashboard_id": 2,
+   "created_at": "2026-12-10T02:26:34.744235Z",
+   "row": 0
+  }
+ ],
+ "embedding_type": null,
+ "initially_published_at": null,
+ "can_write": true,
+ "can_set_cache_policy": true,
+ "tabs": [],
+ "enable_embedding": false,
+ "collection_id": 5,
+ "show_in_getting_started": false,
+ "name": "Control Financiero",
+ "is_remote_synced": false,
+ "width": "fixed",
+ "caveats": null,
+ "collection_authority_level": null,
+ "creator_id": 1,
+ "can_restore": false,
+ "moderation_reviews": [],
+ "updated_at": "2026-12-10T02:26:34.744235Z",
+ "made_public_by_id": null,
+ "embedding_params": null,
+ "cache_ttl": null,
+ "last_used_param_values": {
+  "514b97a4": "past1months"
+ },
+ "id": 2,
+ "last_viewed_at": "2026-12-10T02:23:44.418066Z",
+ "position": null,
+ "archived_directly": false,
+ "entity_id": "F1Jd5LnHuVHLwU85O0Dj5",
+ "param_fields": {},
+ "last-edit-info": {
+  "id": 2,
+  "email": "api-key-user-77866f1e-1ac7-4fea-bc7d-36a610789ab3@api-key.invalid",
+  "first_name": "Finance Integration",
+  "last_name": "",
+  "timestamp": "2026-12-10T02:26:34.871396Z"
+ },
+ "collection": {
+  "authority_level": null,
+  "description": null,
+  "archived": false,
+  "slug": "financiero",
+  "archive_operation_id": null,
+  "name": "Financiero",
+  "is_remote_synced": false,
+  "personal_owner_id": null,
+  "type": null,
+  "is_sample": false,
+  "effective_location": "/",
+  "id": 5,
+  "archived_directly": null,
+  "entity_id": "_P6ImPq3GRNXJdUu-PeJH",
+  "location": "/",
+  "namespace": null,
+  "is_personal": false,
+  "created_at": "2026-06-25T23:12:56.352066Z"
+ },
+ "parameters": [],
+ "auto_apply_filters": true,
+ "created_at": "2026-06-25T23:16:17.980457Z",
+ "public_uuid": null,
+ "points_of_interest": null,
+ "can_delete": false
+}

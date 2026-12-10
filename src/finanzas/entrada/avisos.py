@@ -24,10 +24,11 @@ import time
 from datetime import datetime
 
 from finanzas import registro
-from finanzas.adaptadores import firefly, telegram
+from finanzas.adaptadores import firefly, postgres, telegram
 from finanzas.adaptadores.almacen import Almacen
-from finanzas.aplicacion import libros
+from finanzas.aplicacion import libros, tablero_pg
 from finanzas.aplicacion import mes as _mes
+from finanzas.aplicacion import sobres as _sobres
 from finanzas.dominio import fechas
 from finanzas.entrada import bot
 
@@ -128,3 +129,24 @@ def _alertas(cx, alm: Almacen, u, ahora: datetime) -> list[str]:
             alm.marcar_aviso(uid, k)
         mandados.append(claves[-1])
     return mandados
+
+
+def tablero(cx, ahora: datetime | None = None) -> dict:
+    """El mes de Juan y sus sobres de mercado, a Postgres para Metabase.
+
+    Los mismos numeros de /mes, leidos con la conexion de Juan. Sin
+    POSTGRES_DSN no hace nada."""
+    if not postgres.disponible():
+        return {}
+    alm = Almacen(cx)
+    u = juan(alm)
+    if u is None:
+        return {}
+    ahora = ahora or fechas.ahora()
+    with firefly.usar(libros.conexion_firefly_de(alm, u['id'])):
+        x = _mes.leer(alm, u['id'], ahora.date(), cx=cx)
+    try:
+        s = _sobres.leer(cx, ahora.date())
+    except Exception:
+        s = None  # sin facturas el resto del tablero igual sirve
+    return tablero_pg.cargar(x, s, ahora)

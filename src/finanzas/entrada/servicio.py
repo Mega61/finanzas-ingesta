@@ -45,6 +45,9 @@ HORA_CONCILIAR = config.get('CONCILIAR_HORA', '03:30')
 # Cada cuanto se sube el dashboard de mercado a Postgres. Mas espaciado que la
 # ingesta a proposito: una alerta del banco es urgente, un dashboard no.
 EXPORT_INTERVALO_MIN = int(config.get('EXPORT_INTERVALO_MIN', '60'))
+# El tablero del mes (Control Financiero) va mas seguido: es plata de hoy, y
+# un pago o una compra tiene que verse sin esperar una hora.
+TABLERO_INTERVALO_MIN = int(config.get('TABLERO_INTERVALO_MIN', '15'))
 # Si la carga escribe de verdad. Arranca en 'no' como INGESTA_EN_SERIO y por
 # la misma razon, solo que aqui pesa mas: el esquema `finanzas` vive DENTRO de
 # la base de produccion de Firefly. En 'no' igual corre, pero en ensayo: dice
@@ -190,6 +193,7 @@ def hilo_ingesta(uid):
     # esto por primera vez el dashboard lleva semanas viejo y no tiene sentido
     # hacerlo esperar una hora mas.
     proximo_export = fechas.ahora()
+    proximo_tablero = fechas.ahora()
     fallos = 0
     try:
         while not _parar.is_set():
@@ -276,6 +280,17 @@ def hilo_ingesta(uid):
                     log('metabase', f'ERROR: {type(ex).__name__}: {ex}')
                 proximo_export = fechas.ahora() + timedelta(
                     minutes=EXPORT_INTERVALO_MIN
+                )
+
+            if EXPORT_EN_SERIO and ahora >= proximo_tablero:
+                try:
+                    r = avisos.tablero(cx)
+                    if r:
+                        log('tablero', ' '.join(f'{t}={n}' for t, n in r.items()))
+                except Exception as ex:
+                    log('tablero', f'ERROR: {type(ex).__name__}: {ex}')
+                proximo_tablero = fechas.ahora() + timedelta(
+                    minutes=TABLERO_INTERVALO_MIN
                 )
 
             _parar.wait(INTERVALO_MIN * 60)

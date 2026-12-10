@@ -1,0 +1,5032 @@
+{
+ "description": "Que se compra de mercado, cuanto y de que tipo. Sale de las facturas electronicas de Exito, D1 y Supervaquita.",
+ "archived": false,
+ "view_count": 37,
+ "collection_position": 2,
+ "dashcards": [
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:47.692004Z",
+    "description": null,
+    "archived": false,
+    "view_count": 21,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "categoria",
+      "lib/original-name": "categoria",
+      "name": "categoria",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "categoria",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "categoria",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "categoria",
+      "display_name": "categoria",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 9,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 15.11111111111111,
+         "mode-fraction": 0.1111111111111111,
+         "top-3-fraction": 0.3333333333333333
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 9,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.8026911510176364,
+         "min": 18200.0,
+         "q1": 73108.0,
+         "q3": 331169.0,
+         "excess-kurtosis": -1.2566576846739546,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.1111111111111111,
+         "top-3-fraction": 0.3333333333333333,
+         "max": 419960.0,
+         "sd": 151658.22952979212,
+         "avg": 169651.88888888888
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Comida: en qué se fue",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:47.690237Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\nSELECT v.categoria, ROUND(SUM(v.valor_pagado)) AS gasto\nFROM finanzas.v_mercado_linea v, sel\nWHERE v.bloque = 'Comida'\n  AND date_trunc('month', v.fecha) = sel.m\nGROUP BY 1\nHAVING SUM(v.valor_pagado) > 0\nORDER BY 2 DESC",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "name": "mes",
+         "id": "704d8a87-2b7a-4a42-92c4-cd91b7bb2409",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "d75de35e-81a5-4265-ba68-c4c9dfc289c8"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 92,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "row",
+    "archived_directly": false,
+    "entity_id": "QLTmt7iIppK-afhb33o55",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "categoria"
+     ],
+     "graph.show_values": true,
+     "graph.x_axis.title_text": "Gasto",
+     "graph.y_axis.title_text": "Categoría",
+     "column_settings": {
+      "[\"name\",\"gasto\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     },
+     "graph.metrics": [
+      "gasto"
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:21.037807Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 169,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 92,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 92,
+   "entity_id": "w3Oy3wAnJYuZGKEPd0BWB",
+   "visualization_settings": {
+    "graph.dimensions": [
+     "categoria"
+    ],
+    "graph.show_values": true,
+    "graph.x_axis.title_text": "Gasto",
+    "graph.y_axis.title_text": "Categoría",
+    "click_behavior": {
+     "type": "crossfilter",
+     "parameterMapping": {
+      "f_categoria": {
+       "id": "f_categoria",
+       "source": {
+        "type": "column",
+        "id": "categoria",
+        "name": "categoria"
+       },
+       "target": {
+        "type": "parameter",
+        "id": "f_categoria"
+       }
+      }
+     }
+    },
+    "column_settings": {
+     "[\"name\",\"gasto\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     }
+    },
+    "graph.metrics": [
+     "gasto"
+    ]
+   },
+   "size_y": 7,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 22
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T03:49:02.569049Z",
+    "description": null,
+    "archived": false,
+    "view_count": 21,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "que",
+      "lib/original-name": "que",
+      "name": "que",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "que",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "que",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "que",
+      "display_name": "que",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 7.363636363636363,
+         "mode-fraction": 0.6363636363636364,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "detalle",
+      "lib/original-name": "detalle",
+      "name": "detalle",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "detalle",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "detalle",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "detalle",
+      "display_name": "detalle",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 11,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 23.272727272727273,
+         "mode-fraction": 0.09090909090909091,
+         "top-3-fraction": 0.2727272727272727
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 11,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.0135692008193096,
+         "min": 1000.0,
+         "q1": 7100.0,
+         "q3": 429350.0,
+         "excess-kurtosis": -0.43556966874295,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.09090909090909091,
+         "top-3-fraction": 0.2727272727272727,
+         "max": 693513.0,
+         "sd": 254327.88891479152,
+         "avg": 206728.36363636365
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "date",
+      "semantic_type": null,
+      "lib/deduplicated-name": "ultima_vez",
+      "lib/original-name": "ultima_vez",
+      "name": "ultima_vez",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "ultima_vez",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "ultima_vez",
+       {
+        "base-type": "type/Date"
+       }
+      ],
+      "effective_type": "type/Date",
+      "lib/desired-column-alias": "ultima_vez",
+      "display_name": "ultima_vez",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 10,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/DateTime": {
+         "earliest": "2025-11-26",
+         "latest": "2026-09-16",
+         "mode-fraction": 0.18181818181818182,
+         "top-3-fraction": 0.36363636363636365
+        }
+       }
+      },
+      "base_type": "type/Date"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Pendientes: sin clasificar y sin cuadrar",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T03:49:02.567171Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\n-- Las dos colas de trabajo en una sola tarjeta.\n--   producto  lo que el bot de Telegram tiene que preguntar\n--   factura   compras sin movimiento en Firefly, casi siempre porque se\n--             pagaron con bono, con puntos o con tarjeta del almacen\nSELECT 'producto' AS que,\n       v.producto AS detalle,\n       ROUND(SUM(v.valor_pagado)) AS gasto,\n       MAX(v.fecha)::date         AS ultima_vez\nFROM finanzas.v_compra v, sel\nWHERE v.tipo = 'Sin clasificar' AND v.fecha < sel.m + interval '1 month'\nGROUP BY 1, 2\nUNION ALL\nSELECT 'factura',\n       f.numero || ' (' || COALESCE(NULLIF(f.medios_pago, ''), 'sin dato') || ')',\n       ROUND(f.total),\n       f.fecha_factura::date\nFROM finanzas.v_factura f, sel\nWHERE NOT f.cuadrada_con_firefly\n  AND f.fecha >= sel.m - interval '2 months'\n  AND f.fecha < sel.m + interval '1 month'\nORDER BY 3 DESC",
+       "template-tags": {
+        "mes": {
+         "id": "077cf192-b968-479b-ae00-d30cb71d5310",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "c619564c-fcfa-4853-827e-b9ede7099788"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "name": "mes",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 100,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "-Vosz-ZX3kKgtapAd8hjf",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"gasto\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:24.497519Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 177,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 100,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 100,
+   "entity_id": "ZOHNU-V7quzuPsSQ9wLnx",
+   "visualization_settings": {
+    "column_settings": {
+     "[\"name\",\"gasto\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     }
+    }
+   },
+   "size_y": 7,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 53
+  },
+  {
+   "size_x": 6,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:19:43.419109Z",
+    "description": "Todo lo cobrado en Éxito, D1, Supermu… incluye mecato y aseo. Para la meta de 1,2M mira «Mercado este mes».",
+    "archived": false,
+    "view_count": 25,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "date",
+      "semantic_type": null,
+      "lib/deduplicated-name": "mes",
+      "lib/original-name": "mes",
+      "name": "mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "mes",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "mes",
+       {
+        "base-type": "type/Date"
+       }
+      ],
+      "effective_type": "type/Date",
+      "lib/desired-column-alias": "mes",
+      "display_name": "mes",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/DateTime": {
+         "earliest": "2025-10-01",
+         "latest": "2026-09-01",
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25
+        }
+       }
+      },
+      "base_type": "type/Date"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.12686431943527712,
+         "min": 353491.0,
+         "q1": 842945.0,
+         "q3": 1274018.0,
+         "excess-kurtosis": 0.5064336258632354,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 1729284.0,
+         "sd": 360309.908760742,
+         "avg": 1035514.0833333334
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Todo lo del súper (con y sin factura)",
+    "document_id": null,
+    "last_used_at": "2026-11-13T14:39:05.165471Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 1137,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:19:43.417418Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\nSELECT date_trunc('month', v.fecha)::date AS mes,\n       ROUND(SUM(v.valor_pagado))         AS gasto\nFROM finanzas.v_mercado_linea v, sel\nWHERE TRUE\n  AND v.fecha >= sel.m - interval '12 months'\n  AND v.fecha < sel.m + interval '1 month'\nGROUP BY 1\nORDER BY 1",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "name": "mes",
+         "id": "7a179bbb-53f7-422e-bc48-3b8692e99e1a",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "6c5d238b-9fcf-4e09-98d0-67874ca0cac2"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 87,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "smartscalar",
+    "archived_directly": false,
+    "entity_id": "Prxceui2Se0PAFqNaJIcQ",
+    "collection_preview": true,
+    "visualization_settings": {
+     "scalar.field": "gasto",
+     "scalar.comparisons": [
+      {
+       "type": "previousPeriod"
+      }
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:17.818185Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 163,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 87,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 87,
+   "entity_id": "-yGtdtVnrTRJxzmmnqDql",
+   "visualization_settings": {
+    "scalar.field": "gasto",
+    "scalar.comparisons": [
+     {
+      "type": "previousPeriod"
+     }
+    ]
+   },
+   "size_y": 4,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 11
+  },
+  {
+   "size_x": 24,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-12-10T02:19:42.955305Z",
+    "description": "Comida + hogar + sin factura = total. «Sin factura» son cargos del súper en Firefly sin factura electrónica (o que pagó otra tarjeta).",
+    "archived": false,
+    "view_count": 24,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "mes",
+      "lib/original-name": "mes",
+      "name": "mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "mes",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "mes",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "mes",
+      "display_name": "mes",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 7.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "comida",
+      "lib/original-name": "comida",
+      "name": "comida",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "comida",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "comida",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "comida",
+      "display_name": "comida",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.932469569982313,
+         "min": 137169.0,
+         "q1": 413242.0,
+         "q3": 624267.0,
+         "excess-kurtosis": 4.824972740355243,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 1933499.0,
+         "sd": 469925.2025992025,
+         "avg": 664715.9166666667
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "hogar",
+      "lib/original-name": "hogar",
+      "name": "hogar",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "hogar",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "hogar",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "hogar",
+      "display_name": "hogar",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.9873159493137578,
+         "min": 5960.0,
+         "q1": 42715.0,
+         "q3": 107495.0,
+         "excess-kurtosis": 1.8904008593884303,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 202035.0,
+         "sd": 51593.574204296434,
+         "avg": 79972.08333333333
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "sin_factura",
+      "lib/original-name": "sin_factura",
+      "name": "sin_factura",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "sin_factura",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "sin_factura",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "sin_factura",
+      "display_name": "sin_factura",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": -0.17231663439171133,
+         "min": 56630.0,
+         "q1": 148800.0,
+         "q3": 569552.0,
+         "excess-kurtosis": -1.1604211990815565,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 780518.0,
+         "sd": 233151.83760781624,
+         "avg": 412606.0833333333
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "total",
+      "lib/original-name": "total",
+      "name": "total",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "total",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "total",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "total",
+      "display_name": "total",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.3192657133300327,
+         "min": 353491.0,
+         "q1": 845003.0,
+         "q3": 1358461.0,
+         "excess-kurtosis": 3.045486254717656,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 2614366.0,
+         "sd": 581472.865708046,
+         "avg": 1157294.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "int8",
+      "semantic_type": null,
+      "lib/deduplicated-name": "compras",
+      "lib/original-name": "compras",
+      "name": "compras",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "compras",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "compras",
+       {
+        "base-type": "type/BigInteger"
+       }
+      ],
+      "effective_type": "type/BigInteger",
+      "lib/desired-column-alias": "compras",
+      "display_name": "compras",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 8,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.771688789866795,
+         "min": 4.0,
+         "q1": 5.0,
+         "q3": 10.0,
+         "excess-kurtosis": -0.9618800203051734,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.5833333333333334,
+         "max": 15.0,
+         "sd": 4.078769868031737,
+         "avg": 8.5
+        }
+       }
+      },
+      "base_type": "type/BigInteger"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Resumen mensual",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:19:47.046279Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:19:42.929934Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\n-- Esto era una tabla dinamica (pivot) y no funcionaba: Metabase solo las\n-- admite en preguntas del constructor, no en SQL nativo. Como tabla normal\n-- con una columna por bloque dice lo mismo y ademas se imprime.\nSELECT to_char(date_trunc('month', v.fecha), 'YYYY-MM')                  AS mes,\n       ROUND(SUM(v.valor_pagado) FILTER (WHERE v.bloque = 'Comida'))     AS comida,\n       ROUND(SUM(v.valor_pagado) FILTER (WHERE v.bloque = 'Hogar y cuidado'))\n                                                                        AS hogar,\n       ROUND(SUM(v.valor_pagado) FILTER (WHERE v.bloque = 'Sin detalle'))\n                                                                        AS sin_factura,\n       ROUND(SUM(v.valor_pagado))                                        AS total,\n       COUNT(DISTINCT v.cufe)                                            AS compras\nFROM finanzas.v_mercado_linea v, sel\nWHERE v.fecha >= sel.m - interval '11 months'\n  AND v.fecha < sel.m + interval '1 month'\nGROUP BY 1\nORDER BY 1 DESC",
+       "template-tags": {
+        "mes": {
+         "widget-type": "date/all-options",
+         "name": "mes",
+         "id": "f23c47f5-0da5-46a0-a797-0a4a847c08f0",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "cdd6be70-5e72-4ccd-9af4-5e7f99a1c4cb"
+          },
+          873
+         ],
+         "type": "dimension",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 91,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "Opoh0z3pzp-65lVcqdOkR",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"comida\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"hogar\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"total\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:20.607817Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 168,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 91,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 91,
+   "entity_id": "Lb0usR4gsIKyNOqnZapjo",
+   "visualization_settings": {
+    "column_settings": {
+     "[\"name\",\"comida\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     },
+     "[\"name\",\"hogar\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     },
+     "[\"name\",\"total\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     }
+    }
+   },
+   "size_y": 8,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 37
+  },
+  {
+   "size_x": 24,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:48.44134Z",
+    "description": null,
+    "archived": false,
+    "view_count": 36,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "categoria",
+      "lib/original-name": "categoria",
+      "name": "categoria",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "categoria",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "categoria",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "categoria",
+      "display_name": "categoria",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 9,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 15.904109589041095,
+         "mode-fraction": 0.4657534246575342,
+         "top-3-fraction": 0.7123287671232876
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "producto",
+      "lib/original-name": "producto",
+      "name": "producto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "producto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "producto",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "producto",
+      "display_name": "producto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 73,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 17.753424657534246,
+         "mode-fraction": 0.0136986301369863,
+         "top-3-fraction": 0.0410958904109589
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "unidades",
+      "lib/original-name": "unidades",
+      "name": "unidades",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "unidades",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "unidades",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "unidades",
+      "display_name": "unidades",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 25,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.2529544729166955,
+         "min": 0.39,
+         "q1": 1.0,
+         "q3": 2.0,
+         "excess-kurtosis": 0.9317378063859634,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.410958904109589,
+         "top-3-fraction": 0.6712328767123288,
+         "max": 4.9,
+         "sd": 1.0142471771602193,
+         "avg": 1.7145205479452055
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "int8",
+      "semantic_type": null,
+      "lib/deduplicated-name": "veces",
+      "lib/original-name": "veces",
+      "name": "veces",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "veces",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "veces",
+       {
+        "base-type": "type/BigInteger"
+       }
+      ],
+      "effective_type": "type/BigInteger",
+      "lib/desired-column-alias": "veces",
+      "display_name": "veces",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.6789515365481305,
+         "min": 1.0,
+         "q1": 1.0,
+         "q3": 2.0,
+         "excess-kurtosis": 2.889475100049882,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.5342465753424658,
+         "top-3-fraction": 0.9452054794520548,
+         "max": 5.0,
+         "sd": 0.9009127791392674,
+         "avg": 1.6575342465753429
+        }
+       }
+      },
+      "base_type": "type/BigInteger"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 73,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 2.6275042639791777,
+         "min": 1063.0,
+         "q1": 7296.0,
+         "q3": 28768.0,
+         "excess-kurtosis": 9.170593049690279,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.0136986301369863,
+         "top-3-fraction": 0.0410958904109589,
+         "max": 128908.0,
+         "sd": 21713.260450761136,
+         "avg": 20915.986301369867
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Comida: qué compraste",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:48.439616Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\nSELECT v.categoria,\n       v.producto,\n       ROUND(SUM(v.cantidad), 2)  AS unidades,\n       COUNT(*)                   AS veces,\n       ROUND(SUM(v.valor_pagado)) AS gasto\nFROM finanzas.v_mercado_linea v, sel\nWHERE v.bloque = 'Comida'\n  AND date_trunc('month', v.fecha) = sel.m\n  [[AND v.categoria = {{categoria}}]]\nGROUP BY 1, 2\nORDER BY v.categoria, gasto DESC",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "categoria": {
+         "name": "categoria",
+         "id": "94d46728-a542-4400-9537-1967767c6ca8",
+         "display-name": "Categoría",
+         "type": "text",
+         "required": false
+        },
+        "mes": {
+         "name": "mes",
+         "id": "9636ff35-404f-41db-ba0b-e5ab49c62f98",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "7efaddc8-67d6-44e6-a309-537295d39c95"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 93,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "VyCVdTTb1tbbDBKLAuKJ2",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"gasto\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:21.429842Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 170,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 93,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    },
+    {
+     "parameter_id": "f_categoria",
+     "card_id": 93,
+     "target": [
+      "variable",
+      [
+       "template-tag",
+       "categoria"
+      ]
+     ]
+    }
+   ],
+   "card_id": 93,
+   "entity_id": "BnUmvo3zQDOrCypBsNLSe",
+   "visualization_settings": {
+    "column_settings": {
+     "[\"name\",\"gasto\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     }
+    }
+   },
+   "size_y": 12,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 60
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:55.735389Z",
+    "description": null,
+    "archived": false,
+    "view_count": 21,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "categoria",
+      "lib/original-name": "categoria",
+      "name": "categoria",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "categoria",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "categoria",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "categoria",
+      "display_name": "categoria",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 11.75,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.4135042812586862,
+         "min": 5791.0,
+         "q1": 5791.0,
+         "q3": 19353.0,
+         "excess-kurtosis": 2.0473016590380446,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 45050.0,
+         "sd": 17265.701402395058,
+         "avg": 20523.75
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Hogar y cuidado: en qué se fue",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:55.733637Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\nSELECT v.categoria, ROUND(SUM(v.valor_pagado)) AS gasto\nFROM finanzas.v_mercado_linea v, sel\nWHERE v.bloque = 'Hogar y cuidado'\n  AND date_trunc('month', v.fecha) = sel.m\nGROUP BY 1\nHAVING SUM(v.valor_pagado) > 0\nORDER BY 2 DESC",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "name": "mes",
+         "id": "20c733c9-104c-4b3e-80cc-73249f78713a",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "2b589984-6b6e-486d-b1ce-3efd30329fda"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 94,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "row",
+    "archived_directly": false,
+    "entity_id": "nbkq0k5xm0T1qiFVzQZht",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "categoria"
+     ],
+     "graph.show_values": true,
+     "graph.x_axis.title_text": "Gasto",
+     "graph.y_axis.title_text": "Categoría",
+     "column_settings": {
+      "[\"name\",\"gasto\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     },
+     "graph.metrics": [
+      "gasto"
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:21.844907Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 12,
+   "id": 171,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 94,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 94,
+   "entity_id": "H5D9HmhD_OmlBKvTiiZHy",
+   "visualization_settings": {
+    "graph.dimensions": [
+     "categoria"
+    ],
+    "graph.show_values": true,
+    "graph.x_axis.title_text": "Gasto",
+    "graph.y_axis.title_text": "Categoría",
+    "click_behavior": {
+     "type": "crossfilter",
+     "parameterMapping": {
+      "f_categoria": {
+       "id": "f_categoria",
+       "source": {
+        "type": "column",
+        "id": "categoria",
+        "name": "categoria"
+       },
+       "target": {
+        "type": "parameter",
+        "id": "f_categoria"
+       }
+      }
+     }
+    },
+    "column_settings": {
+     "[\"name\",\"gasto\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     }
+    },
+    "graph.metrics": [
+     "gasto"
+    ]
+   },
+   "size_y": 7,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 22
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:56.433971Z",
+    "description": null,
+    "archived": false,
+    "view_count": 32,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "categoria",
+      "lib/original-name": "categoria",
+      "name": "categoria",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "categoria",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "categoria",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "categoria",
+      "display_name": "categoria",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 11.8,
+         "mode-fraction": 0.4,
+         "top-3-fraction": 0.9
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "producto",
+      "lib/original-name": "producto",
+      "name": "producto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "producto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "producto",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "producto",
+      "display_name": "producto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 10,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 17.9,
+         "mode-fraction": 0.1,
+         "top-3-fraction": 0.3
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "unidades",
+      "lib/original-name": "unidades",
+      "name": "unidades",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "unidades",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "unidades",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "unidades",
+      "display_name": "unidades",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 3,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 2.2610214996907736,
+         "min": 1.0,
+         "q1": 1.0,
+         "q3": 2.0,
+         "excess-kurtosis": 5.879417943648051,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.5,
+         "top-3-fraction": 1.0,
+         "max": 5.0,
+         "sd": 1.2292725943057181,
+         "avg": 1.7999999999999998
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "int8",
+      "semantic_type": null,
+      "lib/deduplicated-name": "veces",
+      "lib/original-name": "veces",
+      "name": "veces",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "veces",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "veces",
+       {
+        "base-type": "type/BigInteger"
+       }
+      ],
+      "effective_type": "type/BigInteger",
+      "lib/desired-column-alias": "veces",
+      "display_name": "veces",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 3,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 2.405305699235745,
+         "min": 1.0,
+         "q1": 1.0,
+         "q3": 2.0,
+         "excess-kurtosis": 6.3364159606803385,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.6,
+         "top-3-fraction": 1.0,
+         "max": 5.0,
+         "sd": 1.2516655570345725,
+         "avg": 1.7
+        }
+       }
+      },
+      "base_type": "type/BigInteger"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 10,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.2044858220550954,
+         "min": 291.0,
+         "q1": 2750.0,
+         "q3": 11901.0,
+         "excess-kurtosis": 0.06321503925973371,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.1,
+         "top-3-fraction": 0.3,
+         "max": 23150.0,
+         "sd": 8225.938571913171,
+         "avg": 8209.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Hogar y cuidado: qué compraste",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:56.432542Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\nSELECT v.categoria,\n       v.producto,\n       ROUND(SUM(v.cantidad), 2)  AS unidades,\n       COUNT(*)                   AS veces,\n       ROUND(SUM(v.valor_pagado)) AS gasto\nFROM finanzas.v_mercado_linea v, sel\nWHERE v.bloque = 'Hogar y cuidado'\n  AND date_trunc('month', v.fecha) = sel.m\n  [[AND v.categoria = {{categoria}}]]\nGROUP BY 1, 2\nORDER BY v.categoria, gasto DESC",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "categoria": {
+         "name": "categoria",
+         "id": "77cf2c60-9e01-4672-ac93-557220b00649",
+         "display-name": "Categoría",
+         "type": "text",
+         "required": false
+        },
+        "mes": {
+         "name": "mes",
+         "id": "9f3d402f-30b2-4b75-9ec2-99e08e28ef5f",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "7d63de88-a56a-48c7-b7b5-fca586945ede"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 95,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "2TiyIm82tFZR2Siew9zwh",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"gasto\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:22.291918Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 12,
+   "id": 172,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 95,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    },
+    {
+     "parameter_id": "f_categoria",
+     "card_id": 95,
+     "target": [
+      "variable",
+      [
+       "template-tag",
+       "categoria"
+      ]
+     ]
+    }
+   ],
+   "card_id": 95,
+   "entity_id": "TWTcJsdYSkZo6eDzpwunn",
+   "visualization_settings": {
+    "column_settings": {
+     "[\"name\",\"gasto\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     }
+    }
+   },
+   "size_y": 7,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 53
+  },
+  {
+   "size_x": 6,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T03:48:42.201009Z",
+    "description": null,
+    "archived": false,
+    "view_count": 29,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "date",
+      "semantic_type": null,
+      "lib/deduplicated-name": "mes",
+      "lib/original-name": "mes",
+      "name": "mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "mes",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "mes",
+       {
+        "base-type": "type/Date"
+       }
+      ],
+      "effective_type": "type/Date",
+      "lib/desired-column-alias": "mes",
+      "display_name": "mes",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/DateTime": {
+         "earliest": "2025-10-01",
+         "latest": "2026-09-01",
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25
+        }
+       }
+      },
+      "base_type": "type/Date"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.2087381928886296,
+         "min": 29133.0,
+         "q1": 138043.0,
+         "q3": 335134.0,
+         "excess-kurtosis": 1.8039331849615712,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 692082.0,
+         "sd": 184755.48098604914,
+         "avg": 250642.25
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Ahorro por descuentos",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T03:48:47.366074Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\nSELECT date_trunc('month', f.fecha)::date AS mes,\n       ROUND(SUM(f.ahorro))               AS gasto\nFROM finanzas.v_factura f, sel\nWHERE f.fecha >= sel.m - interval '12 months'\n  AND f.fecha < sel.m + interval '1 month'\nGROUP BY 1\nORDER BY 1",
+       "template-tags": {
+        "mes": {
+         "id": "0c534124-f7af-4698-abea-bab7e03e7dcb",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "8e9e57c7-58c8-4438-aed0-2be8a7c4a54b"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "name": "mes",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 75,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "smartscalar",
+    "archived_directly": false,
+    "entity_id": "b7BdXCDejfJPqSsdz-rV6",
+    "collection_preview": true,
+    "visualization_settings": {
+     "scalar.field": "gasto",
+     "scalar.comparisons": [
+      {
+       "type": "previousPeriod"
+      }
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T03:15:53.378499Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 18,
+   "id": 166,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 75,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 75,
+   "entity_id": "CxJsOS45SadphGFXDgX9r",
+   "visualization_settings": {
+    "scalar.field": "gasto",
+    "scalar.comparisons": [
+     {
+      "type": "previousPeriod"
+     }
+    ]
+   },
+   "size_y": 4,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 11
+  },
+  {
+   "size_x": 24,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:54.016987Z",
+    "description": null,
+    "archived": false,
+    "view_count": 22,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "date",
+      "semantic_type": null,
+      "lib/deduplicated-name": "mes",
+      "lib/original-name": "mes",
+      "name": "mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "mes",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "mes",
+       {
+        "base-type": "type/Date"
+       }
+      ],
+      "effective_type": "type/Date",
+      "lib/desired-column-alias": "mes",
+      "display_name": "mes",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/DateTime": {
+         "earliest": "2025-10-01",
+         "latest": "2026-09-01",
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25
+        }
+       }
+      },
+      "base_type": "type/Date"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "comida",
+      "lib/original-name": "comida",
+      "name": "comida",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "comida",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "comida",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "comida",
+      "display_name": "comida",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.728331878759129,
+         "min": 137169.0,
+         "q1": 391485.0,
+         "q3": 621187.0,
+         "excess-kurtosis": 4.532930275222997,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 1526866.0,
+         "sd": 354312.0616209116,
+         "avg": 584382.6666666666
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "hogar",
+      "lib/original-name": "hogar",
+      "name": "hogar",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "hogar",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "hogar",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "hogar",
+      "display_name": "hogar",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.413380831299909,
+         "min": 5960.0,
+         "q1": 42715.0,
+         "q3": 82095.0,
+         "excess-kurtosis": 1.3234500769758046,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 223164.0,
+         "sd": 65086.948463830544,
+         "avg": 84417.83333333333
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "promedio_3m",
+      "lib/original-name": "promedio_3m",
+      "name": "promedio_3m",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "promedio_3m",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "promedio_3m",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "promedio_3m",
+      "display_name": "promedio_3m",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.08333333333333333
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.7061416424070861,
+         "min": 742792.0,
+         "q1": 792869.0,
+         "q3": 1073506.0,
+         "excess-kurtosis": -0.43555599169395887,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.09090909090909091,
+         "top-3-fraction": 0.2727272727272727,
+         "max": 1192836.0,
+         "sd": 143857.03130292552,
+         "avg": 917463.9090909092
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Gasto mes a mes: comida y hogar",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:54.015472Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\n-- Las barras son el gasto del mes partido en dos; la linea punteada es el\n-- promedio de los tres meses anteriores. Un mes por encima de su propia linea\n-- es un mes caro de verdad, no uno que se ve alto al lado del anterior.\n, mensual AS (\n  SELECT date_trunc('month', v.fecha)::date AS mes,\n         SUM(v.valor_pagado) FILTER (WHERE v.bloque = 'Comida')          AS comida,\n         SUM(v.valor_pagado) FILTER (WHERE v.bloque = 'Hogar y cuidado') AS hogar,\n         SUM(v.valor_pagado)                                            AS total\n  FROM finanzas.v_mercado_linea v, sel\n  WHERE v.fecha >= sel.m - interval '14 months'\n    AND v.fecha < sel.m + interval '1 month'\n  GROUP BY 1\n)\nSELECT mes,\n       ROUND(COALESCE(comida, 0)) AS comida,\n       ROUND(COALESCE(hogar, 0))  AS hogar,\n       ROUND(AVG(total) OVER (ORDER BY mes\n             ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING)) AS promedio_3m\nFROM mensual, sel\nWHERE mes > sel.m - interval '12 months'\nORDER BY mes",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "name": "mes",
+         "id": "2825b8f5-83d6-4498-87b1-368c799a6df0",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "c0efa725-8cac-4497-91d3-4efd6490a9a4"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 90,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "combo",
+    "archived_directly": false,
+    "entity_id": "vNqgaBPg7gmdmSdCYxd7O",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "mes"
+     ],
+     "graph.show_values": true,
+     "stackable.stack_type": "stacked",
+     "series_settings": {
+      "comida": {
+       "display": "bar"
+      },
+      "hogar": {
+       "display": "bar"
+      },
+      "promedio_3m": {
+       "display": "line",
+       "line.style": "dashed"
+      }
+     },
+     "graph.x_axis.title_text": "Mes",
+     "graph.y_axis.title_text": "Gasto",
+     "graph.metrics": [
+      "comida",
+      "hogar",
+      "promedio_3m"
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:20.133143Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 167,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 90,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 90,
+   "entity_id": "ut-Ploa88__nUf3imle-O",
+   "visualization_settings": {
+    "graph.dimensions": [
+     "mes"
+    ],
+    "graph.show_values": true,
+    "stackable.stack_type": "stacked",
+    "series_settings": {
+     "comida": {
+      "display": "bar"
+     },
+     "hogar": {
+      "display": "bar"
+     },
+     "promedio_3m": {
+      "display": "line",
+      "line.style": "dashed"
+     }
+    },
+    "graph.x_axis.title_text": "Mes",
+    "graph.y_axis.title_text": "Gasto",
+    "graph.metrics": [
+     "comida",
+     "hogar",
+     "promedio_3m"
+    ]
+   },
+   "size_y": 7,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 15
+  },
+  {
+   "size_x": 6,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:46.931987Z",
+    "description": null,
+    "archived": false,
+    "view_count": 23,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "date",
+      "semantic_type": null,
+      "lib/deduplicated-name": "mes",
+      "lib/original-name": "mes",
+      "name": "mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "mes",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "mes",
+       {
+        "base-type": "type/Date"
+       }
+      ],
+      "effective_type": "type/Date",
+      "lib/desired-column-alias": "mes",
+      "display_name": "mes",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/DateTime": {
+         "earliest": "2025-10-01",
+         "latest": "2026-09-01",
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25
+        }
+       }
+      },
+      "base_type": "type/Date"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.728331878759129,
+         "min": 137169.0,
+         "q1": 391485.0,
+         "q3": 621187.0,
+         "excess-kurtosis": 4.532930275222997,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 1526866.0,
+         "sd": 354312.0616209116,
+         "avg": 584382.6666666666
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Comida",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 995,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:46.930292Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\nSELECT date_trunc('month', v.fecha)::date AS mes,\n       ROUND(SUM(v.valor_pagado))         AS gasto\nFROM finanzas.v_mercado_linea v, sel\nWHERE v.bloque = 'Comida'\n  AND v.fecha >= sel.m - interval '12 months'\n  AND v.fecha < sel.m + interval '1 month'\nGROUP BY 1\nORDER BY 1",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "name": "mes",
+         "id": "78483609-4d56-4ebc-8d41-328432f96424",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "08480c6d-bb43-4045-bd4f-fc27fe9ecc08"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 88,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "smartscalar",
+    "archived_directly": false,
+    "entity_id": "2nMFaty4qeCrkK1lMkgIr",
+    "collection_preview": true,
+    "visualization_settings": {
+     "scalar.field": "gasto",
+     "scalar.comparisons": [
+      {
+       "type": "previousPeriod"
+      }
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:18.506344Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 6,
+   "id": 164,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 88,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 88,
+   "entity_id": "jHHasP25R745dkXZLJOfp",
+   "visualization_settings": {
+    "scalar.field": "gasto",
+    "scalar.comparisons": [
+     {
+      "type": "previousPeriod"
+     }
+    ]
+   },
+   "size_y": 4,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 11
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:50.683604Z",
+    "description": null,
+    "archived": false,
+    "view_count": 21,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "donde",
+      "lib/original-name": "donde",
+      "name": "donde",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "donde",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "donde",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "donde",
+      "display_name": "donde",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 11.833333333333334,
+         "mode-fraction": 0.16666666666666666,
+         "top-3-fraction": 0.5
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 6,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.8758778266848144,
+         "min": 1000.0,
+         "q1": 1589.0,
+         "q3": 413044.0,
+         "excess-kurtosis": 3.42054085327843,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.16666666666666666,
+         "top-3-fraction": 0.5,
+         "max": 1116291.0,
+         "sd": 433246.3971907903,
+         "avg": 288214.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Dónde compraste",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:50.682072Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\nSELECT v.cadena || COALESCE(' - ' || v.sede, '') AS donde,\n       ROUND(SUM(v.valor_pagado))                AS gasto\nFROM finanzas.v_mercado_linea v, sel\nWHERE date_trunc('month', v.fecha) = sel.m\nGROUP BY 1\nORDER BY 2 DESC",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "name": "mes",
+         "id": "14969665-4c24-4cf9-9560-d6a1232ccd4e",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "45179ca7-96c4-4da3-9690-dbc3f7e17d8f"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 98,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "row",
+    "archived_directly": false,
+    "entity_id": "DjTcl3r42PsY9JJdPelNt",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "donde"
+     ],
+     "graph.show_values": true,
+     "graph.x_axis.title_text": "Gasto",
+     "graph.y_axis.title_text": "Almacén",
+     "column_settings": {
+      "[\"name\",\"gasto\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     },
+     "graph.metrics": [
+      "gasto"
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:23.526358Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 175,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 98,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 98,
+   "entity_id": "jCQdmJSFFDBg3Z3Ly0um1",
+   "visualization_settings": {
+    "graph.dimensions": [
+     "donde"
+    ],
+    "graph.show_values": true,
+    "graph.x_axis.title_text": "Gasto",
+    "graph.y_axis.title_text": "Almacén",
+    "column_settings": {
+     "[\"name\",\"gasto\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     }
+    },
+    "graph.metrics": [
+     "gasto"
+    ]
+   },
+   "size_y": 8,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 45
+  },
+  {
+   "size_x": 6,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:55.01924Z",
+    "description": null,
+    "archived": false,
+    "view_count": 23,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "date",
+      "semantic_type": null,
+      "lib/deduplicated-name": "mes",
+      "lib/original-name": "mes",
+      "name": "mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "mes",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "mes",
+       {
+        "base-type": "type/Date"
+       }
+      ],
+      "effective_type": "type/Date",
+      "lib/desired-column-alias": "mes",
+      "display_name": "mes",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/DateTime": {
+         "earliest": "2025-10-01",
+         "latest": "2026-09-01",
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25
+        }
+       }
+      },
+      "base_type": "type/Date"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.413380831299909,
+         "min": 5960.0,
+         "q1": 42715.0,
+         "q3": 82095.0,
+         "excess-kurtosis": 1.3234500769758046,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 223164.0,
+         "sd": 65086.948463830544,
+         "avg": 84417.83333333333
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Hogar, aseo y cuidado",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 995,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:55.017561Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\nSELECT date_trunc('month', v.fecha)::date AS mes,\n       ROUND(SUM(v.valor_pagado))         AS gasto\nFROM finanzas.v_mercado_linea v, sel\nWHERE v.bloque = 'Hogar y cuidado'\n  AND v.fecha >= sel.m - interval '12 months'\n  AND v.fecha < sel.m + interval '1 month'\nGROUP BY 1\nORDER BY 1",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "name": "mes",
+         "id": "c1326762-069b-4fd0-b6ea-b087e17740cf",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "de49623d-08d6-4a47-b369-316c46384865"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 89,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "smartscalar",
+    "archived_directly": false,
+    "entity_id": "lJpseBkfC7yVWCr8OVySL",
+    "collection_preview": true,
+    "visualization_settings": {
+     "scalar.field": "gasto",
+     "scalar.comparisons": [
+      {
+       "type": "previousPeriod"
+      }
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:19.012005Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 12,
+   "id": 165,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 89,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 89,
+   "entity_id": "VbcmxbpNtX8OQfjQ6ZdAj",
+   "visualization_settings": {
+    "scalar.field": "gasto",
+    "scalar.comparisons": [
+     {
+      "type": "previousPeriod"
+     }
+    ]
+   },
+   "size_y": 4,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 11
+  },
+  {
+   "size_x": 24,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:46.194593Z",
+    "description": null,
+    "archived": false,
+    "view_count": 21,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "bloque",
+      "lib/original-name": "bloque",
+      "name": "bloque",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "bloque",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "bloque",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "bloque",
+      "display_name": "bloque",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 3,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 9.066666666666666,
+         "mode-fraction": 0.6,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "categoria",
+      "lib/original-name": "categoria",
+      "name": "categoria",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "categoria",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "categoria",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "categoria",
+      "display_name": "categoria",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 15,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 13.733333333333333,
+         "mode-fraction": 0.06666666666666667,
+         "top-3-fraction": 0.2
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "int8",
+      "semantic_type": null,
+      "lib/deduplicated-name": "productos",
+      "lib/original-name": "productos",
+      "name": "productos",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "productos",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "productos",
+       {
+        "base-type": "type/BigInteger"
+       }
+      ],
+      "effective_type": "type/BigInteger",
+      "lib/desired-column-alias": "productos",
+      "display_name": "productos",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 8,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 3.1214888583546347,
+         "min": 0.0,
+         "q1": 1.0,
+         "q3": 7.0,
+         "excess-kurtosis": 10.699491218956567,
+         "zero-fraction": 0.1333333333333333,
+         "mode-fraction": 0.2,
+         "top-3-fraction": 0.4666666666666667,
+         "max": 34.0,
+         "sd": 8.416537009845275,
+         "avg": 5.533333333333332
+        }
+       }
+      },
+      "base_type": "type/BigInteger"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "unidades",
+      "lib/original-name": "unidades",
+      "name": "unidades",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "unidades",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "unidades",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "unidades",
+      "display_name": "unidades",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 13,
+        "nil%": 0.1333333333333333
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 2.794269127351855,
+         "min": 1.0,
+         "q1": 4.0,
+         "q3": 12.0,
+         "excess-kurtosis": 8.735615147248627,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.15384615384615385,
+         "top-3-fraction": 0.3076923076923077,
+         "max": 53.8,
+         "sd": 13.85727615962468,
+         "avg": 11.007692307692306
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gasto",
+      "lib/original-name": "gasto",
+      "name": "gasto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gasto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gasto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gasto",
+      "display_name": "gasto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 15,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.4312157838569788,
+         "min": 4493.0,
+         "q1": 18200.0,
+         "q3": 120593.0,
+         "excess-kurtosis": 0.7641455635515095,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.06666666666666667,
+         "top-3-fraction": 0.2,
+         "max": 419960.0,
+         "sd": 136196.24280619423,
+         "avg": 115285.66666666667
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "pct_del_mes",
+      "lib/original-name": "pct_del_mes",
+      "name": "pct_del_mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "pct_del_mes",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "pct_del_mes",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "pct_del_mes",
+      "display_name": "pct_del_mes",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 13,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.4320485739139281,
+         "min": 0.3,
+         "q1": 1.1,
+         "q3": 7.0,
+         "excess-kurtosis": 0.764624784000218,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.13333333333333333,
+         "top-3-fraction": 0.3333333333333333,
+         "max": 24.3,
+         "sd": 7.878947234485679,
+         "avg": 6.673333333333335
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "promedio_6m",
+      "lib/original-name": "promedio_6m",
+      "name": "promedio_6m",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "promedio_6m",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "promedio_6m",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "promedio_6m",
+      "display_name": "promedio_6m",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 15,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 3.279066095538477,
+         "min": 70.0,
+         "q1": 8468.0,
+         "q3": 101354.0,
+         "excess-kurtosis": 11.578223967411336,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.06666666666666667,
+         "top-3-fraction": 0.2,
+         "max": 496166.0,
+         "sd": 124154.93112984736,
+         "avg": 69697.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "diferencia",
+      "lib/original-name": "diferencia",
+      "name": "diferencia",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "diferencia",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "diferencia",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "diferencia",
+      "display_name": "diferencia",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 15,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": -1.0426596339335812,
+         "min": -380336.0,
+         "q1": 3500.0,
+         "q3": 88211.0,
+         "excess-kurtosis": 4.006739024320931,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.06666666666666667,
+         "top-3-fraction": 0.2,
+         "max": 311738.0,
+         "sd": 154433.92793628149,
+         "avg": 45588.59999999999
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Balance de la canasta: cuánto pesa cada cosa",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:46.192794Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\n-- Cuanto pesa cada categoria en el mes y como se compara con su propio\n-- promedio de los seis meses anteriores. Es la tabla que dice si este mes se\n-- fue en carne, en mecato o en aseo.\n, act AS (\n  SELECT v.bloque, v.categoria,\n         SUM(v.valor_pagado)     AS gasto,\n         SUM(v.cantidad)         AS unidades,\n         COUNT(DISTINCT v.codigo) AS productos\n  FROM finanzas.v_mercado_linea v, sel\n  WHERE date_trunc('month', v.fecha) = sel.m\n  GROUP BY 1, 2\n), prev AS (\n  SELECT v.categoria, SUM(v.valor_pagado) / 6.0 AS gasto\n  FROM finanzas.v_mercado_linea v, sel\n  WHERE date_trunc('month', v.fecha) < sel.m\n    AND date_trunc('month', v.fecha) >= sel.m - interval '6 months'\n  GROUP BY 1\n)\nSELECT a.bloque,\n       a.categoria,\n       a.productos,\n       ROUND(a.unidades, 1)                                    AS unidades,\n       ROUND(a.gasto)                                          AS gasto,\n       ROUND(100.0 * a.gasto / SUM(a.gasto) OVER (), 1)        AS pct_del_mes,\n       ROUND(COALESCE(p.gasto, 0))                             AS promedio_6m,\n       ROUND(a.gasto - COALESCE(p.gasto, 0))                   AS diferencia\nFROM act a\nLEFT JOIN prev p ON p.categoria = a.categoria\nORDER BY a.gasto DESC",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "name": "mes",
+         "id": "1fe0ccd4-73dc-4dc6-a1d4-941eed39482c",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "98efb506-7f7f-4e4d-a6ac-60c293e23c4b"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 96,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "WPCcuAlwyZTrIoxB_oljR",
+    "collection_preview": true,
+    "visualization_settings": {
+     "column_settings": {
+      "[\"name\",\"gasto\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"promedio_6m\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"diferencia\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:22.701651Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 173,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 96,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 96,
+   "entity_id": "JjSMlW6guv_unXSq48gq6",
+   "visualization_settings": {
+    "column_settings": {
+     "[\"name\",\"gasto\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     },
+     "[\"name\",\"promedio_6m\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     },
+     "[\"name\",\"diferencia\"]": {
+      "number_style": "currency",
+      "currency": "COP",
+      "currency_style": "symbol",
+      "decimals": 0
+     }
+    }
+   },
+   "size_y": 8,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 29
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-19T04:11:59.627796Z",
+    "description": null,
+    "archived": false,
+    "view_count": 21,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "categoria",
+      "lib/original-name": "categoria",
+      "name": "categoria",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "categoria",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "categoria",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "categoria",
+      "display_name": "categoria",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 14.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "este_mes",
+      "lib/original-name": "este_mes",
+      "name": "este_mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "este_mes",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "este_mes",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "este_mes",
+      "display_name": "este_mes",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.1867040269035654,
+         "min": 18200.0,
+         "q1": 37702.0,
+         "q3": 120593.0,
+         "excess-kurtosis": -0.10760306092867644,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 419960.0,
+         "sd": 140132.74501527168,
+         "avg": 142258.33333333334
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "promedio_6m",
+      "lib/original-name": "promedio_6m",
+      "name": "promedio_6m",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "promedio_6m",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "promedio_6m",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "promedio_6m",
+      "display_name": "promedio_6m",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 3.002418759795419,
+         "min": 8468.0,
+         "q1": 22469.0,
+         "q3": 101354.0,
+         "excess-kurtosis": 9.588503265774797,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 496166.0,
+         "sd": 134538.50052756106,
+         "avg": 86366.75
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Qué se salió de lo normal este mes",
+    "document_id": null,
+    "last_used_at": "2026-09-19T05:12:36.454309Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-19T04:11:59.626121Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH sel AS (\n  SELECT COALESCE(\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra WHERE {{mes}}),\n    (SELECT date_trunc('month', MAX(fecha)) FROM finanzas.v_compra)\n  ) AS m\n)\n, act AS (\n  SELECT v.categoria, SUM(v.valor_pagado) AS v\n  FROM finanzas.v_mercado_linea v, sel\n  WHERE date_trunc('month', v.fecha) = sel.m\n  GROUP BY 1\n), prev AS (\n  SELECT v.categoria, SUM(v.valor_pagado) / 6.0 AS v\n  FROM finanzas.v_mercado_linea v, sel\n  WHERE date_trunc('month', v.fecha) < sel.m\n    AND date_trunc('month', v.fecha) >= sel.m - interval '6 months'\n  GROUP BY 1\n)\nSELECT COALESCE(a.categoria, p.categoria) AS categoria,\n       ROUND(COALESCE(a.v, 0))            AS este_mes,\n       ROUND(COALESCE(p.v, 0))            AS promedio_6m\nFROM act a\nFULL OUTER JOIN prev p ON p.categoria = a.categoria\nORDER BY 2 DESC\nLIMIT 12",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "name": "mes",
+         "id": "a76635d4-f4d9-40cf-81b2-f7518a79a176",
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "b6f0745b-5dab-49a8-bda4-b34a4d6c3048"
+          },
+          873
+         ],
+         "type": "dimension",
+         "widget-type": "date/all-options",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 97,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "bar",
+    "archived_directly": false,
+    "entity_id": "PR9dLRZvBpllHyr-AGWTk",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "categoria"
+     ],
+     "graph.show_values": true,
+     "graph.x_axis.title_text": "Categoría",
+     "graph.y_axis.title_text": "Gasto",
+     "graph.metrics": [
+      "este_mes",
+      "promedio_6m"
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-02T05:28:23.067181Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 12,
+   "id": 174,
+   "parameter_mappings": [
+    {
+     "parameter_id": "f_mercado",
+     "card_id": 97,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 97,
+   "entity_id": "Ybs_qf3RzdtdWr8qb6Zcs",
+   "visualization_settings": {
+    "graph.dimensions": [
+     "categoria"
+    ],
+    "graph.show_values": true,
+    "graph.x_axis.title_text": "Categoría",
+    "graph.y_axis.title_text": "Gasto",
+    "graph.metrics": [
+     "este_mes",
+     "promedio_6m"
+    ]
+   },
+   "size_y": 8,
+   "dashboard_id": 5,
+   "created_at": "2026-09-02T05:31:15.392194Z",
+   "row": 45
+  },
+  {
+   "size_x": 16,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Fruver, carne y alacena: 200k cada uno por quincena. Aseo y casa: 100k al mes. Sale de las facturas del súper.",
+    "archived": false,
+    "view_count": 1,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Sobre",
+      "lib/original-name": "Sobre",
+      "name": "Sobre",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Sobre",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Sobre",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Sobre",
+      "display_name": "Sobre",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 10.25,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Periodo",
+      "lib/original-name": "Periodo",
+      "name": "Periodo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Periodo",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Periodo",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Periodo",
+      "display_name": "Periodo",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 9.75,
+         "mode-fraction": 0.75,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Gastado",
+      "lib/original-name": "Gastado",
+      "name": "Gastado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Gastado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Gastado",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Gastado",
+      "display_name": "Gastado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.22107091269046006,
+         "min": 44898.0,
+         "q1": 44898.0,
+         "q3": 158694.0,
+         "excess-kurtosis": -2.21765643908158,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 216690.0,
+         "sd": 76160.39774712315,
+         "avg": 126783.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Tope",
+      "lib/original-name": "Tope",
+      "name": "Tope",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Tope",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Tope",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Tope",
+      "display_name": "Tope",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": -2.0,
+         "min": 100000.0,
+         "q1": 100000.0,
+         "q3": 200000.0,
+         "excess-kurtosis": 4.0,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.75,
+         "top-3-fraction": 1.0,
+         "max": 200000.0,
+         "sd": 50000.0,
+         "avg": 175000.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Queda",
+      "lib/original-name": "Queda",
+      "name": "Queda",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Queda",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Queda",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Queda",
+      "display_name": "Queda",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.0013755935586565074,
+         "min": -16690.0,
+         "q1": -16690.0,
+         "q3": 55102.0,
+         "excess-kurtosis": 1.168814843277218,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 113148.0,
+         "sd": 53304.529372902885,
+         "avg": 48216.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Periodo pasado",
+      "lib/original-name": "Periodo pasado",
+      "name": "Periodo pasado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Periodo pasado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Periodo pasado",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Periodo pasado",
+      "display_name": "Periodo pasado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": -0.690708908554055,
+         "min": 3990.0,
+         "q1": 3990.0,
+         "q3": 268682.0,
+         "excess-kurtosis": -2.153662082295517,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 270327.0,
+         "sd": 128453.39109186646,
+         "avg": 166563.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Ojo",
+      "lib/original-name": "Ojo",
+      "name": "Ojo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Ojo",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Ojo",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Ojo",
+      "display_name": "Ojo",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 2,
+        "nil%": 0.75
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.75,
+         "average-length": 6.5,
+         "mode-fraction": 0.75,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Sobres de mercado (quincena)",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:18:55.726036Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 121,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:18:45.55887Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select sobre as \"Sobre\", case periodo when 'mes' then 'mes' else extract(day from desde)::int || ' ' || (array['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[extract(month from desde)::int] || '–' || extract(day from hasta)::int || ' ' || (array['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'])[extract(month from hasta)::int] end as \"Periodo\",\n       gastado as \"Gastado\", tope as \"Tope\", queda as \"Queda\", anterior as \"Periodo pasado\",\n       case when sin_clasificar > 0 then sin_clasificar || ' productos sin clasificar' end as \"Ojo\"\nfrom finanzas.mercado_sobre order by orden"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 114,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "dllqugK7_9wL2Hh4QRmso",
+    "collection_preview": true,
+    "visualization_settings": {
+     "table.row_index": false,
+     "table.column_formatting": [
+      {
+       "columns": [
+        "Queda"
+       ],
+       "type": "single",
+       "operator": "<",
+       "value": 0,
+       "color": "#EF8C8C",
+       "highlight_row": false
+      }
+     ],
+     "column_settings": {
+      "[\"name\",\"Gastado\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Tope\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Queda\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Periodo pasado\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:18:45.55887Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 8,
+   "id": 202,
+   "parameter_mappings": [],
+   "card_id": 114,
+   "entity_id": "TM0MvCfnnHM1M1qo4EkwB",
+   "visualization_settings": {},
+   "size_y": 4,
+   "dashboard_id": 5,
+   "created_at": "2026-12-10T02:19:44.58659Z",
+   "row": 0
+  },
+  {
+   "size_x": 8,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Lo de la categoría Mercado en tu Firefly este mes: el mismo número del bot (/mes). Lo que pagó Mariana va aparte en la gráfica de abajo.",
+    "archived": false,
+    "view_count": 1,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "mercado_gastado",
+      "lib/original-name": "mercado_gastado",
+      "name": "mercado_gastado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "mercado_gastado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "mercado_gastado",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "mercado_gastado",
+      "display_name": "mercado_gastado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 323233.0,
+         "q1": 323233.0,
+         "q3": 323233.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 323233.0,
+         "sd": 0.0,
+         "avg": 323233.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "🛒 Mercado este mes (meta 1,2M)",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:19:46.10497Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:19:41.368715Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select mercado_gastado from finanzas.mes_resumen"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 124,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "progress",
+    "archived_directly": false,
+    "entity_id": "HD5L5iVdS5l_JU_ly8Ukk",
+    "collection_preview": true,
+    "visualization_settings": {
+     "progress.goal": 1200000,
+     "progress.color": "#84BB4C"
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:19:41.368715Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 201,
+   "parameter_mappings": [],
+   "card_id": 124,
+   "entity_id": "FLxA5lrshCR-P7RLMPusm",
+   "visualization_settings": {},
+   "size_y": 4,
+   "dashboard_id": 5,
+   "created_at": "2026-12-10T02:19:44.58659Z",
+   "row": 0
+  },
+  {
+   "size_x": 24,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": "Lo que salió de verdad en Mercado (categoría de Firefly), de los dos, contra la meta de 1,2M. Las compras de fin de mes en día de descuento cuentan en el mes siguiente, como las registras.",
+    "archived": false,
+    "view_count": 1,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "date",
+      "semantic_type": null,
+      "lib/deduplicated-name": "mes",
+      "lib/original-name": "mes",
+      "name": "mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "mes",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "mes",
+       {
+        "base-type": "type/Date"
+       }
+      ],
+      "effective_type": "type/Date",
+      "lib/desired-column-alias": "mes",
+      "display_name": "mes",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/DateTime": {
+         "earliest": "2026-01-01",
+         "latest": "2026-12-01",
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25
+        }
+       }
+      },
+      "base_type": "type/Date"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Juan",
+      "lib/original-name": "Juan",
+      "name": "Juan",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Juan",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Juan",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Juan",
+      "display_name": "Juan",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 12,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.4628694608784882,
+         "min": 247621.0,
+         "q1": 833188.0,
+         "q3": 1346309.0,
+         "excess-kurtosis": 0.7493650823448625,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.08333333333333333,
+         "top-3-fraction": 0.25,
+         "max": 2180393.0,
+         "sd": 530304.1608007888,
+         "avg": 1062526.4166666667
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Mariana",
+      "lib/original-name": "Mariana",
+      "name": "Mariana",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Mariana",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Mariana",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "Mariana",
+      "display_name": "Mariana",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5,
+        "nil%": 0.6666666666666667
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.2967833293525175,
+         "min": 14650.0,
+         "q1": 14650.0,
+         "q3": 164999.0,
+         "excess-kurtosis": 1.9220112207632951,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 423090.0,
+         "sd": 176511.22642389257,
+         "avg": 174896.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "int4",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Meta",
+      "lib/original-name": "Meta",
+      "name": "Meta",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Meta",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "Meta",
+       {
+        "base-type": "type/Integer"
+       }
+      ],
+      "effective_type": "type/Integer",
+      "lib/desired-column-alias": "Meta",
+      "display_name": "Meta",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 1200000.0,
+         "q1": 1200000.0,
+         "q3": 1200000.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 1200000.0,
+         "sd": 0.0,
+         "avg": 1200000.0
+        }
+       }
+      },
+      "base_type": "type/Integer"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Mercado por mes vs la meta (1,2M)",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:19:46.598192Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-12-10T02:19:41.892879Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "select date_trunc('month', tj.date)::date as mes,\n       round(sum(t.amount) filter (where tj.user_id = 1))  as \"Juan\",\n       round(sum(t.amount) filter (where tj.user_id <> 1)) as \"Mariana\",\n       1200000 as \"Meta\"\nfrom transaction_journals tj\njoin transactions t on t.transaction_journal_id = tj.id and t.amount > 0 and t.deleted_at is null\njoin category_transaction_journal ctj on ctj.transaction_journal_id = tj.id\njoin categories c on c.id = ctj.category_id and c.name = 'Mercado'\njoin transaction_types tt on tt.id = tj.transaction_type_id and tt.type = 'Withdrawal'\nwhere tj.deleted_at is null and tj.date >= date_trunc('month', now()) - interval '11 months'\ngroup by 1 order by 1"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 125,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "combo",
+    "archived_directly": false,
+    "entity_id": "C6irPeSqXA9b9W9O8-rY7",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.dimensions": [
+      "mes"
+     ],
+     "stackable.stack_type": "stacked",
+     "series_settings": {
+      "Juan": {
+       "display": "bar",
+       "color": "#509EE3"
+      },
+      "Mariana": {
+       "display": "bar",
+       "color": "#A989C5"
+      },
+      "Meta": {
+       "display": "line",
+       "color": "#EF8C8C",
+       "line.style": "dashed"
+      }
+     },
+     "graph.x_axis.title_text": "",
+     "graph.y_axis.title_text": "",
+     "column_settings": {
+      "[\"name\",\"Juan\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Mariana\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      },
+      "[\"name\",\"Meta\"]": {
+       "number_style": "currency",
+       "currency": "COP",
+       "currency_style": "symbol",
+       "decimals": 0
+      }
+     },
+     "graph.metrics": [
+      "Juan",
+      "Mariana",
+      "Meta"
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-12-10T02:19:41.892879Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-12-10T02:19:44.58659Z",
+   "col": 0,
+   "id": 203,
+   "parameter_mappings": [],
+   "card_id": 125,
+   "entity_id": "5jARpkETLhId2pv_Hv5OY",
+   "visualization_settings": {},
+   "size_y": 7,
+   "dashboard_id": 5,
+   "created_at": "2026-12-10T02:19:44.58659Z",
+   "row": 4
+  }
+ ],
+ "embedding_type": null,
+ "initially_published_at": null,
+ "can_write": true,
+ "can_set_cache_policy": true,
+ "tabs": [],
+ "enable_embedding": false,
+ "collection_id": 5,
+ "show_in_getting_started": false,
+ "name": "Mercado",
+ "is_remote_synced": false,
+ "width": "fixed",
+ "caveats": null,
+ "collection_authority_level": null,
+ "creator_id": 2,
+ "can_restore": false,
+ "moderation_reviews": [],
+ "updated_at": "2026-12-10T02:19:44.58659Z",
+ "made_public_by_id": null,
+ "embedding_params": null,
+ "cache_ttl": null,
+ "last_used_param_values": {},
+ "id": 5,
+ "last_viewed_at": "2026-09-19T05:12:36.363945Z",
+ "position": null,
+ "archived_directly": false,
+ "entity_id": "vbOgIhdXq8xzHm0vAhNqt",
+ "param_fields": {
+  "704d8a87-2b7a-4a42-92c4-cd91b7bb2409": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "2825b8f5-83d6-4498-87b1-368c799a6df0": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "0c534124-f7af-4698-abea-bab7e03e7dcb": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "14969665-4c24-4cf9-9560-d6a1232ccd4e": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "077cf192-b968-479b-ae00-d30cb71d5310": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "78483609-4d56-4ebc-8d41-328432f96424": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "9f3d402f-30b2-4b75-9ec2-99e08e28ef5f": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "9636ff35-404f-41db-ba0b-e5ab49c62f98": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "7a179bbb-53f7-422e-bc48-3b8692e99e1a": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "20c733c9-104c-4b3e-80cc-73249f78713a": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "f23c47f5-0da5-46a0-a797-0a4a847c08f0": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "c1326762-069b-4fd0-b6ea-b087e17740cf": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "1fe0ccd4-73dc-4dc6-a1d4-941eed39482c": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "f_mercado": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ],
+  "a76635d4-f4d9-40cf-81b2-f7518a79a176": [
+   {
+    "semantic_type": null,
+    "table_id": 105,
+    "name": "fecha",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 873,
+    "target": null,
+    "display_name": "Fecha",
+    "name_field": null,
+    "base_type": "type/Date"
+   }
+  ]
+ },
+ "last-edit-info": {
+  "id": 2,
+  "email": "api-key-user-77866f1e-1ac7-4fea-bc7d-36a610789ab3@api-key.invalid",
+  "first_name": "Finance Integration",
+  "last_name": "",
+  "timestamp": "2026-12-10T02:19:44.903448Z"
+ },
+ "collection": {
+  "authority_level": null,
+  "description": null,
+  "archived": false,
+  "slug": "financiero",
+  "archive_operation_id": null,
+  "name": "Financiero",
+  "is_remote_synced": false,
+  "personal_owner_id": null,
+  "type": null,
+  "is_sample": false,
+  "effective_location": "/",
+  "id": 5,
+  "archived_directly": null,
+  "entity_id": "_P6ImPq3GRNXJdUu-PeJH",
+  "location": "/",
+  "namespace": null,
+  "is_personal": false,
+  "created_at": "2026-06-25T23:12:56.352066Z"
+ },
+ "parameters": [
+  {
+   "name": "Mes",
+   "slug": "mes",
+   "id": "f_mercado",
+   "type": "date/all-options",
+   "sectionId": "date",
+   "default": "thismonth"
+  },
+  {
+   "name": "Categoría",
+   "slug": "categoria",
+   "id": "f_categoria",
+   "type": "string/=",
+   "sectionId": "string"
+  }
+ ],
+ "auto_apply_filters": true,
+ "created_at": "2026-09-02T02:53:48.964629Z",
+ "public_uuid": null,
+ "points_of_interest": null,
+ "can_delete": false
+}
