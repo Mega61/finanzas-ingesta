@@ -127,6 +127,7 @@ services:
       # Cada cuantos minutos se exporta y se carga a Postgres. El dashboard no
       # es urgente como una alerta del banco: 60 minutos sobra.
       EXPORT_INTERVALO_MIN: ${EXPORT_INTERVALO_MIN:-60}
+      TABLERO_INTERVALO_MIN: ${TABLERO_INTERVALO_MIN:-15}
       # Arranca en 'no': la primera vez conviene ver en el log que iba a pasar
       # antes de escribir en la base de produccion de Firefly.
       EXPORT_EN_SERIO: ${EXPORT_EN_SERIO:-no}

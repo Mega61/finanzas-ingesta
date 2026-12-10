@@ -1,0 +1,1899 @@
+{
+ "description": null,
+ "archived": false,
+ "view_count": 273,
+ "collection_position": 1,
+ "dashcards": [
+  {
+   "size_x": 24,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-01T06:03:11.549952Z",
+    "description": null,
+    "archived": false,
+    "view_count": 181,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "varchar",
+      "semantic_type": null,
+      "lib/deduplicated-name": "bucket",
+      "lib/original-name": "bucket",
+      "name": "bucket",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "bucket",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "bucket",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "bucket",
+      "display_name": "bucket",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 12.0,
+         "mode-fraction": 0.2,
+         "top-3-fraction": 0.6
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "tope",
+      "lib/original-name": "tope",
+      "name": "tope",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "tope",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "tope",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "tope",
+      "display_name": "tope",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.5519076293762588,
+         "min": 90000.0,
+         "q1": 383550.0,
+         "q3": 1403290.0,
+         "excess-kurtosis": 2.682282207509715,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.2,
+         "top-3-fraction": 0.6,
+         "max": 3970000.0,
+         "sd": 1532460.6544280346,
+         "avg": 1409368.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "gastado",
+      "lib/original-name": "gastado",
+      "name": "gastado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "gastado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "gastado",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "gastado",
+      "display_name": "gastado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": -0.14410652210168765,
+         "min": 2964.92,
+         "q1": 160000.0,
+         "q3": 498000.0,
+         "excess-kurtosis": -1.8883904800440625,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.2,
+         "top-3-fraction": 0.6,
+         "max": 536132.0,
+         "sd": 225554.96140037637,
+         "avg": 293315.584
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "restante",
+      "lib/original-name": "restante",
+      "name": "restante",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "restante",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "restante",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "restante",
+      "display_name": "restante",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.7950397891696617,
+         "min": 87035.08,
+         "q1": 223550.0,
+         "q3": 930519.0,
+         "excess-kurtosis": 3.471303835760443,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.2,
+         "top-3-fraction": 0.6,
+         "max": 3433868.0,
+         "sd": 1351531.5170426494,
+         "avg": 1116052.416
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "pct_usado",
+      "lib/original-name": "pct_usado",
+      "name": "pct_usado",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "pct_usado",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "pct_usado",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "pct_usado",
+      "display_name": "pct_usado",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 5,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": -0.07904843434032911,
+         "min": 3.0,
+         "q1": 14.0,
+         "q3": 35.0,
+         "excess-kurtosis": -1.4693229100001632,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.2,
+         "top-3-fraction": 0.6,
+         "max": 42.0,
+         "sd": 15.706686474237651,
+         "avg": 23.2
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Gastable por bucket",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:03:37.140691Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 51,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-01T06:03:11.548074Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "WITH rango AS (\n  SELECT date_trunc('month', MIN(date))                      AS ini,\n         date_trunc('month', MAX(date)) + interval '1 month' AS fin\n  FROM transaction_journals WHERE deleted_at IS NULL AND {{mes}}\n)\n, gasto AS (\n  SELECT b.id AS budget_id, SUM(t.amount) AS gastado\n  FROM transaction_journals tj\n  JOIN transactions t ON t.transaction_journal_id=tj.id AND t.amount>0 AND t.deleted_at IS NULL\n  JOIN transaction_currencies tc ON tc.id=t.transaction_currency_id\n  JOIN budget_transaction_journal btj ON btj.transaction_journal_id=tj.id\n  JOIN budgets b ON b.id=btj.budget_id\n  JOIN transaction_types tt ON tt.id=tj.transaction_type_id\n  WHERE tt.type='Withdrawal' AND tj.deleted_at IS NULL AND tc.code='COP'\n    AND tj.date >= (SELECT ini FROM rango) AND tj.date < (SELECT fin FROM rango)\n  GROUP BY b.id\n),\ntope AS (\n  SELECT budget_id, SUM(amount) AS presupuestado FROM budget_limits\n  WHERE start_date < (SELECT fin FROM rango) AND end_date >= (SELECT ini FROM rango)\n  GROUP BY budget_id\n)\nSELECT b.name AS bucket,\n       COALESCE(tope.presupuestado,0) AS tope,\n       COALESCE(gasto.gastado,0)      AS gastado,\n       COALESCE(tope.presupuestado,0)-COALESCE(gasto.gastado,0) AS restante,\n       ROUND(100.0*COALESCE(gasto.gastado,0)/NULLIF(tope.presupuestado,0),0) AS pct_usado\nFROM budgets b\nLEFT JOIN gasto ON gasto.budget_id=b.id\nLEFT JOIN tope  ON tope.budget_id=b.id\nWHERE b.active AND b.deleted_at IS NULL AND tope.presupuestado IS NOT NULL\nORDER BY b.name;",
+       "template-tags": {
+        "mes": {
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "ac8a66a5-846c-4fac-91a0-221e510828a4"
+          },
+          629
+         ],
+         "type": "dimension",
+         "widget-type": "date/relative",
+         "name": "mes",
+         "id": "6eb65771-1931-460d-bee1-f74bd1557a8a",
+         "display-name": "Mes",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 40,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "b68yAmWjTBQ6nblCoLrnv",
+    "collection_preview": true,
+    "visualization_settings": {
+     "table.column_formatting": [
+      {
+       "columns": [],
+       "type": "single",
+       "operator": "=",
+       "value": "",
+       "color": "#509EE3",
+       "highlight_row": false
+      },
+      {
+       "columns": [
+        "pct_usado"
+       ],
+       "type": "single",
+       "operator": ">",
+       "value": 100,
+       "color": "#EF8C8C",
+       "highlight_row": false
+      },
+      {
+       "columns": [
+        "pct_usado"
+       ],
+       "type": "single",
+       "operator": ">",
+       "value": 80,
+       "color": "#F2A86F",
+       "highlight_row": false
+      }
+     ],
+     "table.row_index": false,
+     "table.freeze_columns": false,
+     "table.freeze_rows": false,
+     "table.pivot_column": "bucket",
+     "table.cell_column": "tope",
+     "column_settings": {
+      "[\"name\",\"pct_usado\"]": {
+       "column_title": "% Usado",
+       "number_style": "decimal"
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [
+     {
+      "id": "6eb65771-1931-460d-bee1-f74bd1557a8a",
+      "type": "date/relative",
+      "target": [
+       "dimension",
+       [
+        "template-tag",
+        "mes"
+       ]
+      ],
+      "name": "Mes",
+      "slug": "mes",
+      "default": "thismonth",
+      "isMultiSelect": true
+     }
+    ],
+    "dashboard_id": null,
+    "created_at": "2026-06-25T23:13:03.736917Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-06-27T06:48:42.01433Z",
+   "col": 0,
+   "id": 38,
+   "parameter_mappings": [
+    {
+     "parameter_id": "514b97a4",
+     "card_id": 40,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 40,
+   "entity_id": "5OcWlKODjHob788PlELZV",
+   "visualization_settings": {},
+   "size_y": 7,
+   "dashboard_id": 2,
+   "created_at": "2026-06-25T23:16:51.792958Z",
+   "row": 11
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-01T14:36:14.727546Z",
+    "description": null,
+    "archived": false,
+    "view_count": 146,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "varchar",
+      "semantic_type": null,
+      "lib/deduplicated-name": "concepto",
+      "lib/original-name": "concepto",
+      "name": "concepto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "concepto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "concepto",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "concepto",
+      "display_name": "concepto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 7,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 11.285714285714286,
+         "mode-fraction": 0.14285714285714285,
+         "top-3-fraction": 0.42857142857142855
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "plan",
+      "lib/original-name": "plan",
+      "name": "plan",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "plan",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "plan",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "plan",
+      "display_name": "plan",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 7,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.8375940349609807,
+         "min": 90000.0,
+         "q1": 261955.0,
+         "q3": 1403290.0,
+         "excess-kurtosis": 3.8894404840873094,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.14285714285714285,
+         "top-3-fraction": 0.42857142857142855,
+         "max": 3970000.0,
+         "sd": 1322483.127881843,
+         "avg": 1209827.857142857
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "actual",
+      "lib/original-name": "actual",
+      "name": "actual",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "actual",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "actual",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "actual",
+      "display_name": "actual",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 7,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 0.48548974990378047,
+         "min": 0.0,
+         "q1": 2964.92,
+         "q3": 498000.0,
+         "excess-kurtosis": -1.3119944587450982,
+         "zero-fraction": 0.1428571428571429,
+         "mode-fraction": 0.14285714285714285,
+         "top-3-fraction": 0.42857142857142855,
+         "max": 536132.0,
+         "sd": 216330.40218149326,
+         "avg": 232884.84571428568
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Plan VS Ejecución",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:02:57.517295Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-01T14:36:14.602907Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "WITH rango AS (\n  SELECT date_trunc('month', MIN(date))                      AS ini,\n         date_trunc('month', MAX(date)) + interval '1 month' AS fin\n  FROM transaction_journals WHERE deleted_at IS NULL AND {{mes}}\n)\n, actual_budget AS (\n  SELECT b.name AS concepto, SUM(t.amount) AS actual\n  FROM transaction_journals tj\n  JOIN transactions t ON t.transaction_journal_id=tj.id AND t.amount>0 AND t.deleted_at IS NULL\n  JOIN budget_transaction_journal btj ON btj.transaction_journal_id=tj.id\n  JOIN budgets b ON b.id=btj.budget_id\n  JOIN transaction_types tt ON tt.id=tj.transaction_type_id\n  JOIN transaction_currencies tc ON tc.id=t.transaction_currency_id\n  WHERE tt.type='Withdrawal' AND tj.deleted_at IS NULL AND tc.code='COP'\n    AND tj.date >= (SELECT ini FROM rango) AND tj.date < (SELECT fin FROM rango)\n  GROUP BY b.name\n),\nplan_budget AS (\n  SELECT b.name AS concepto, SUM(bl.amount) AS plan\n  FROM budget_limits bl JOIN budgets b ON b.id=bl.budget_id\n  WHERE bl.start_date < (SELECT fin FROM rango) AND bl.end_date >= (SELECT ini FROM rango)\n  GROUP BY b.name\n),\ninv AS (\n  SELECT COALESCE(SUM(t.amount),0) actual FROM transaction_journals tj\n  JOIN transactions t ON t.transaction_journal_id=tj.id AND t.amount>0 AND t.deleted_at IS NULL\n  JOIN tag_transaction_journal ttj ON ttj.transaction_journal_id=tj.id\n  JOIN tags g ON g.id=ttj.tag_id AND g.tag='Inversión'\n  JOIN transaction_currencies tc2 ON tc2.id=t.transaction_currency_id\n  WHERE tj.deleted_at IS NULL AND tc2.code='COP'\n    AND tj.date >= (SELECT ini FROM rango) AND tj.date < (SELECT fin FROM rango)\n),\ndeuda AS (\n  SELECT COALESCE(SUM(t.amount),0) actual FROM transaction_journals tj\n  JOIN transactions t ON t.transaction_journal_id=tj.id AND t.amount>0 AND t.deleted_at IS NULL\n  JOIN tag_transaction_journal ttj ON ttj.transaction_journal_id=tj.id\n  JOIN tags g ON g.id=ttj.tag_id AND g.tag='DeudaFija'\n  JOIN transaction_currencies tc2 ON tc2.id=t.transaction_currency_id\n  WHERE tj.deleted_at IS NULL AND tc2.code='COP'\n    AND tj.date >= (SELECT ini FROM rango) AND tj.date < (SELECT fin FROM rango)\n)\nSELECT pb.concepto, pb.plan, COALESCE(ab.actual,0) AS actual\nFROM plan_budget pb LEFT JOIN actual_budget ab ON ab.concepto=pb.concepto\nUNION ALL SELECT 'Inversión',  (SELECT COALESCE(SUM(pm.monto),0) FROM finanzas.parametro_mes pm, rango\n    WHERE pm.concepto='plan_inversion' AND pm.mes >= rango.ini AND pm.mes < rango.fin), (SELECT actual FROM inv)\nUNION ALL SELECT 'Deuda fija', (SELECT COALESCE(SUM(pm.monto),0) FROM finanzas.parametro_mes pm, rango\n    WHERE pm.concepto='plan_deuda_fija' AND pm.mes >= rango.ini AND pm.mes < rango.fin), (SELECT actual FROM deuda)\nORDER BY plan DESC;",
+       "template-tags": {
+        "mes": {
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "f8402c4f-75af-4bb8-8981-209b759d7768"
+          },
+          629
+         ],
+         "type": "dimension",
+         "widget-type": "date/relative",
+         "name": "mes",
+         "id": "2d9c94fa-ec5c-4c6b-8ef3-3fb14151dd3b",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 45,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "bar",
+    "archived_directly": false,
+    "entity_id": "9iBZNf5svMchTXKftLTwM",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.show_goal": false,
+     "graph.show_values": true,
+     "graph.label_value_frequency": "fit",
+     "graph.metrics": [
+      "plan",
+      "actual"
+     ],
+     "graph.label_value_formatting": "auto",
+     "graph.x_axis.scale": "ordinal",
+     "graph.dimensions": [
+      "concepto"
+     ],
+     "stackable.stack_type": null,
+     "graph.split_panels": false
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [
+     {
+      "id": "2d9c94fa-ec5c-4c6b-8ef3-3fb14151dd3b",
+      "type": "date/relative",
+      "target": [
+       "dimension",
+       [
+        "template-tag",
+        "mes"
+       ]
+      ],
+      "name": "Mes",
+      "slug": "mes",
+      "default": "thismonth",
+      "isMultiSelect": true
+     }
+    ],
+    "dashboard_id": 2,
+    "created_at": "2026-06-27T06:00:16.432774Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-06-27T06:48:42.01433Z",
+   "col": 12,
+   "id": 42,
+   "parameter_mappings": [
+    {
+     "parameter_id": "514b97a4",
+     "card_id": 45,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 45,
+   "entity_id": "MmU6lHDT4KF7fylUs9ZD8",
+   "visualization_settings": {},
+   "size_y": 8,
+   "dashboard_id": 2,
+   "created_at": "2026-06-27T06:00:16.465307Z",
+   "row": 3
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-01T06:03:12.765542Z",
+    "description": null,
+    "archived": false,
+    "view_count": 187,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "concepto",
+      "lib/original-name": "concepto",
+      "name": "concepto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "concepto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "concepto",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "concepto",
+      "display_name": "concepto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 9.0,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "monto",
+      "lib/original-name": "monto",
+      "name": "monto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "monto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "monto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "monto",
+      "display_name": "monto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 4,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.58785657367587,
+         "min": 0.0,
+         "q1": 0.0,
+         "q3": 1826285.92,
+         "excess-kurtosis": 2.312987682995322,
+         "zero-fraction": 0.25,
+         "mode-fraction": 0.25,
+         "top-3-fraction": 0.75,
+         "max": 6432148.08,
+         "sd": 3000104.877581723,
+         "avg": 2105512.5
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Distribución del Salario",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:02:57.517295Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-01T06:03:12.763729Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "lib/type": "mbql.stage/native",
+       "native": "WITH rango AS (\n  SELECT date_trunc('month', MIN(date))                      AS ini,\n         date_trunc('month', MAX(date)) + interval '1 month' AS fin\n  FROM transaction_journals WHERE deleted_at IS NULL AND {{mes}}\n)\n, mov AS (\n  SELECT tj.id,\n    MAX(CASE WHEN tt.type='Withdrawal' THEN 1 ELSE 0 END) AS is_wd,\n    MAX(CASE WHEN tt.type='Transfer'   THEN 1 ELSE 0 END) AS is_tr,\n    MAX(tr.amount) AS amount,\n    MAX(CASE WHEN g.tag='Inversión'      THEN 1 ELSE 0 END) AS es_inv,\n    MAX(CASE WHEN g.tag='Extraordinario' THEN 1 ELSE 0 END) AS es_extra,\n    MAX(CASE WHEN g.tag='DeudaFija'      THEN 1 ELSE 0 END) AS es_deuda\n  FROM transaction_journals tj\n  JOIN transaction_types tt ON tt.id=tj.transaction_type_id\n  JOIN transactions tr ON tr.transaction_journal_id=tj.id AND tr.amount>0 AND tr.deleted_at IS NULL\n  JOIN transaction_currencies tc ON tc.id=tr.transaction_currency_id\n  LEFT JOIN tag_transaction_journal ttj ON ttj.transaction_journal_id=tj.id\n  LEFT JOIN tags g ON g.id=ttj.tag_id\n  WHERE tj.deleted_at IS NULL AND tc.code='COP'\n    AND tj.date >= (SELECT ini FROM rango) AND tj.date < (SELECT fin FROM rango)\n  GROUP BY tj.id\n),\nagg AS (\n  SELECT\n    COALESCE(SUM(amount) FILTER (WHERE is_wd=1 AND es_inv=0 AND es_extra=0 AND es_deuda=0),0) AS gastado,\n    COALESCE(SUM(amount) FILTER (WHERE es_inv=1),0) AS invertido,\n    COALESCE(SUM(amount) FILTER (WHERE is_tr=1 AND es_deuda=1),0) AS deuda_fija,\n    (SELECT COALESCE(SUM(pm.monto),0) FROM finanzas.parametro_mes pm, rango\n      WHERE pm.concepto='salario_base' AND pm.mes >= rango.ini AND pm.mes < rango.fin) AS ingreso_plan\n  FROM mov\n)\nSELECT 'Gastado'  AS concepto, gastado    AS monto FROM agg\nUNION ALL SELECT 'Invertido',  invertido  FROM agg\nUNION ALL SELECT 'Deuda fija', deuda_fija FROM agg\nUNION ALL SELECT 'Disponible', GREATEST(ingreso_plan - gastado - invertido - deuda_fija, 0) FROM agg\nORDER BY monto DESC;",
+       "template-tags": {
+        "mes": {
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "5ddab90d-8f89-49bb-8e47-a569acca8c85"
+          },
+          629
+         ],
+         "display-name": "Mes",
+         "widget-type": "date/relative",
+         "id": "4e338e0c-9d9b-491f-b5df-c44c660987fb",
+         "name": "mes",
+         "type": "dimension",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 41,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "pie",
+    "archived_directly": false,
+    "entity_id": "QJlhc58F5rQLjzpN5qcX_",
+    "collection_preview": true,
+    "visualization_settings": {},
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [
+     {
+      "id": "4e338e0c-9d9b-491f-b5df-c44c660987fb",
+      "type": "date/relative",
+      "target": [
+       "dimension",
+       [
+        "template-tag",
+        "mes"
+       ]
+      ],
+      "name": "Mes",
+      "slug": "mes",
+      "default": "thismonth",
+      "isMultiSelect": true
+     }
+    ],
+    "dashboard_id": null,
+    "created_at": "2026-06-25T23:15:14.521076Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-06-27T06:48:42.01433Z",
+   "col": 0,
+   "id": 45,
+   "parameter_mappings": [
+    {
+     "parameter_id": "514b97a4",
+     "card_id": 41,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 41,
+   "entity_id": "Yjn-xZQbJGogU_LcF4BWF",
+   "visualization_settings": {},
+   "size_y": 8,
+   "dashboard_id": 2,
+   "created_at": "2026-06-27T06:12:42.498462Z",
+   "row": 3
+  },
+  {
+   "size_x": 10,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-01T14:36:11.927603Z",
+    "description": null,
+    "archived": false,
+    "view_count": 188,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "por_gastar",
+      "lib/original-name": "por_gastar",
+      "name": "por_gastar",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "por_gastar",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "por_gastar",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "por_gastar",
+      "display_name": "por_gastar",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 5580262.08,
+         "q1": 5580262.08,
+         "q3": 5580262.08,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 5580262.08,
+         "sd": 0.0,
+         "avg": 5580262.08
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Por Gastar",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:03:38.545189Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 36,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-01T14:36:11.867784Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH rango AS (\n  SELECT date_trunc('month', MIN(date))                      AS ini,\n         date_trunc('month', MAX(date)) + interval '1 month' AS fin\n  FROM transaction_journals WHERE deleted_at IS NULL AND {{mes}}\n)\nSELECT\n  (SELECT COALESCE(SUM(amount),0) FROM budget_limits\n   WHERE start_date < (SELECT fin FROM rango) AND end_date >= (SELECT ini FROM rango))\n  -\n  (SELECT COALESCE(SUM(t.amount),0)\n   FROM transaction_journals tj\n   JOIN transactions t ON t.transaction_journal_id=tj.id AND t.amount>0 AND t.deleted_at IS NULL\n   JOIN budget_transaction_journal btj ON btj.transaction_journal_id=tj.id\n   JOIN transaction_types tt ON tt.id=tj.transaction_type_id\n   JOIN transaction_currencies tc ON tc.id=t.transaction_currency_id\n   WHERE tt.type='Withdrawal' AND tj.deleted_at IS NULL AND tc.code='COP'\n     AND tj.date >= (SELECT ini FROM rango) AND tj.date < (SELECT fin FROM rango)) AS por_gastar;",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "6c0b6f81-1772-4605-9663-6ce58a8f728d"
+          },
+          629
+         ],
+         "type": "dimension",
+         "widget-type": "date/relative",
+         "name": "mes",
+         "id": "6edb2f39-6be1-492b-8b83-abeb049abcc2",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 42,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "mPIySwxf8NgB0jdcGUZLw",
+    "collection_preview": true,
+    "visualization_settings": {
+     "scalar.segments": []
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [
+     {
+      "id": "6edb2f39-6be1-492b-8b83-abeb049abcc2",
+      "type": "date/relative",
+      "target": [
+       "dimension",
+       [
+        "template-tag",
+        "mes"
+       ]
+      ],
+      "name": "Mes",
+      "slug": "mes",
+      "default": "thismonth",
+      "isMultiSelect": true
+     }
+    ],
+    "dashboard_id": null,
+    "created_at": "2026-06-25T23:15:50.601974Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-06-27T06:48:42.01433Z",
+   "col": 0,
+   "id": 46,
+   "parameter_mappings": [
+    {
+     "parameter_id": "514b97a4",
+     "card_id": 42,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 42,
+   "entity_id": "dtc_QOQziNQ1aAaX8T2N1",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-06-27T06:12:42.498462Z",
+   "row": 0
+  },
+  {
+   "size_x": 10,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-01T14:36:16.220358Z",
+    "description": null,
+    "archived": false,
+    "view_count": 149,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "invertido",
+      "lib/original-name": "invertido",
+      "name": "invertido",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "invertido",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "invertido",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "invertido",
+      "display_name": "invertido",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 163616.0,
+         "q1": 163616.0,
+         "q3": 163616.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 163616.0,
+         "sd": 0.0,
+         "avg": 163616.0
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Por Invertir",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:02:57.517295Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-01T14:36:16.210751Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH rango AS (\n  SELECT date_trunc('month', MIN(date))                      AS ini,\n         date_trunc('month', MAX(date)) + interval '1 month' AS fin\n  FROM transaction_journals WHERE deleted_at IS NULL AND {{mes}}\n)\nSELECT COALESCE(SUM(t.amount),0) AS invertido\nFROM transaction_journals tj\nJOIN transactions t ON t.transaction_journal_id=tj.id AND t.amount>0 AND t.deleted_at IS NULL\nJOIN tag_transaction_journal ttj ON ttj.transaction_journal_id=tj.id\nJOIN tags g ON g.id=ttj.tag_id AND g.tag='Inversión'\nJOIN transaction_currencies tc ON tc.id=t.transaction_currency_id\nWHERE tj.deleted_at IS NULL AND tc.code='COP'\n  AND tj.date >= (SELECT ini FROM rango) AND tj.date < (SELECT fin FROM rango);",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "4b7a49b8-c988-415a-97ee-7def3bc1b780"
+          },
+          629
+         ],
+         "type": "dimension",
+         "widget-type": "date/relative",
+         "name": "mes",
+         "id": "7b83ba59-833c-4435-b8fe-77cc7bf01438",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 46,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "progress",
+    "archived_directly": false,
+    "entity_id": "P8RP6cvmWL0SvYAtqDn4N",
+    "collection_preview": true,
+    "visualization_settings": {
+     "progress.goal": 1160000,
+     "progress.color": "#88BF4D",
+     "column_settings": {
+      "[\"name\",\"invertido\"]": {
+       "number_style": "currency",
+       "currency_style": "code",
+       "currency": "COP"
+      }
+     }
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [
+     {
+      "id": "7b83ba59-833c-4435-b8fe-77cc7bf01438",
+      "type": "date/relative",
+      "target": [
+       "dimension",
+       [
+        "template-tag",
+        "mes"
+       ]
+      ],
+      "name": "Mes",
+      "slug": "mes",
+      "default": "thismonth",
+      "isMultiSelect": true
+     }
+    ],
+    "dashboard_id": 2,
+    "created_at": "2026-06-27T06:06:36.054119Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-06-27T06:48:42.01433Z",
+   "col": 10,
+   "id": 47,
+   "parameter_mappings": [
+    {
+     "parameter_id": "514b97a4",
+     "card_id": 46,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 46,
+   "entity_id": "2Bi5g5b5r8NtbytILAJ3m",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-06-27T06:12:42.498462Z",
+   "row": 0
+  },
+  {
+   "size_x": 4,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-01T06:03:17.495028Z",
+    "description": null,
+    "archived": false,
+    "view_count": 135,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "disponible_real",
+      "lib/original-name": "disponible_real",
+      "name": "disponible_real",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "disponible_real",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "disponible_real",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "disponible_real",
+      "display_name": "disponible_real",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 1,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": null,
+         "min": 6432148.08,
+         "q1": 6432148.08,
+         "q3": 6432148.08,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 1.0,
+         "top-3-fraction": 1.0,
+         "max": 6432148.08,
+         "sd": 0.0,
+         "avg": 6432148.08
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Disponible Real",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:02:57.517295Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 1416,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-01T06:03:17.489755Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH rango AS (\n  SELECT date_trunc('month', MIN(date))                      AS ini,\n         date_trunc('month', MAX(date)) + interval '1 month' AS fin\n  FROM transaction_journals WHERE deleted_at IS NULL AND {{mes}}\n)\n, mov AS (\n  SELECT tj.id,\n    MAX(CASE WHEN tt.type='Withdrawal' THEN 1 ELSE 0 END) AS is_wd,\n    MAX(CASE WHEN tt.type='Transfer'   THEN 1 ELSE 0 END) AS is_tr,\n    MAX(tr.amount) AS amount,\n    MAX(CASE WHEN g.tag='Inversión'      THEN 1 ELSE 0 END) AS es_inv,\n    MAX(CASE WHEN g.tag='Extraordinario' THEN 1 ELSE 0 END) AS es_extra,\n    MAX(CASE WHEN g.tag='DeudaFija'      THEN 1 ELSE 0 END) AS es_deuda\n  FROM transaction_journals tj\n  JOIN transaction_types tt ON tt.id=tj.transaction_type_id\n  JOIN transactions tr ON tr.transaction_journal_id=tj.id AND tr.amount>0 AND tr.deleted_at IS NULL\n  JOIN transaction_currencies tc ON tc.id=tr.transaction_currency_id\n  LEFT JOIN tag_transaction_journal ttj ON ttj.transaction_journal_id=tj.id\n  LEFT JOIN tags g ON g.id=ttj.tag_id\n  WHERE tj.deleted_at IS NULL AND tc.code='COP'\n    AND tj.date >= (SELECT ini FROM rango) AND tj.date < (SELECT fin FROM rango)\n  GROUP BY tj.id\n),\nagg AS (\n  SELECT\n    COALESCE(SUM(amount) FILTER (WHERE is_wd=1 AND es_inv=0 AND es_extra=0 AND es_deuda=0),0) AS gastado,\n    COALESCE(SUM(amount) FILTER (WHERE es_inv=1),0) AS invertido,\n    COALESCE(SUM(amount) FILTER (WHERE is_tr=1 AND es_deuda=1),0) AS deuda_fija,\n    (SELECT COALESCE(SUM(pm.monto),0) FROM finanzas.parametro_mes pm, rango\n      WHERE pm.concepto='salario_base' AND pm.mes >= rango.ini AND pm.mes < rango.fin) AS ingreso_plan\n  FROM mov\n)\nSELECT GREATEST(ingreso_plan - gastado - invertido - deuda_fija, 0) AS disponible_real FROM agg;",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "335d8dde-5e65-416e-9e77-cc84858905d4"
+          },
+          629
+         ],
+         "display-name": "Mes",
+         "widget-type": "date/relative",
+         "id": "05987fbb-d254-4ebe-9ff0-25639c8ab9e4",
+         "name": "mes",
+         "type": "dimension",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 47,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "scalar",
+    "archived_directly": false,
+    "entity_id": "UcEbFXa3er01XHe5kz80D",
+    "collection_preview": true,
+    "visualization_settings": {
+     "scalar.segments": []
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [
+     {
+      "id": "05987fbb-d254-4ebe-9ff0-25639c8ab9e4",
+      "type": "date/relative",
+      "target": [
+       "dimension",
+       [
+        "template-tag",
+        "mes"
+       ]
+      ],
+      "name": "Mes",
+      "slug": "mes",
+      "default": "thismonth",
+      "isMultiSelect": true
+     }
+    ],
+    "dashboard_id": 2,
+    "created_at": "2026-06-27T06:24:02.845651Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-06-27T06:48:42.01433Z",
+   "col": 20,
+   "id": 49,
+   "parameter_mappings": [
+    {
+     "parameter_id": "514b97a4",
+     "card_id": 47,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 47,
+   "entity_id": "2vjfDEwDcvO4nY50eRUoC",
+   "visualization_settings": {},
+   "size_y": 3,
+   "dashboard_id": 2,
+   "created_at": "2026-06-27T06:24:02.929624Z",
+   "row": 0
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": "2026-09-01T14:36:18.977577Z",
+    "description": null,
+    "archived": false,
+    "view_count": 52,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "varchar",
+      "semantic_type": null,
+      "lib/deduplicated-name": "tarjeta",
+      "lib/original-name": "tarjeta",
+      "name": "tarjeta",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "tarjeta",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "tarjeta",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "tarjeta",
+      "display_name": "tarjeta",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 7,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 13.0,
+         "mode-fraction": 0.14285714285714285,
+         "top-3-fraction": 0.42857142857142855
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "deuda",
+      "lib/original-name": "deuda",
+      "name": "deuda",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "deuda",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "deuda",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "deuda",
+      "display_name": "deuda",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 7,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": 1.1022722304347903,
+         "min": 4e-12,
+         "q1": 53962.0,
+         "q3": 3729307.35,
+         "excess-kurtosis": -0.2574161918843947,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.14285714285714285,
+         "top-3-fraction": 0.42857142857142855,
+         "max": 5060682.66,
+         "sd": 1996635.7329824897,
+         "avg": 1635161.9057142858
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Deuda TC Barra",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:02:57.517295Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": 87,
+    "creator_id": 1,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-01T14:36:18.971947Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "-- Deuda por tarjeta de credito. Antes esto listaba 4 nombres a mano; ahora\n-- sale del rol de la cuenta en Firefly (ccAsset), asi que una tarjeta nueva\n-- aparece sola y renombrar una no la borra de la grafica.\n-- Sin filtro de fecha a proposito: es un saldo, no un flujo del periodo.\nSELECT a.name AS tarjeta,\n       -SUM(t.amount) AS deuda\nFROM accounts a\nJOIN account_meta am           ON am.account_id = a.id\n                              AND am.name = 'account_role'\n                              AND am.data LIKE '%ccAsset%'\nJOIN transactions t            ON t.account_id = a.id\nJOIN transaction_journals tj   ON tj.id = t.transaction_journal_id\nJOIN transaction_currencies tc ON tc.id = t.transaction_currency_id\nWHERE a.deleted_at IS NULL AND a.active\n  AND t.deleted_at IS NULL\n  AND tj.deleted_at IS NULL\n  AND tc.code = 'COP'\nGROUP BY a.name\nHAVING -SUM(t.amount) <> 0\nORDER BY deuda DESC;",
+       "lib/type": "mbql.stage/native"
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 48,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "bar",
+    "archived_directly": false,
+    "entity_id": "GL2LXc-fdYAgZIcZTOKn-",
+    "collection_preview": true,
+    "visualization_settings": {
+     "graph.x_axis.scale": "ordinal",
+     "graph.dimensions": [
+      "tarjeta"
+     ],
+     "graph.metrics": [
+      "deuda"
+     ]
+    },
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": 2,
+    "created_at": "2026-07-06T04:30:20.141545Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-07-06T04:30:20.216472Z",
+   "col": 0,
+   "id": 50,
+   "parameter_mappings": [],
+   "card_id": 48,
+   "entity_id": "alHplszwKD1eTARROEIkt",
+   "visualization_settings": {},
+   "size_y": 6,
+   "dashboard_id": 2,
+   "created_at": "2026-07-06T04:30:20.216472Z",
+   "row": 18
+  },
+  {
+   "size_x": 12,
+   "dashboard_tab_id": null,
+   "series": [],
+   "inline_parameters": [],
+   "action_id": null,
+   "collection_authority_level": null,
+   "card": {
+    "cache_invalidated_at": null,
+    "description": null,
+    "archived": false,
+    "view_count": 24,
+    "collection_position": null,
+    "source_card_id": null,
+    "table_id": null,
+    "result_metadata": [
+     {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "concepto",
+      "lib/original-name": "concepto",
+      "name": "concepto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "concepto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "concepto",
+       {
+        "base-type": "type/Text"
+       }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "concepto",
+      "display_name": "concepto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 3,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Text": {
+         "percent-json": 0.0,
+         "percent-url": 0.0,
+         "percent-email": 0.0,
+         "percent-state": 0.0,
+         "percent-blank": 0.0,
+         "average-length": 23.0,
+         "mode-fraction": 0.3333333333333333,
+         "top-3-fraction": 1.0
+        }
+       }
+      },
+      "base_type": "type/Text"
+     },
+     {
+      "database_type": "numeric",
+      "semantic_type": null,
+      "lib/deduplicated-name": "monto",
+      "lib/original-name": "monto",
+      "name": "monto",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "monto",
+      "source": "native",
+      "field_ref": [
+       "field",
+       "monto",
+       {
+        "base-type": "type/Decimal"
+       }
+      ],
+      "effective_type": "type/Decimal",
+      "lib/desired-column-alias": "monto",
+      "display_name": "monto",
+      "fingerprint": {
+       "global": {
+        "distinct-count": 3,
+        "nil%": 0.0
+       },
+       "type": {
+        "type/Number": {
+         "skewness": -0.29694320370374383,
+         "min": -6896589.64,
+         "q1": -6896589.64,
+         "q3": 8422050.0,
+         "excess-kurtosis": null,
+         "zero-fraction": 0.0,
+         "mode-fraction": 0.3333333333333333,
+         "top-3-fraction": 1.0,
+         "max": 8422050.0,
+         "sd": 7671968.405448877,
+         "avg": 1016973.5733333328
+        }
+       }
+      },
+      "base_type": "type/Decimal"
+     }
+    ],
+    "embedding_type": null,
+    "initially_published_at": null,
+    "can_write": true,
+    "card_schema": 23,
+    "database_id": 2,
+    "enable_embedding": false,
+    "collection_id": 5,
+    "query_type": "native",
+    "download_perms": "full",
+    "name": "Ingresos: base vs real",
+    "document_id": null,
+    "last_used_at": "2026-12-10T02:02:57.517295Z",
+    "type": "question",
+    "dimensions": null,
+    "query_average_duration": null,
+    "creator_id": 2,
+    "moderation_reviews": [],
+    "updated_at": "2026-09-01T06:04:03.684766Z",
+    "made_public_by_id": null,
+    "embedding_params": null,
+    "cache_ttl": null,
+    "dataset_query": {
+     "lib/type": "mbql/query",
+     "database": 2,
+     "stages": [
+      {
+       "native": "WITH rango AS (\n  SELECT date_trunc('month', MIN(date))                      AS ini,\n         date_trunc('month', MAX(date)) + interval '1 month' AS fin\n  FROM transaction_journals WHERE deleted_at IS NULL AND {{mes}}\n),\nbase AS (\n  SELECT COALESCE(SUM(pm.monto),0) AS monto\n  FROM finanzas.parametro_mes pm, rango\n  WHERE pm.concepto='salario_base' AND pm.mes >= rango.ini AND pm.mes < rango.fin\n),\nrecibido AS (\n  SELECT COALESCE(SUM(t.amount),0) AS monto\n  FROM transaction_journals tj\n  JOIN transactions t ON t.transaction_journal_id=tj.id AND t.amount>0 AND t.deleted_at IS NULL\n  JOIN transaction_types tt ON tt.id=tj.transaction_type_id AND tt.type='Deposit'\n  JOIN transaction_currencies tc ON tc.id=t.transaction_currency_id AND tc.code='COP'\n  WHERE tj.deleted_at IS NULL\n    AND tj.date >= (SELECT ini FROM rango) AND tj.date < (SELECT fin FROM rango)\n)\nSELECT 'Salario base (lo que planeas)' AS concepto, (SELECT monto FROM base) AS monto\nUNION ALL SELECT 'Ingreso real recibido',  (SELECT monto FROM recibido)\nUNION ALL SELECT 'Extra sobre la base',    (SELECT monto FROM recibido) - (SELECT monto FROM base);",
+       "lib/type": "mbql.stage/native",
+       "template-tags": {
+        "mes": {
+         "display-name": "Mes",
+         "dimension": [
+          "field",
+          {
+           "lib/uuid": "beb9b832-da66-4356-832c-931658c5995a"
+          },
+          629
+         ],
+         "type": "dimension",
+         "widget-type": "date/relative",
+         "name": "mes",
+         "id": "c5f416dc-ec40-40f5-9eff-996abd4ab35a",
+         "default": "thismonth"
+        }
+       }
+      }
+     ]
+    },
+    "dimension_mappings": null,
+    "id": 49,
+    "legacy_query": null,
+    "parameter_mappings": [],
+    "display": "table",
+    "archived_directly": false,
+    "entity_id": "P2IKn8NRk2lOvFD2ZWwqZ",
+    "collection_preview": true,
+    "visualization_settings": {},
+    "metabase_version": "v0.62.3.3 (686cac9)",
+    "parameters": [],
+    "dashboard_id": null,
+    "created_at": "2026-09-01T06:04:03.684766Z",
+    "public_uuid": null
+   },
+   "updated_at": "2026-09-01T06:04:45.27633Z",
+   "col": 12,
+   "id": 51,
+   "parameter_mappings": [
+    {
+     "parameter_id": "514b97a4",
+     "card_id": 49,
+     "target": [
+      "dimension",
+      [
+       "template-tag",
+       "mes"
+      ],
+      {
+       "stage-number": 0
+      }
+     ]
+    }
+   ],
+   "card_id": 49,
+   "entity_id": "eyk5YmXMNEcxbdNaSptBR",
+   "visualization_settings": {},
+   "size_y": 6,
+   "dashboard_id": 2,
+   "created_at": "2026-09-01T06:04:45.27633Z",
+   "row": 18
+  }
+ ],
+ "embedding_type": null,
+ "initially_published_at": null,
+ "can_write": true,
+ "can_set_cache_policy": true,
+ "tabs": [],
+ "enable_embedding": false,
+ "collection_id": 5,
+ "show_in_getting_started": false,
+ "name": "Control Financiero",
+ "is_remote_synced": false,
+ "width": "fixed",
+ "caveats": null,
+ "collection_authority_level": null,
+ "creator_id": 1,
+ "can_restore": false,
+ "moderation_reviews": [],
+ "updated_at": "2026-09-19T04:52:33.536576Z",
+ "made_public_by_id": null,
+ "embedding_params": null,
+ "cache_ttl": null,
+ "last_used_param_values": {
+  "514b97a4": "past1months"
+ },
+ "id": 2,
+ "last_viewed_at": "2026-12-10T02:02:56.424264Z",
+ "position": null,
+ "archived_directly": false,
+ "entity_id": "F1Jd5LnHuVHLwU85O0Dj5",
+ "param_fields": {
+  "514b97a4": [
+   {
+    "semantic_type": null,
+    "table_id": 75,
+    "name": "date",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 629,
+    "target": null,
+    "display_name": "Date",
+    "name_field": null,
+    "base_type": "type/DateTime"
+   }
+  ],
+  "6eb65771-1931-460d-bee1-f74bd1557a8a": [
+   {
+    "semantic_type": null,
+    "table_id": 75,
+    "name": "date",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 629,
+    "target": null,
+    "display_name": "Date",
+    "name_field": null,
+    "base_type": "type/DateTime"
+   }
+  ],
+  "2d9c94fa-ec5c-4c6b-8ef3-3fb14151dd3b": [
+   {
+    "semantic_type": null,
+    "table_id": 75,
+    "name": "date",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 629,
+    "target": null,
+    "display_name": "Date",
+    "name_field": null,
+    "base_type": "type/DateTime"
+   }
+  ],
+  "4e338e0c-9d9b-491f-b5df-c44c660987fb": [
+   {
+    "semantic_type": null,
+    "table_id": 75,
+    "name": "date",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 629,
+    "target": null,
+    "display_name": "Date",
+    "name_field": null,
+    "base_type": "type/DateTime"
+   }
+  ],
+  "6edb2f39-6be1-492b-8b83-abeb049abcc2": [
+   {
+    "semantic_type": null,
+    "table_id": 75,
+    "name": "date",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 629,
+    "target": null,
+    "display_name": "Date",
+    "name_field": null,
+    "base_type": "type/DateTime"
+   }
+  ],
+  "7b83ba59-833c-4435-b8fe-77cc7bf01438": [
+   {
+    "semantic_type": null,
+    "table_id": 75,
+    "name": "date",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 629,
+    "target": null,
+    "display_name": "Date",
+    "name_field": null,
+    "base_type": "type/DateTime"
+   }
+  ],
+  "05987fbb-d254-4ebe-9ff0-25639c8ab9e4": [
+   {
+    "semantic_type": null,
+    "table_id": 75,
+    "name": "date",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 629,
+    "target": null,
+    "display_name": "Date",
+    "name_field": null,
+    "base_type": "type/DateTime"
+   }
+  ],
+  "c5f416dc-ec40-40f5-9eff-996abd4ab35a": [
+   {
+    "semantic_type": null,
+    "table_id": 75,
+    "name": "date",
+    "has_field_values": "none",
+    "fk_target_field_id": null,
+    "dimensions": [],
+    "id": 629,
+    "target": null,
+    "display_name": "Date",
+    "name_field": null,
+    "base_type": "type/DateTime"
+   }
+  ]
+ },
+ "last-edit-info": {
+  "id": 2,
+  "email": "api-key-user-77866f1e-1ac7-4fea-bc7d-36a610789ab3@api-key.invalid",
+  "first_name": "Finance Integration",
+  "last_name": "",
+  "timestamp": "2026-09-01T06:04:45.697278Z"
+ },
+ "collection": {
+  "authority_level": null,
+  "description": null,
+  "archived": false,
+  "slug": "financiero",
+  "archive_operation_id": null,
+  "name": "Financiero",
+  "is_remote_synced": false,
+  "personal_owner_id": null,
+  "type": null,
+  "is_sample": false,
+  "effective_location": "/",
+  "id": 5,
+  "archived_directly": null,
+  "entity_id": "_P6ImPq3GRNXJdUu-PeJH",
+  "location": "/",
+  "namespace": null,
+  "is_personal": false,
+  "created_at": "2026-06-25T23:12:56.352066Z"
+ },
+ "parameters": [
+  {
+   "name": "Fecha",
+   "slug": "fecha",
+   "id": "514b97a4",
+   "type": "date/relative",
+   "sectionId": "date",
+   "required": true,
+   "default": "thismonth"
+  }
+ ],
+ "auto_apply_filters": true,
+ "created_at": "2026-06-25T23:16:17.980457Z",
+ "public_uuid": null,
+ "points_of_interest": null,
+ "can_delete": false
+}
