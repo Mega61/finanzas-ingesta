@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/fondo"
+    android:padding="16dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="Bancolombia"
+            android:textColor="#B3FFFFFF" android:textSize="12sp" />
+        <TextView android:id="@+id/chip" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:background="@drawable/chip"
+            android:paddingHorizontal="10dp" android:paddingVertical="3dp"
+            android:textColor="#FFFFFFFF" android:textSize="12sp" android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/saldo" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:text="…"
+        android:textColor="#FFFFFFFF" android:textSize="30sp"
+        android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" />
+
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/vivir" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#FFFFFFFF"
+                android:textSize="16sp" android:fontFamily="sans-serif-medium" />
+            <TextView android:id="@+id/por_dia" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#B3FFFFFF"
+                android:textSize="11sp" android:text="libre Vivir" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:gravity="end">
+            <TextView android:id="@+id/antojos" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#FFFFFFFF"
+                android:textSize="16sp" android:fontFamily="sans-serif-medium" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#B3FFFFFF" android:textSize="11sp" android:text="Antojos" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView android:id="@+id/pie" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:textColor="#80FFFFFF" android:textSize="10sp" />
+</LinearLayout>
