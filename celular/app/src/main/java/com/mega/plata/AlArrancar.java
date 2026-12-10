@@ -10,5 +10,6 @@ public class AlArrancar extends BroadcastReceiver {
     public void onReceive(Context c, Intent i) {
         Refrescar.programar(c);
         Refrescar.ahora(c);
+        Fondos.programar(c);
     }
 }

@@ -46,6 +46,7 @@ public class MainActivity extends Activity {
         // lo borra de la barra.
         web.loadUrl(Api.base(this) + "?t=" + Api.prefs(this).getString("token", ""));
         Refrescar.programar(this);
+        Fondos.programar(this);
     }
 
     @Override

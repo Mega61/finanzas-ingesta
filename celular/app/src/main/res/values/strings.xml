@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_desc">Saldo, lo libre del mes y lo que falta por clasificar</string>
+    <string name="siguiente_fondo">Siguiente fondo</string>
 </resources>
