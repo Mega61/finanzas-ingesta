@@ -32,7 +32,7 @@ from finanzas.adaptadores import db, firefly, telegram
 from finanzas.aplicacion import conciliador, libros, plan_firefly, por_factura
 from finanzas.aplicacion import plan as plan_caja
 from finanzas.dominio import dinero, fechas
-from finanzas.entrada import avisos, bot, bot_libros, demonio
+from finanzas.entrada import api, avisos, bot, bot_libros, demonio
 
 # Cada cuanto se revisa el correo.
 INTERVALO_MIN = int(config.get('INGESTA_INTERVALO_MIN', '15'))
@@ -456,6 +456,7 @@ def main(argv=None):
     hilos = [
         threading.Thread(target=hilo_ingesta, args=(uid,), name='ingesta', daemon=True),
         threading.Thread(target=hilo_bot, name='bot', daemon=True),
+        threading.Thread(target=api.servir, args=(_parar,), name='api', daemon=True),
     ]
     for h in hilos:
         h.start()

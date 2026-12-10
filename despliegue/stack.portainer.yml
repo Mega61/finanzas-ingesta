@@ -148,7 +148,15 @@ services:
       ACTUAL_API_URL: ${ACTUAL_API_URL:-http://actual-api:5007}
       ACTUAL_API_KEY: ${ACTUAL_API_KEY:-}
 
-    # Sin puertos publicados: nadie tiene que entrarle de afuera.
+      # La API del celular (widget + clasificar). Sin token no arranca.
+      # Sacar uno con: python -c "import secrets; print(secrets.token_urlsafe(32))"
+      API_TOKEN: ${API_TOKEN:-}
+
+    # Un solo puerto, y solo en el loopback del servidor: a la tailnet lo
+    # saca `tailscale serve` (ver docs/celular.md). Nada de esto queda en
+    # internet ni en la LAN.
+    ports:
+      - "127.0.0.1:8787:8787"
     security_opt:
       - no-new-privileges:true
     logging:
