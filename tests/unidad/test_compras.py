@@ -86,9 +86,9 @@ def test_texto_planes():
     ideas = [compras.Idea('Bicicleta', 2_000_000, 0)]
     t = compras.texto_planes(LISTA, HOY, {'Antojos': 953_290}, ideas)
     assert '<b>Diciembre 2026</b>' in t and '<b>Marzo 2027</b>' in t
-    assert '⬜ Zapatos para Mariana — $150.000 · Antojos' in t
+    assert '⬜ Zapatos para Mariana — $150.000 · Cosas grandes' in t
     assert '✅ Audífonos' in t
-    assert 'Apartado en Antojos: $450.000 · libre de verdad $953.000' in t
+    assert 'Apartado en Cosas grandes: $450.000 · libre de verdad $953.000' in t
     assert '• Bicicleta — $2.000.000' in t
     assert t.index('Diciembre') < t.index('Marzo') < t.index('Sin mes')
 

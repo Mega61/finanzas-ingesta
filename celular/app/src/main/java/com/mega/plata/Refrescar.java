@@ -53,7 +53,8 @@ public class Refrescar extends JobService {
     @Override
     public boolean onStartJob(JobParameters params) {
         new Thread(() -> {
-            refrescar(getApplicationContext());
+            if (params.getJobId() == Fondos.JOB) Fondos.siguiente(getApplicationContext());
+            else refrescar(getApplicationContext());
             jobFinished(params, false);
         }, "plata-refrescar").start();
         return true;

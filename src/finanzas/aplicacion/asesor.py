@@ -39,7 +39,7 @@ def saldos():
         if not at.get('active'):
             continue
         try:
-            saldo = float(at.get('current_balance') or 0)
+            saldo = firefly.saldo_de(at)
         except (TypeError, ValueError):
             saldo = 0.0
         rol = at.get('account_role') or ''

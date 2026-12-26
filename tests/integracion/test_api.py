@@ -190,8 +190,17 @@ class TestResumen:
         monkeypatch.setattr(
             api.tablero_pg, 'filas', lambda *a: {'finanzas.mes_resumen': [fila]}
         )
+        monkeypatch.setattr(
+            api._mes,
+            'para_celular',
+            lambda _x: {
+                'vivir': {'meta': 900_000, 'libre': 1},
+                'eliges': date(2027, 1, 16),
+            },
+        )
         codigo, r = _pedir(base, '/resumen.json')
         assert codigo == 200
+        assert r['vivir']['meta'] == 900_000 and r['eliges'] == '2027-01-16'
         assert r['saldo'] == columnas.index('saldo')
         assert (r['pendientes'], r['pendientes_texto']) == (2, '2 por clasificar')
 

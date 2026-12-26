@@ -514,7 +514,7 @@ def aplicar_respuesta(
             if r:
                 aviso = (
                     '\n\n⚠️ Esto revienta '
-                    f'<b>{r["nombre"]}</b>: queda en {r["pct"]:.0f}% '
+                    f'<b>{disponible.etiqueta(r["nombre"])}</b>: queda en {r["pct"]:.0f}% '
                     f'({_plata(r["despues"])} de {_plata(r["limite"])}), '
                     f'o sea {_plata(r["exceso"])} de más.'
                 )
@@ -615,7 +615,7 @@ def _version_texto():
 # se sentia como ruido. Los demas siguen andando (escritos a mano, o desde
 # texto libre), pero no salen en la ayuda ni en su menu: estan en OCULTOS.
 DESCRIPCIONES = (
-    ('/mes', 'el mes: qué entra, qué sale, lo libre de verdad y lo que va a Nu'),
+    ('/mes', 'el mes: tus dos bolsillos, qué entra, qué sale y lo que va a Nu'),
     ('/puedo', '«/puedo 180000 restaurante»: si te alcanza, y cómo quedas'),
     (
         '/planes',
@@ -658,7 +658,7 @@ AYUDA = (
     '<b>Qué hago</b>\n\n'
     'Leo las alertas de Bancolombia de tu correo y las meto a Firefly. Te '
     'escribo poco: el 2 por la VISA, el 10 por la Rappi, el 15 con la quincena, '
-    'el último día con lo que va a Nu, y el domingo con tu semana.\n\n'
+    'el 16 para ahorrar y elegir una cosa grande, y el domingo con tu semana.\n\n'
     'También me puedes escribir de corrido: «fue la comida de la gata en '
     'Tierragro», o preguntarme si me alcanza para algo.\n\n'
     '<b>Comandos</b>\n' + '\n'.join(f'{c} — {d}' for c, d in DESCRIPCIONES)
@@ -2883,7 +2883,7 @@ def _cmd_puedo(cx, chat, texto):
         for n in (disponible.DIARIO, disponible.ANTOJOS):
             r = disponible.puedo(d, monto, n)
             lineas.append(
-                f'{"✅" if r.cabe else "❌"} en {n}: quedan {_plata(r.queda)}'
+                f'{"✅" if r.cabe else "❌"} en {disponible.etiqueta(n)}: quedan {_plata(r.queda)}'
             )
         lineas.append('<i>«/puedo 180000 restaurante» lo dice exacto.</i>')
         telegram.enviar(chat, '\n'.join(lineas))
@@ -2990,7 +2990,7 @@ def _cmd_quiero(cx, chat, texto):
     cuando = compras.nombre_del_mes(p.mes).lower() if p.mes else 'sin mes, como idea'
     lineas = [
         f'🎯 Anotado: <b>{_escapar(p.nombre)}</b> {_plata_r(p.precio)}, '
-        f'{cuando}, de {p.presupuesto}.'
+        f'{cuando}, de {disponible.etiqueta(p.presupuesto)}.'
     ]
     if p.mes == compras.mes_de(hoy):
         try:
@@ -2998,11 +2998,11 @@ def _cmd_quiero(cx, chat, texto):
             b = d.bolsillos.get(p.presupuesto)
             if b is not None and b.libre < 0:
                 lineas.append(
-                    f'⚠️ No cabe: en {p.presupuesto} faltarían {_plata_r(-b.libre)}.'
+                    f'⚠️ No cabe: en {disponible.etiqueta(p.presupuesto)} faltarían {_plata_r(-b.libre)}.'
                 )
             elif b is not None:
                 lineas.append(
-                    f'Ya lo aparto: en {p.presupuesto} quedan '
+                    f'Ya lo aparto: en {disponible.etiqueta(p.presupuesto)} quedan '
                     f'{_plata_r(d.libre(p.presupuesto))} libres de verdad.'
                 )
         except firefly.ApiError as ex:

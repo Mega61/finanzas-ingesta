@@ -5,11 +5,12 @@ movimiento y otra por cada producto del super. Ahora (ver aplicacion/mes.py):
 
   dia 2       paga la VISA, el total
   dia 10      el saldo de la Rappicard
-  dia 15      la quincena: que pagar y cuanto pasar a Nu
-  fin de mes  cuanto pasar a Nu
-  domingo     la semana en tres lineas y las transferencias sin identificar
+  dia 15      la quincena: que pagar
+  dia 16      cuanto pasar a Nu y que cosa grande elegir
+  domingo     la semana y los dos bolsillos
   y una alerta cuando un presupuesto cruza el 80% o el 100% de lo libre de
-  verdad, una vez por presupuesto y por mes.
+  verdad, una vez por presupuesto y por mes. Y otra cuando van dos compras
+  grandes en diez dias.
 
 El servicio llama `de_juan` en cada vuelta (cada 15 minutos). Cada aviso
 queda anotado en `avisos_enviados`, asi que un reinicio no lo repite. De noche
@@ -21,12 +22,12 @@ Los chats de las demas personas no pasan por aqui: lo de Mariana sigue igual.
 from __future__ import annotations
 
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from finanzas import registro
 from finanzas.adaptadores import firefly, postgres, telegram
 from finanzas.adaptadores.almacen import Almacen
-from finanzas.aplicacion import libros, tablero_pg
+from finanzas.aplicacion import compras, libros, tablero_pg
 from finanzas.aplicacion import mes as _mes
 from finanzas.aplicacion import sobres as _sobres
 from finanzas.dominio import fechas
@@ -100,8 +101,12 @@ def _texto(cx, x: _mes.Mes, clave: str, uid: int) -> str | None:
         return _mes.texto_tarjeta(x, clave.split(':', 1)[1])
     if clave == 'quincena':
         return _mes.texto_quincena(x)
-    if clave == 'fin_de_mes':
-        return _mes.texto_fin_de_mes(x)
+    if clave == 'eleccion':
+        try:
+            ideas = compras.ideas_de_firefly(excluir=(x.modelo.fondo,))
+        except firefly.ApiError:
+            ideas = []
+        return _mes.texto_eleccion(x, ideas)
     if clave == 'domingo':
         return _mes.texto_domingo(x, bot.sin_identificar(cx, uid))
     return None
@@ -128,7 +133,28 @@ def _alertas(cx, alm: Almacen, u, ahora: datetime) -> list[str]:
         for k in claves:
             alm.marcar_aviso(uid, k)
         mandados.append(claves[-1])
-    return mandados
+    return mandados + _racha(alm, u, ahora.date())
+
+
+def _racha(alm: Almacen, u, hoy) -> list[str]:
+    """Dos compras grandes en diez dias. Una vez por racha, no por compra."""
+    desde = hoy - timedelta(days=_mes.DIAS_RACHA - 1)
+    if any(
+        k.split(':', 1)[1] >= str(desde)
+        for k in alm.avisos_con_prefijo(u['id'], 'racha:')
+    ):
+        return []
+    try:
+        grandes = _mes.racha(_mes._movimientos(desde, hoy), hoy)
+    except firefly.ApiError as ex:
+        registro.aviso(f'racha: {ex}')
+        return []
+    if not grandes:
+        return []
+    clave = f'racha:{hoy}'
+    telegram.enviar(u['telegram_chat_id'], _mes.texto_racha(grandes, hoy))
+    alm.marcar_aviso(u['id'], clave)
+    return [clave]
 
 
 def tablero(cx, ahora: datetime | None = None) -> dict:

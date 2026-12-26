@@ -100,6 +100,7 @@ def resumen(j: _Juan) -> dict:
             datos = dict(
                 zip(tablero_pg.TABLAS['finanzas.mes_resumen'], fila, strict=True)
             )
+            datos |= _mes.para_celular(x)
             _cache['resumen'] = (time.monotonic(), dict(datos))
     # Lo pendiente no se cachea: acabas de clasificar y el widget tiene que
     # bajar a cero ya, no en cinco minutos.
