@@ -43,6 +43,7 @@ from finanzas.adaptadores.almacen import Almacen
 from finanzas.aplicacion import compras as _compras
 from finanzas.aplicacion import disponible as _disp
 from finanzas.aplicacion import plan as _plan
+from finanzas.aplicacion import sobres as _sobres
 from finanzas.aplicacion import tablero
 from finanzas.dominio import dinero as _dinero
 from finanzas.dominio import fechas
@@ -857,6 +858,36 @@ def racha(gastos: list[dict], hoy: date) -> list[dict]:
     return grandes if len(grandes) >= COMPRAS_RACHA else []
 
 
+# El mercado se parte en dos: del 16 al 24 de diciembre de 2026 se fueron 735
+# mil en compras seguidas, y la meta del mes no lo dejaba ver.
+TOPE_MERCADO_QUINCENA = 600_000
+MERCADO_DESDE = date(2027, 1, 1)
+
+
+def mercado_pasado(gastos: list[dict], hoy: date) -> float | None:
+    """Lo que va de mercado en la quincena, si ya paso el tope."""
+    if hoy < MERCADO_DESDE:
+        return None
+    desde = _sobres.quincena(hoy)[0]
+    van = sum(
+        g['monto']
+        for g in gastos
+        if g['tipo'] == 'withdrawal'
+        and g.get('categoria') == _disp.MERCADO
+        and desde <= g['fecha'] <= hoy
+    )
+    return van if van > TOPE_MERCADO_QUINCENA else None
+
+
+def texto_mercado_pasado(van: float, hoy: date) -> str:
+    hasta = _sobres.quincena(hoy)[1]
+    return (
+        f'🛒 <b>Mercado: {_r(van)} esta quincena</b>, el tope es '
+        f'{_r(TOPE_MERCADO_QUINCENA)}.\n'
+        f'Hasta el {_dia(hasta)}, solo lo que falte en la casa.'
+    )
+
+
 def texto_racha(grandes: list[dict], hoy: date) -> str:
     return (
         f'✋ <b>Van {len(grandes)} compras grandes en {DIAS_RACHA} días</b>: '
@@ -902,6 +933,7 @@ def _movimientos(desde: date, hasta: date) -> list[dict]:
                     'origen': s.get('source_name') or '',
                     'destino': s.get('destination_name') or '',
                     'presupuesto': s.get('budget_name'),
+                    'categoria': s.get('category_name'),
                 }
             )
     return [x for x in salida if x['fecha']]
