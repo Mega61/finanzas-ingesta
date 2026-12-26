@@ -36,10 +36,33 @@ REGALOS = [
 ]
 
 
+# Lo que se esperaba ese dia: el aporte de Mariana reducido y la prima corta.
+INGRESOS_DIC = [
+    {'concepto': 'Quincena', 'dia': 15, 'monto': 4_083_630},
+    {'concepto': 'Quincena', 'dia': 30, 'monto': 4_083_630},
+    {
+        'concepto': 'Aporte Mariana',
+        'dia': 15,
+        'monto': 800_000,
+        'aporte': True,
+        'tolerancia': 0.05,
+        'meses': {'2026-12': 635_001},
+    },
+    {
+        'concepto': 'Prima',
+        'dia': 20,
+        'monto': 3_600_000,
+        'solo_en': [12],
+        'tolerancia': 0.15,
+        'extra': True,
+    },
+]
+
+
 @pytest.fixture
 def m(monkeypatch):
     monkeypatch.delenv('MES_JSON', raising=False)
-    return mes.modelo()
+    return mes.modelo({'ingresos': INGRESOS_DIC})
 
 
 def _disp(m, hoy=HOY, lista=REGALOS, estado=ESTADO, cuentas=CUENTAS, mercado=144_659):
@@ -178,43 +201,161 @@ class TestLoQueEntraYSale:
 
 
 class TestANu:
-    def test_diciembre(self, m):
-        x = _diciembre(m)
-        t = [(t.fecha.day, t.monto, t.motivo) for t in x.traslados]
-        # El 16 se van el arriendo y la Mastercard: queda 792.673, por debajo
-        # del colchon de mitad de mes (800k): esa quincena no se pasa nada.
-        assert t[0] == (15, 0, 'Quincena y Aporte Mariana')
-        # Con la prima, lo que sobra sin bajar de 800k hasta el 30 (EPM e
-        # internet incluidos).
-        assert t[1] == (18, 3_067_000, 'Prima')
-        # Y el 31 lo que quede encima de 2M, con la quincena del 30 adentro.
-        assert t[2] == (31, 2_884_000, 'fin de mes')
-        assert x.a_nu() == 5_951_000
+    """Una vez al mes, el 16, con todo pagado y sin bajar del colchon."""
 
-    def test_fin_de_mes_es_saldo_menos_colchon(self, m):
-        fin = date(2026, 12, 31)
-        # El 31 ya no queda nada por pagar en Firefly.
-        x = mes.armar(m, fin, _disp(m, hoy=fin, cuentas=[]), 4_584_303, [], [], 0)
-        assert x.traslados == [mes.Traslado(fin, 2_584_000, 'fin de mes')]
-
-    def test_si_no_pasa_del_colchon_no_se_mueve_nada(self, m):
-        fin = date(2026, 12, 31)
-        x = mes.armar(m, fin, _disp(m, hoy=fin, cuentas=[]), 1_900_000, [], [], 0)
-        assert x.traslados[-1].monto == 0
-        assert mes.texto_fin_de_mes(x) is None
-
-    def test_lo_que_falta_por_pagar_se_respeta(self, m):
-        """Un pago grande despues del ingreso baja lo que se puede pasar."""
-        h = date(2027, 1, 14)
+    def _enero(self, saldo, hoy=date(2027, 1, 14), **kw):
         eventos = [
-            mes.Evento(date(2027, 1, 15), 'Quincena', 4_000_000, tipo='ingreso'),
-            mes.Evento(date(2027, 1, 16), 'Mastercard', -3_000_000, tipo='tarjeta'),
-            mes.Evento(date(2027, 1, 29), 'Quincena', 4_000_000, tipo='ingreso'),
+            mes.Evento(date(2027, 1, 15), 'Quincena', 4_083_630, tipo='ingreso'),
+            mes.Evento(date(2027, 1, 16), 'Mastercard', -5_491_863, tipo='tarjeta'),
+            mes.Evento(date(2027, 1, 29), 'Quincena', 4_083_630, tipo='ingreso'),
         ]
-        t = mes.traslados(m, h, 1_000_000, eventos)
-        assert t[0].monto == 1_200_000  # 1M + 4M - 3M - 800k
-        # El 31: 2M que quedaron - 1,2M pasados + 4M de la quincena - 2M.
-        assert t[-1].monto == 2_800_000
+        return mes.traslados(mes.modelo(), hoy, saldo, eventos)
+
+    def test_no_pasa_de_lo_del_mes(self):
+        (t,) = self._enero(5_000_000)
+        assert (t.fecha, t.monto) == (date(2027, 1, 16), 750_000)
+
+    def test_si_no_alcanza_pasa_lo_que_cabe(self):
+        # 2.508.233 + 4.083.630 - 5.491.863 = 1.100.000: sobran 300k del colchon.
+        (t,) = self._enero(2_508_233)
+        assert t.monto == 300_000
+
+    def test_nunca_rompe_el_colchon(self):
+        (t,) = self._enero(1_500_000)
+        assert t.monto == 0
+
+    def test_despues_del_16_no_se_propone_nada(self):
+        assert self._enero(9_000_000, hoy=date(2027, 1, 20)) == []
+
+    def test_la_prima_que_ya_llego_va_encima(self):
+        h = date(2026, 12, 15)
+        m = mes.modelo()
+        ingresos = mes.ingresos_del_mes(m, h, [(h, 4_083_630), (h, 4_627_500)])
+        assert all(e.hecho for e in ingresos if e.fecha <= h), 'la prima real casa'
+        (t,) = mes.traslados(m, h, 9_000_000, ingresos)
+        assert t.monto == 5_377_000  # 750.000 + 4.627.500, a miles
+
+    def test_el_error_del_26_de_diciembre(self, m):
+        """Decia que se podian pasar 7,47M: contaba una prima que ya habia
+        llegado por otro monto y un aporte que no iba a venir."""
+        h = date(2026, 12, 26)
+        ingresos = mes.ingresos_del_mes(
+            m, h, [(date(2026, 12, 15), 4_083_630), (date(2026, 12, 15), 4_627_500)]
+        )
+        s = mes.serie(h, 1_155_671, ingresos)
+        assert s[date(2026, 12, 31)] == 1_155_671 + 4_083_630
+        x = mes.armar(m, h, _disp(m, hoy=h, cuentas=[]), 1_155_671, ingresos, [], 0)
+        assert x.a_nu() == 0
+
+
+class TestCelularSinInteres:
+    def test_la_visa_de_enero_es_el_total_menos_el_celular(self):
+        visa = mes.modelo().tarjetas[0]
+        corte = visa.corte_antes_de(date(2027, 1, 2))
+        assert corte == date(2026, 12, 16)
+        # El extracto: 5.780.596 en total, 1.851.712 sin el celular.
+        assert 5_780_596 - visa.diferido_al(corte) == pytest.approx(1_851_712, abs=1)
+
+    def test_baja_una_cuota_por_corte_y_no_queda_negativo(self):
+        visa = mes.modelo().tarjetas[0]
+        assert visa.diferido_al(date(2027, 1, 16)) == pytest.approx(3_666_929.25)
+        assert visa.diferido_al(date(2030, 1, 16)) == 0
+
+
+SALDOS_TARJETAS = {
+    'Bancolombia': 1_155_671.0,
+    'VISA BLACK': -5_980_852.0,
+    'MASTERCARD BLACK': -2_365_965.0,
+    'AMEX PLATINO': -422_286.0,
+    'RAPPICARD BLACK': -90_000.0,
+}
+
+
+class TestProximos:
+    def test_el_26_de_diciembre_lo_proximo_es_la_visa_de_enero(self, monkeypatch):
+        monkeypatch.delenv('MES_JSON', raising=False)
+        monkeypatch.setattr(mes.firefly, 'saldo_al', lambda *_a: -5_780_596.0)
+        arriendo = d.Cuenta('Arriendo nuevo', 2_753_612, date(2027, 1, 16), 'Esencial')
+        monkeypatch.setattr(d, 'cuentas_del_mes', lambda _p: [arriendo])
+        ids = {n: str(i) for i, n in enumerate(SALDOS_TARJETAS)}
+        p = mes._proximos(
+            mes.modelo(), date(2026, 12, 26), [], None, SALDOS_TARJETAS, ids, []
+        )
+        assert [(e.concepto, round(-e.monto, -2)) for e in p] == [
+            ('VISA', 1_851_700),
+            ('Rappicard', 90_000),
+            ('Arriendo nuevo', 2_753_600),
+            ('Mastercard', 2_366_000),
+            ('AMEX', 422_300),
+        ]
+        assert p[0].fecha == date(2027, 1, 2)
+
+
+class TestParaElCelular:
+    def test_los_dos_bolsillos_y_lo_proximo(self, m):
+        x = _diciembre(m)
+        x.proximos = [
+            mes.Evento(date(2026, 12, 9), 'Spotify PPV', -24_500),
+            mes.Evento(date(2026, 12, 10), 'Rappicard', -170_250, tipo='tarjeta'),
+        ]
+        r = mes.para_celular(x)
+        assert r['vivir'] == {'meta': 1_200_000, 'libre': 1_001_619}
+        assert r['grandes'] == {'meta': 1_403_290, 'libre': 953_290}
+        assert r['proximo']['concepto'] == 'Rappicard', 'Spotify no es noticia'
+        assert r['eliges'] == date(2026, 12, 16) and not r['eliges_hoy']
+        assert [c['nombre'] for c in r['lista']] == [c.nombre for c in REGALOS]
+
+
+class TestLoGrande:
+    def test_cuando_se_elige(self):
+        assert d.proxima_eleccion(date(2026, 12, 26)) == date(2027, 1, 16)
+        assert d.proxima_eleccion(date(2027, 1, 5)) == date(2027, 1, 16)
+        assert d.proxima_eleccion(date(2027, 1, 18)) == date(2027, 1, 16)
+        assert d.proxima_eleccion(date(2027, 1, 19)) == date(2027, 2, 16)
+        assert d.se_elige(date(2027, 1, 16)) and not d.se_elige(date(2027, 1, 19))
+
+    def test_puedo_manda_lo_grande_a_la_lista(self, m):
+        x = _disp(m)
+        t = d.texto_puedo(x, d.puedo(x, 300_000, 'Antojos'), 300_000)
+        assert 'espera al 16 dic' in t
+        chico = d.texto_puedo(x, d.puedo(x, 60_000, 'Antojos'), 60_000)
+        assert chico.startswith('✅') and 'Cosas grandes' in chico
+        cena = d.texto_puedo(x, d.puedo(x, 150_000, 'Vivir'), 150_000)
+        assert cena.startswith('✅'), 'salir a comer no espera al 16'
+
+    def test_el_16_se_puede(self, m):
+        x = _disp(m, hoy=date(2026, 12, 16))
+        t = d.texto_puedo(x, d.puedo(x, 300_000, 'Antojos'), 300_000)
+        assert 'espera' not in t
+
+    def test_racha(self):
+        def g(dia, monto, presupuesto='Antojos'):
+            return {
+                'fecha': date(2027, 2, dia),
+                'monto': monto,
+                'presupuesto': presupuesto,
+                'tipo': 'withdrawal',
+            }
+
+        hoy = date(2027, 2, 12)
+        dos = [g(4, 210_000), g(11, 150_000)]
+        assert mes.racha(dos, hoy) == dos
+        assert '$360.000' in mes.texto_racha(dos, hoy)
+        assert mes.racha(dos[:1], hoy) == []
+        assert mes.racha([g(1, 210_000), g(11, 150_000)], hoy) == [], 'fuera de 10 dias'
+        assert mes.racha([g(4, 210_000, 'Vivir'), g(11, 150_000)], hoy) == []
+        assert mes.racha([g(4, 60_000), g(11, 150_000)], hoy) == []
+
+    def test_el_mensaje_del_16(self, m):
+        h = date(2026, 12, 16)
+        x = mes.armar(m, h, _disp(m, hoy=h, cuentas=[]), 2_000_000, [], [], 0, REGALOS)
+        t = mes.texto_eleccion(
+            x, [compras.Idea('Silla', 626_000, 0), compras.Idea('Sala', 3_000_000, 0)]
+        )
+        assert 'Todo pagado' in t and 'Pasa <b>$750.000</b> a Nu' in t
+        # Lo apartado para la lista cuenta: es de ahi de donde se elige.
+        assert 'tienes <b>$1.403.000</b>' in t
+        assert '✅ Silla $626.000' in t and '⏳ Sala $3.000.000' in t
 
 
 class TestRecordatorios:
@@ -225,8 +366,8 @@ class TestRecordatorios:
             (date(2026, 12, 2), 8, []),
             (date(2026, 12, 10), 9, ['tarjeta:Rappicard']),
             (date(2026, 12, 15), 9, ['quincena']),
-            (date(2026, 12, 31), 9, []),
-            (date(2026, 12, 31), 18, ['fin_de_mes']),
+            (date(2026, 12, 16), 9, ['eleccion']),
+            (date(2026, 12, 31), 18, []),
             (date(2026, 12, 6), 10, ['domingo']),
             (date(2026, 12, 6), 9, []),
             (date(2026, 12, 7), 12, []),
@@ -252,7 +393,7 @@ class TestRecordatorios:
         )
         m = mes.modelo()
         assert m.dia_quincena == 14
-        assert m.colchon_fin_de_mes == 2_000_000, 'lo demas queda igual'
+        assert m.ahorro_mensual == 750_000, 'lo demas queda igual'
         assert mes.recordatorios(m, date(2026, 12, 14), 9) == ['quincena']
 
 
@@ -289,9 +430,10 @@ class TestTextos:
         assert '15 dic · Aporte Mariana $635.001 ⏳' in t
         assert '16 dic · Mastercard $3.589.083' in t
         assert '✓ ya pagadas: VISA, AMEX' in t
-        assert 'Antojos <b>$953.000</b>' in t
-        assert '<b>$37.000</b>/día' in t
-        assert '⬜ Zapatos para Mariana $150.000 · Antojos' in t
+        assert 'Cosas grandes</b>: quedan <b>$953.000</b> de $1.403.000' in t
+        assert 'Vivir</b>: quedan <b>$1.002.000</b> de $1.200.000' in t
+        assert 'el 16 dic' in t
+        assert '⬜ Zapatos para Mariana $150.000' in t
         assert '$18.877.000 de $25.000.000 (76%)' in t
         assert 'Caja' not in t, 'lo del estudio de Mariana no va en el chat de Juan'
 
@@ -310,9 +452,8 @@ class TestTextos:
         assert 'Arriendo nuevo $2.753.612' in t
         assert 'Mastercard $3.589.083 (pago total)' in t
         assert '✓ ya pagadas: AMEX' in t
-        assert 'Esta quincena no pases nada a Nu' in t
-        assert '$3.067.000 con Prima (18 dic)' in t
-        assert 'Prima' not in t.split('\n')[1], 'la prima no ha llegado ni es hoy'
+        assert 'A Nu, nada todavía: el 16' in t
+        assert 'Prima' not in t, 'la prima no ha llegado ni es hoy'
 
     def test_visa_pide_el_total(self, m):
         h = date(2026, 12, 1)
@@ -327,13 +468,14 @@ class TestTextos:
 
     def test_domingo(self, m):
         x = _diciembre(m)
+        x.proximos = [e for e in x.eventos if e.tipo != 'ingreso' and not e.hecho]
         x.gastos_semana = [
             {'monto': 198_381, 'presupuesto': 'Vivir'},
             {'monto': 144_659, 'presupuesto': 'Esencial'},
         ]
         sin = [{'valor': -250_000, 'fecha': '2026-12-03', 'contraparte': '6985'}]
         t = mes.texto_domingo(x, sin)
-        lineas = t.split('\n')
-        assert lineas[1].startswith('1. Gastaste $343.000')
-        assert lineas[3] == '3. Esta semana: Rappicard $170.000 el 10.'
+        assert 'Vivir $198.000 · Cosas grandes $0' in t
+        assert '💳 Esta semana: Rappicard $170.000 el 10 dic' in t
+        assert '<b>1</b> sin identificar' in t
         assert '/pendientes' in t

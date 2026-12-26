@@ -15,7 +15,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-/** El widget: saldo, lo libre de Vivir, por dia, y cuanto falta por clasificar. */
+/** El widget: lo que queda de los dos bolsillos, lo proximo que se paga y lo que falta por clasificar. */
 public class PlataWidget extends AppWidgetProvider {
 
     @Override
@@ -40,21 +40,22 @@ public class PlataWidget extends AppWidgetProvider {
         String guardado = Api.prefs(c).getString("resumen", null);
         String error = Api.prefs(c).getString("error", null);
         if (!Api.configurada(c)) {
-            v.setTextViewText(R.id.saldo, "—");
+            v.setTextViewText(R.id.vivir, "—");
             v.setTextViewText(R.id.pie, "Abre Plata para configurarla");
             return v;
         }
         if (guardado == null) {
-            v.setTextViewText(R.id.saldo, "…");
+            v.setTextViewText(R.id.vivir, "…");
             v.setTextViewText(R.id.pie, error != null ? "sin conexión · " + error : "cargando");
             return v;
         }
         try {
             JSONObject r = new JSONObject(guardado);
-            v.setTextViewText(R.id.saldo, Api.pesos(r.optDouble("saldo")));
-            v.setTextViewText(R.id.vivir, Api.pesos(r.optDouble("libre_vivir")));
-            v.setTextViewText(R.id.por_dia, Api.pesos(r.optDouble("por_dia")) + " /día · " + r.optInt("dias") + " d");
-            v.setTextViewText(R.id.antojos, Api.pesos(r.optDouble("libre_antojos")));
+            bolsillo(v, r.optJSONObject("vivir"), R.id.vivir, R.id.vivir_barra);
+            bolsillo(v, r.optJSONObject("grandes"), R.id.grandes, R.id.grandes_barra);
+            JSONObject p = r.optJSONObject("proximo");
+            v.setTextViewText(R.id.proximo, p == null ? "" : p.optString("concepto") + " "
+                    + Api.pesos(p.optDouble("monto")) + " · " + corta(p.optString("fecha")));
             int n = r.optInt("pendientes");
             v.setViewVisibility(R.id.chip, n > 0 ? View.VISIBLE : View.GONE);
             v.setTextViewText(R.id.chip, n + " por clasificar");
@@ -65,5 +66,28 @@ public class PlataWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.pie, "datos raros");
         }
         return v;
+    }
+
+    /** El monto que queda y la barra de lo gastado; en rojo no hay: llena ya lo dice. */
+    private static void bolsillo(RemoteViews v, JSONObject b, int texto, int barra) {
+        if (b == null) {
+            v.setTextViewText(texto, "—");
+            return;
+        }
+        double meta = b.optDouble("meta", 0), libre = b.optDouble("libre", 0);
+        v.setTextViewText(texto, Api.pesos(libre));
+        int usado = meta > 0 ? (int) Math.round(100 * (meta - libre) / meta) : 0;
+        v.setProgressBar(barra, 100, Math.max(0, Math.min(100, usado)), false);
+    }
+
+    /** 2027-01-02 → 2 ene. */
+    private static String corta(String iso) {
+        String[] meses = {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"};
+        try {
+            String[] x = iso.split("-");
+            return Integer.parseInt(x[2]) + " " + meses[Integer.parseInt(x[1]) - 1];
+        } catch (Exception e) {
+            return iso;
+        }
     }
 }

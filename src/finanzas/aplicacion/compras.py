@@ -164,7 +164,7 @@ def leer_pedido(texto: str, hoy: date) -> Pedido | None:
         return None
     plano = _texto.sin_tildes(crudo).lower()
     mes: str | None = mes_de(hoy)
-    resto = plano
+    resto, sin_decir = plano, False
     if m := _ISO.search(resto):
         mes = _mes_desde(int(m.group(1)), int(m.group(2)))
         resto = resto[: m.start()] + ' ' + resto[m.end() :]
@@ -190,6 +190,8 @@ def leer_pedido(texto: str, hoy: date) -> Pedido | None:
             anio = hoy.year + (n < hoy.month)
             mes = _mes_desde(anio, n)
             resto = ' '.join(palabras[:-1])
+        else:
+            sin_decir = True
     m = _el_precio(resto)
     precio = _valor(m) if m else None
     if not precio:
@@ -213,6 +215,10 @@ def leer_pedido(texto: str, hoy: date) -> Pedido | None:
         return None
     nombre = nombre[0].upper() + nombre[1:]
     presupuesto = disponible.presupuesto_de(nombre) or POR_DEFECTO
+    # Sin mes dicho, una cosa grande queda para la proxima eleccion: el 26 de
+    # diciembre es la de enero.
+    if sin_decir and presupuesto == POR_DEFECTO and precio >= disponible.GRANDE:
+        mes = mes_de(disponible.proxima_eleccion(hoy))
     return Pedido(nombre, float(precio), mes, presupuesto)
 
 
@@ -342,12 +348,15 @@ def texto_planes(
         lineas += ['', f'<b>{nombre_del_mes(m)}</b>']
         for c in cs:
             marca = '✅' if c.hecha else '⬜'
-            lineas.append(f'{marca} {_e(c.nombre)} — {_p(c.precio)} · {c.presupuesto}')
+            lineas.append(
+                f'{marca} {_e(c.nombre)} — {_p(c.precio)} · '
+                f'{disponible.etiqueta(c.presupuesto)}'
+            )
         if m == este and libres:
             apartado = reservas(cs, este)
             for nombre, monto in apartado.items():
                 lineas.append(
-                    f'<i>Apartado en {nombre}: {_p(monto)} · libre de verdad '
+                    f'<i>Apartado en {disponible.etiqueta(nombre)}: {_p(monto)} · libre de verdad '
                     f'{_p(libres.get(nombre, 0))}</i>'
                 )
     if ideas:

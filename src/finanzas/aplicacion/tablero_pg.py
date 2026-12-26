@@ -112,15 +112,15 @@ def _dias(x: _mes.Mes) -> list[tuple]:
     """El saldo de cada dia con los traslados a Nu ya hechos: es lo que va a
     quedar en la cuenta si se sigue el plan, no lo que quedaria sin moverlo."""
     s = _mes.serie(x.hoy, x.saldo, x.eventos)
-    fin = max(s) if s else x.hoy
-    pendientes = [e for e in x.eventos if not e.hecho]
+    pendientes = [e for e in x.eventos if _mes.se_espera(e, x.hoy)]
     salida, movido = [], 0.0
     for d in sorted(s):
         movido += sum(t.monto for t in x.traslados if t.fecha == d)
         que = [e.concepto for e in pendientes if max(e.fecha, x.hoy) == d]
         que += [f'→ Nu {t.motivo}' for t in x.traslados if t.fecha == d and t.monto]
-        piso = x.modelo.colchon_fin_de_mes if d == fin else x.modelo.colchon_quincena
-        salida.append((d, round(s[d] - movido), piso, ' · '.join(que) or None))
+        salida.append(
+            (d, round(s[d] - movido), x.modelo.colchon, ' · '.join(que) or None)
+        )
     return salida
 
 
@@ -131,7 +131,7 @@ def filas(
     d, hoy = x.disponible, x.hoy
     dias = _dias(x)
     bajo = min(dias, key=lambda r: r[1]) if dias else (hoy, round(x.saldo))
-    pendientes = [e for e in x.eventos if not e.hecho]
+    pendientes = [e for e in x.eventos if _mes.se_espera(e, hoy)]
     fondo_fin = x.fondo + x.a_nu()
     resumen = (
         ahora,

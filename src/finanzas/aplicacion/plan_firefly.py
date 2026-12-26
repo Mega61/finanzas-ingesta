@@ -28,7 +28,7 @@ MARCA = 'plan-del-bot'
 
 def _saldo(cuenta_id: str) -> float:
     a = firefly.call('GET', f'/api/v1/accounts/{cuenta_id}')['data']['attributes']
-    return float(a.get('current_balance') or 0)
+    return firefly.saldo_de(a)
 
 
 def _siguiente(r: _plan.Regla, hoy: date) -> date:

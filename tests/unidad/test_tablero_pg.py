@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import date, datetime
 
 import pytest
-from tests.unidad.test_mes import HOY, _diciembre
+from tests.unidad.test_mes import HOY, INGRESOS_DIC, _diciembre
 
 from finanzas.aplicacion import mes, tablero_pg
 from finanzas.aplicacion import sobres as _sobres
@@ -21,7 +21,7 @@ AHORA = datetime(2026, 12, 5, 10, 0, tzinfo=fechas.BOGOTA)
 @pytest.fixture
 def m(monkeypatch):
     monkeypatch.delenv('MES_JSON', raising=False)
-    return mes.modelo()
+    return mes.modelo({'ingresos': INGRESOS_DIC})
 
 
 def _filas(m, sobres=None):
@@ -70,9 +70,10 @@ def test_el_saldo_diario_ya_descuenta_lo_que_va_a_nu(m):
     x = _diciembre(m)
     fin = dias[-1]
     assert fin[0] == date(2026, 12, 31)
-    # Fin de mes: lo que va a Nu deja la cuenta en el colchon de 2M.
-    assert fin[1] == pytest.approx(x.modelo.colchon_fin_de_mes, abs=1000)
-    assert fin[2] == x.modelo.colchon_fin_de_mes
+    s = mes.serie(HOY, x.saldo, x.eventos)
+    assert fin[1] == round(s[fin[0]] - x.a_nu())
+    assert min(d[1] for d in dias if d[0].day >= 16) >= 0
+    assert fin[2] == x.modelo.colchon
     assert 'Arriendo nuevo' in next(d[3] for d in dias if d[0] == date(2026, 12, 16))
 
 

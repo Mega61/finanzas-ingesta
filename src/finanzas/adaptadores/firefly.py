@@ -329,11 +329,25 @@ def actualizar_split(
 # lista de cuentas, cada una con su `current_amount`.
 
 
+def saldo_de(atributos: dict[str, Any]) -> float:
+    """El saldo real de una cuenta: lo que hay, o en negativo lo que se debe.
+
+    Desde Firefly 6.7 `current_balance` trae sumado el saldo virtual, que en
+    las tarjetas es el cupo: una VISA de 60M con 5,98M de deuda salia en
+    +54,02M y el bot creia que no habia nada que pagar. Una cuenta sin ningun
+    movimiento sale en 0, sin el cupo: esa no se toca.
+    """
+    saldo = float(atributos.get('current_balance') or 0)
+    if not saldo:
+        return 0.0
+    return round(saldo - float(atributos.get('virtual_balance') or 0), 2)
+
+
 def saldo_al(cuenta_id: str, dia: str, conexion: Conexion | None = None) -> float:
     """El saldo de una cuenta al final de ese dia ('YYYY-MM-DD'). Es como se
     sabe cuanto debia una tarjeta el dia del corte: lo del extracto."""
     a = call('GET', f'/api/v1/accounts/{cuenta_id}?date={dia}', conexion=conexion)
-    return float(a['data']['attributes'].get('current_balance') or 0)
+    return saldo_de(a['data']['attributes'])
 
 
 def alcancias(conexion: Conexion | None = None) -> list[dict[str, Any]]:

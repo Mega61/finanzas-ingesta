@@ -12,10 +12,9 @@ despues de apartar lo que ya se sabe que viene:
    presupuesto del que salen: los regalos de diciembre ya tienen nombre.
 
 Si con eso Esencial no alcanza, el hueco lo tapa primero el aporte de Mariana
-(su parte del arriendo y del mercado), despues Imprevistos, despues Antojos y
-al final Vivir: se come y se paga el arriendo antes que comprar un sofa. El
-orden lo acordo Juan el 2026-12-05; en noviembre Imprevistos no se tocaba, y
-`calcular` recibe el orden como argumento para poder decir las dos cosas.
+(su parte del arriendo y del mercado), despues Imprevistos y despues Antojos: se
+come y se paga el arriendo antes que comprar un sofa. `calcular` recibe el
+orden como argumento.
 
 El calculo es puro (`calcular`) para poder probarlo sin Firefly; `leer` trae
 los datos.
@@ -41,8 +40,18 @@ DIARIO = 'Vivir'
 # Se gasta de a pedazos: lo que se quiere y no se necesita.
 ANTOJOS = 'Antojos'
 IMPREVISTOS = 'Imprevistos Esenciales'
+# En Firefly se siguen llamando Vivir y Antojos (reglas, tableros e historia
+# cuelgan de esos nombres); Juan los conoce asi desde el 2026-12-26.
+ETIQUETAS = {ANTOJOS: 'Cosas grandes'}
+# La regla contra las rachas: lo que pase de 100 mil va a una lista y se elige
+# el 16, con todo pagado. Hay tres dias para comprarlo.
+GRANDE = 100_000
+DIA_ELECCION = 16
+DIAS_PARA_ELEGIR = 3
 # De donde sale el hueco de Esencial, en ese orden, despues del aporte.
-CUBREN_EL_HUECO = (IMPREVISTOS, ANTOJOS, DIARIO)
+# Vivir ya no lo tapa: el 26 de diciembre de 2026 marcaba 0 con 474 mil sin
+# gastar, y un numero asi no sirve para decidir si salir a comer.
+CUBREN_EL_HUECO = (IMPREVISTOS, ANTOJOS)
 APORTE = 'aporte de Mariana'
 MERCADO = 'Mercado'
 META_MERCADO = float(config.get('MERCADO_META', '1200000') or 1200000)
@@ -68,6 +77,22 @@ PALABRAS = {
     ESENCIAL: 'mercado super supermercado gasolina moto gato veterinaria',
     IMPREVISTOS: 'medicamento medicina droga drogueria medico',
 }
+
+
+def etiqueta(nombre: str) -> str:
+    return ETIQUETAS.get(nombre, nombre)
+
+
+def se_elige(hoy: date) -> bool:
+    return DIA_ELECCION <= hoy.day < DIA_ELECCION + DIAS_PARA_ELEGIR
+
+
+def proxima_eleccion(hoy: date) -> date:
+    """El 16 que sigue; mientras se puede elegir, el de este mes."""
+    if hoy.day < DIA_ELECCION + DIAS_PARA_ELEGIR:
+        return hoy.replace(day=DIA_ELECCION)
+    sig = _fechas.fin_de_mes(hoy).toordinal() + 1
+    return date.fromordinal(sig).replace(day=DIA_ELECCION)
 
 
 @dataclass
@@ -258,6 +283,11 @@ def _cuentas_por_pagar(
     return salida
 
 
+def cuentas_del_mes(primero: date) -> list[Cuenta]:
+    """Las cuentas fijas de un mes que aun no empieza: ninguna esta pagada."""
+    return _cuentas_por_pagar(primero, [], [])
+
+
 def _categoria_de_cuenta(nombre: str, categorias: list[str]) -> str | None:
     """«Arriendo nuevo» -> Arriendo, «Factura EPM» -> Facturas, «Spotify
     PPV» -> PPV: el nombre exacto de la categoria vale aunque sea corto."""
@@ -328,11 +358,10 @@ def _p(v: float) -> str:
 
 def texto_hoy(d: Disponible) -> str:
     lineas = [
-        f'💸 <b>Hoy puedes gastar</b> · quedan {d.dias} días',
+        f'💸 <b>Te queda</b> · faltan {d.dias} días',
         '',
-        f'🍽️ {DIARIO}: <b>{_p(d.por_dia())}</b> al día '
-        f'({_p(d.libre(DIARIO))} hasta fin de mes)',
-        f'🛋️ {ANTOJOS}: <b>{_p(d.libre(ANTOJOS))}</b> para el resto del mes',
+        f'🍽️ {DIARIO}: <b>{_p(d.libre(DIARIO))}</b>',
+        f'🛋️ {etiqueta(ANTOJOS)}: <b>{_p(d.libre(ANTOJOS))}</b>',
     ]
     if IMPREVISTOS in d.bolsillos:
         lineas.append(f'🩹 {IMPREVISTOS}: {_p(d.libre(IMPREVISTOS))}')
@@ -348,7 +377,7 @@ def texto_hoy(d: Disponible) -> str:
     if d.hueco:
         de_donde = ' y '.join(n for n, _ in d.cubierto_por) or 'ningún lado'
         lineas.append(
-            f'⚠️ {ESENCIAL} no alcanza por {_p(d.hueco)}: ya lo descuento de {de_donde}.'
+            f'⚠️ {ESENCIAL} no alcanza por {_p(d.hueco)}: ya lo descuento de ahí ({de_donde}).'
         )
     if d.sin_cubrir:
         lineas.append(f'🚨 Y aun así faltan {_p(d.sin_cubrir)}: eso sale del ahorro.')
@@ -366,14 +395,18 @@ def texto_puedo(d: Disponible, r: Respuesta, monto: float) -> str:
         if b and b.reservado
         else ''
     )
+    if r.cabe and r.presupuesto == ANTOJOS and monto >= GRANDE and not se_elige(d.hoy):
+        cuando = _fechas.corta(proxima_eleccion(d.hoy))
+        return (
+            f'🗓️ <b>Cabe, pero espera al {cuando}</b>. Lo que pasa de {_p(GRANDE)} va '
+            f'a la lista: «/quiero nombre precio».{nota}'
+        )
     return _texto_puedo(d, r, monto) + nota
 
 
 def _texto_puedo(d: Disponible, r: Respuesta, monto: float) -> str:
     if r.cabe:
-        cola = f'Te quedan {_p(r.queda)} en {r.presupuesto}' + (
-            f', <b>{_p(r.por_dia)}</b> al día.' if r.por_dia is not None else '.'
-        )
+        cola = f'Te quedan {_p(r.queda)} en {etiqueta(r.presupuesto)}.'
         # Que quepa no es que convenga: un plan que se lleva mas de la mitad
         # de lo del mes deja el resto de los dias a punta de nada.
         if r.queda < d.libre(r.presupuesto) / 2:
@@ -383,11 +416,11 @@ def _texto_puedo(d: Disponible, r: Respuesta, monto: float) -> str:
         n for n in (DIARIO, ANTOJOS) if n != r.presupuesto and d.libre(n) + r.queda >= 0
     ]
     salida = (
-        f'❌ <b>No</b>. En {r.presupuesto} quedan {_p(d.libre(r.presupuesto))} '
+        f'❌ <b>No</b>. En {etiqueta(r.presupuesto)} quedan {_p(d.libre(r.presupuesto))} '
         f'libres: te faltan {_p(-r.queda)}.'
     )
     if otros:
         n = otros[0]
         resto = d.libre(n) + r.queda
-        salida += f'\nSaliendo también de {n}, ahí te quedarían {_p(resto)}.'
+        salida += f'\nSaliendo también de {etiqueta(n)}, ahí te quedarían {_p(resto)}.'
     return salida

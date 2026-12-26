@@ -11,9 +11,8 @@ Esto lo contesta en un texto (/mes) y en cuatro avisos al mes, nada mas:
   dia 2      paga la VISA: el TOTAL, no el minimo (el debito automatico solo
              saca el minimo y lo demas cobra intereses)
   dia 10     el saldo de la Rappicard
-  dia 15     llego la quincena: arriendo, Mastercard y AMEX, y cuanto pasar a Nu
-  fin de mes pasa a Nu lo que sobre de 2M en Bancolombia (las tarjetas cobran
-             un mes despues, y la VISA del 2 llega antes de la quincena)
+  dia 15     llego la quincena: arriendo, Mastercard y AMEX
+  dia 16     con todo pagado: cuanto pasar a Nu, y que cosa grande elegir
   domingo    la semana en tres lineas y las transferencias sin identificar
 
 El modelo de plata (`MODELO`) son datos, no codigo: los sueldos, el aporte de
@@ -48,37 +47,31 @@ from finanzas.aplicacion import tablero
 from finanzas.dominio import dinero as _dinero
 from finanzas.dominio import fechas
 
-# Lo acordado con Juan el 2026-12-05. Los montos de cada mes que cambian (el
-# aporte de diciembre, la prima) van en `meses` o en `solo_en`, no en codigo.
+# Lo acordado con Juan el 2026-12-26. Antes se pasaba a Nu a fin de mes todo
+# lo que sobrara de 2M; con las tarjetas cobrando el 2 y el 16 eso dejaba la
+# cuenta en rojo a mitad de enero. Ahora se ahorra una vez, el 16, con todo
+# pagado. El aporte de Mariana ya no se cuenta: si llega, es extra.
 MODELO: dict[str, Any] = {
     'cuenta': 'Bancolombia',
     'ahorro': 'Nu',
     'fondo': 'Fondo de emergencia',
     'objetivo_fondo': 25_000_000,
-    # A fin de mes se dejan 2M en Bancolombia: la VISA cobra el 2 y la
-    # quincena llega el 15. Lo de encima se va a Nu.
-    'colchon_fin_de_mes': 2_000_000,
-    # A mitad de mes no se baja de 800k: con 500k la quincena del 15 mandaba
-    # 292k sueltos a Nu y dejaba la cuenta al borde. Juan quiere pasar la
-    # prima y lo de fin de mes, no migajas.
-    'colchon_quincena': 800_000,
+    # Lo que va a Nu cada mes, si alcanza sin bajar del colchon. La prima va
+    # encima.
+    'ahorro_mensual': 750_000,
+    'colchon': 800_000,
     'ingresos': [
         {'concepto': 'Quincena', 'dia': 15, 'monto': 4_083_630},
         {'concepto': 'Quincena', 'dia': 30, 'monto': 4_083_630},
         {
-            'concepto': 'Aporte Mariana',
-            'dia': 15,
-            'monto': 800_000,
-            'aporte': True,
-            'tolerancia': 0.05,
-            'meses': {'2026-12': 635_001},
-        },
-        {
+            # En diciembre de 2026 llego de 4.627.500 y se esperaban 3,6M:
+            # no casaba, y el bot la siguio esperando con la plata ya gastada.
             'concepto': 'Prima',
-            'dia': 20,
-            'monto': 3_600_000,
-            'solo_en': [12],
-            'tolerancia': 0.15,
+            'dia': 15,
+            'monto': 4_083_630,
+            'solo_en': [6, 12],
+            'tolerancia': 0.25,
+            'extra': True,
         },
     ],
     # `patron` busca la cuenta en Firefly. `recordar` es el dia del aviso; las
@@ -93,6 +86,13 @@ MODELO: dict[str, Any] = {
             'nota': 'pago total sin intereses, no el mínimo',
             'debito_minimo': True,
             'cuotas': True,
+            # El celular a 24 cuotas al 0%: el extracto lo suma al pago total,
+            # pero solo hay que pagar la cuota. Saldo segun el extracto.
+            'diferido': {
+                'mes': '2026-12',
+                'saldo': 3_928_883.83,
+                'cuota': 261_954.58,
+            },
         },
         {
             'nombre': 'Mastercard',
@@ -122,7 +122,6 @@ MODELO: dict[str, Any] = {
     'recordatorios': {
         'hora': 9,
         'dia_quincena': 15,
-        'hora_fin_de_mes': 18,
         'hora_domingo': 10,
     },
     # Solo se avisa de los que se gastan por decision propia: Esencial va
@@ -137,6 +136,8 @@ MODELO: dict[str, Any] = {
 # cuantos dias antes o despues.
 TOLERANCIA = 0.03
 DIAS_ANTES, DIAS_DESPUES = 7, 10
+# Lo proximo que se paga en el celular: el gimnasio no es noticia, la VISA si.
+MONTO_VISIBLE = 100_000
 # Debajo de esto una deuda es cero: los centavos de un redondeo no son deuda.
 CENTAVOS = 1000
 
@@ -154,6 +155,7 @@ class Ingreso:
     solo_en: tuple[int, ...] = ()
     meses: tuple[tuple[str, float], ...] = ()
     tolerancia: float = TOLERANCIA
+    extra: bool = False  # la prima: se ahorra encima de lo de cada mes
 
     def en_el_mes(self, d: date) -> tuple[date, float] | None:
         """La fecha (corrida al viernes si cae en fin de semana) y el monto de
@@ -187,6 +189,17 @@ class Tarjeta:
     debito_minimo: bool = False
     # VISA y AMEX difieren solas las suscripciones en linea a 36 cuotas.
     cuotas: bool = False
+    # Una compra a cuotas sin interes: (mes del extracto, saldo, cuota).
+    diferido: tuple[str, float, float] | None = None
+
+    def diferido_al(self, corte: date) -> float:
+        """Lo que en ese corte se debe pero no hay que pagar todavia."""
+        if not self.diferido:
+            return 0.0
+        mes, saldo, cuota = self.diferido
+        a, m = map(int, mes.split('-'))
+        pasados = (corte.year - a) * 12 + corte.month - m
+        return max(saldo - pasados * cuota, 0.0)
 
     def pago_del_mes(self, d: date) -> date:
         return _dia_del_mes(d, self.pago)
@@ -208,13 +221,12 @@ class Modelo:
     ahorro: str
     fondo: str
     objetivo_fondo: float
-    colchon_fin_de_mes: float
-    colchon_quincena: float
+    ahorro_mensual: float
+    colchon: float
     ingresos: tuple[Ingreso, ...]
     tarjetas: tuple[Tarjeta, ...]
     hora: int
     dia_quincena: int
-    hora_fin_de_mes: int
     hora_domingo: int
     umbrales: tuple[int, ...]
     bolsillos_con_alerta: tuple[str, ...]
@@ -253,8 +265,8 @@ def modelo(encima: dict[str, Any] | None = None) -> Modelo:
         ahorro=str(datos['ahorro']),
         fondo=str(datos['fondo']),
         objetivo_fondo=float(datos['objetivo_fondo']),
-        colchon_fin_de_mes=float(datos['colchon_fin_de_mes']),
-        colchon_quincena=float(datos['colchon_quincena']),
+        ahorro_mensual=float(datos['ahorro_mensual']),
+        colchon=float(datos['colchon']),
         ingresos=tuple(
             Ingreso(
                 concepto=str(i['concepto']),
@@ -267,6 +279,7 @@ def modelo(encima: dict[str, Any] | None = None) -> Modelo:
                     (str(k), float(v)) for k, v in (i.get('meses') or {}).items()
                 ),
                 tolerancia=float(i.get('tolerancia') or TOLERANCIA),
+                extra=bool(i.get('extra')),
             )
             for i in datos.get('ingresos') or []
         ),
@@ -281,12 +294,16 @@ def modelo(encima: dict[str, Any] | None = None) -> Modelo:
                 saldo_completo=bool(t.get('saldo_completo')),
                 debito_minimo=bool(t.get('debito_minimo')),
                 cuotas=bool(t.get('cuotas')),
+                diferido=(
+                    (str(f['mes']), float(f['saldo']), float(f['cuota']))
+                    if (f := t.get('diferido'))
+                    else None
+                ),
             )
             for t in datos.get('tarjetas') or []
         ),
         hora=int(r.get('hora', 9)),
         dia_quincena=int(r.get('dia_quincena', 15)),
-        hora_fin_de_mes=int(r.get('hora_fin_de_mes', 18)),
         hora_domingo=int(r.get('hora_domingo', 10)),
         umbrales=tuple(int(u) for u in al.get('umbrales') or (80, 100)),
         bolsillos_con_alerta=tuple(al.get('bolsillos') or ()),
@@ -304,6 +321,21 @@ class Evento:
     hecho: bool = False  # ya llego, o ya se pago
     tipo: str = 'cuenta'  # ingreso | tarjeta | cuenta
     nota: str = ''
+    extra: bool = False
+
+
+# Un ingreso que no llego en su fecha ni dos dias despues ya no se cuenta: el
+# 26 de diciembre de 2026 el bot decia que se podian pasar 7,47M a Nu porque
+# seguia sumando una prima que ya habia llegado y un aporte que no venia.
+DIAS_DE_GRACIA = 2
+
+
+def se_espera(e: Evento, hoy: date) -> bool:
+    """Si ese evento todavia mueve la cuenta. Lo que hay que pagar si, aunque
+    este vencido; lo que iba a entrar y no entro, no."""
+    if e.hecho:
+        return False
+    return e.tipo != 'ingreso' or hoy <= e.fecha + timedelta(days=DIAS_DE_GRACIA)
 
 
 def ingresos_del_mes(
@@ -318,7 +350,9 @@ def ingresos_del_mes(
     for i in m.ingresos:
         x = i.en_el_mes(hoy)
         if x:
-            salida.append((i, Evento(x[0], i.concepto, x[1], tipo='ingreso')))
+            salida.append(
+                (i, Evento(x[0], i.concepto, x[1], tipo='ingreso', extra=i.extra))
+            )
     usados: set[int] = set()
     for i, e in sorted(salida, key=lambda p: (p[0].tolerancia, p[1].fecha)):
         for k, (f, monto) in enumerate(depositos):
@@ -385,11 +419,7 @@ def pago_de_tarjeta(
 class Traslado:
     fecha: date
     monto: float
-    motivo: str  # 'Quincena', 'Prima', 'fin de mes'
-
-
-def _piso(m: Modelo, d: date, fin: date) -> float:
-    return m.colchon_fin_de_mes if d == fin else m.colchon_quincena
+    motivo: str
 
 
 def serie(hoy: date, saldo: float, eventos: list[Evento]) -> dict[date, float]:
@@ -397,7 +427,7 @@ def serie(hoy: date, saldo: float, eventos: list[Evento]) -> dict[date, float]:
     pendiente con fecha pasada se cuenta hoy: lo que se olvido no desaparece."""
     fin = fechas.fin_de_mes(hoy)
     s, d, salida = saldo, hoy, {}
-    pendientes = [e for e in eventos if not e.hecho]
+    pendientes = [e for e in eventos if se_espera(e, hoy)]
     while d <= fin:
         s += sum(e.monto for e in pendientes if max(e.fecha, hoy) == d)
         salida[d] = s
@@ -408,35 +438,20 @@ def serie(hoy: date, saldo: float, eventos: list[Evento]) -> dict[date, float]:
 def traslados(
     m: Modelo, hoy: date, saldo: float, eventos: list[Evento], redondeo: float = 1000
 ) -> list[Traslado]:
-    """Cuanto pasar a Nu y cuando.
+    """Cuanto pasar a Nu este mes: una sola vez, el dia de elegir (el 16).
 
-    Despues de cada ingreso (la quincena, la prima) se puede pasar lo que
-    sobre sin que la cuenta baje del colchon de mitad de mes ningun dia de
-    ahi a fin de mes, con todo lo que falta por pagar. El ultimo dia se pasa
-    lo que quede encima del colchon de fin de mes. El ultimo ingreso del mes
-    (la quincena del 30) no tiene traslado propio: es el de fin de mes.
+    Lo del mes mas la prima que ya haya llegado, sin que la cuenta baje del
+    colchon ningun dia de ahi a fin de mes. Pasado el 16 no se propone nada:
+    lo que hay en la cuenta es para las tarjetas que vienen.
     """
-    fin = fechas.fin_de_mes(hoy)
+    if hoy.day > _disp.DIA_ELECCION:
+        return []
+    dia = _dia_del_mes(hoy, _disp.DIA_ELECCION)
     s = serie(hoy, saldo, eventos)
-    ingresos = [e for e in eventos if e.tipo == 'ingreso']
-    ultimo = max((e.fecha for e in ingresos), default=None)
-    puntos: dict[date, list[str]] = {}
-    for e in ingresos:
-        if e.fecha == ultimo or (e.hecho and e.fecha < hoy):
-            continue
-        d = max(e.fecha, hoy)
-        if d < fin:
-            puntos.setdefault(d, []).append(e.concepto)
-    movido, salida = 0.0, []
-    for d in sorted(puntos):
-        holgura = min(v - movido - _piso(m, x, fin) for x, v in s.items() if x >= d)
-        monto = math.floor(holgura / redondeo) * redondeo
-        motivo = ' y '.join(dict.fromkeys(puntos[d]))
-        salida.append(Traslado(d, max(monto, 0.0), motivo))
-        movido += max(monto, 0.0)
-    z = math.floor((s[fin] - movido - m.colchon_fin_de_mes) / redondeo) * redondeo
-    salida.append(Traslado(fin, max(z, 0.0), 'fin de mes'))
-    return salida
+    holgura = min(v for d, v in s.items() if d >= dia) - m.colchon
+    tope = m.ahorro_mensual + sum(e.monto for e in eventos if e.extra and e.hecho)
+    monto = math.floor(min(holgura, tope) / redondeo) * redondeo
+    return [Traslado(dia, max(monto, 0.0), 'ahorro del mes')]
 
 
 # --------------------------------------------------------- que avisar hoy
@@ -469,8 +484,8 @@ def recordatorios(
         hora >= m.hora or (llego_nomina and hora >= 7)
     ):
         salida.append('quincena')
-    if hoy == fechas.fin_de_mes(hoy) and hora >= m.hora_fin_de_mes:
-        salida.append('fin_de_mes')
+    if hoy.day == _disp.DIA_ELECCION and hora >= m.hora:
+        salida.append('eleccion')
     if hoy.weekday() == 6 and hora >= m.hora_domingo:
         salida.append('domingo')
     return salida
@@ -516,6 +531,7 @@ class Mes:
     fondo: float  # lo que hay hoy en el fondo de emergencia
     compras: list[_compras.Compra] = field(default_factory=list)
     gastos_semana: list[dict] = field(default_factory=list)
+    proximos: list[Evento] = field(default_factory=list)  # pagos, tambien del otro mes
 
     def a_nu(self) -> float:
         return sum(t.monto for t in self.traslados)
@@ -572,64 +588,56 @@ def _dia(d: date) -> str:
 _MESES = _compras.NOMBRES_MES
 
 
+def _cuadros(usado: float) -> str:
+    llenos = min(max(round(usado * 10), 0), 10)
+    return '▰' * llenos + '▱' * (10 - llenos)
+
+
+def _linea_bolsillo(d: _disp.Disponible, nombre: str, icono: str) -> list[str]:
+    b = d.bolsillos.get(nombre)
+    if not b:
+        return []
+    return [
+        f'{icono} <b>{_disp.etiqueta(nombre)}</b>: quedan <b>{_r(d.libre(nombre))}</b> '
+        f'de {_r(b.limite)}',
+        f'<code>{_cuadros(b.usado)}</code>',
+    ]
+
+
+def _eleccion(hoy: date) -> str:
+    if _disp.se_elige(hoy):
+        return 'Hoy puedes elegir una cosa grande de la lista.'
+    return f'Eliges la próxima cosa grande el {_dia(_disp.proxima_eleccion(hoy))}.'
+
+
 def _libres(x: Mes) -> list[str]:
     d = x.disponible
-    lineas = []
-    v = d.bolsillos.get(_disp.DIARIO)
-    if v:
-        lineas.append(
-            f'🍽️ {_disp.DIARIO} <b>{_r(d.libre(_disp.DIARIO))}</b> → '
-            f'<b>{_r(d.por_dia())}</b>/día ({d.dias} días)'
-        )
-    a = d.bolsillos.get(_disp.ANTOJOS)
-    if a:
-        extra = f' (ya sin {_r(a.reservado)} de planes)' if a.reservado else ''
-        lineas.append(f'🛋️ {_disp.ANTOJOS} <b>{_r(d.libre(_disp.ANTOJOS))}</b>{extra}')
-    i = d.bolsillos.get(_disp.IMPREVISTOS)
-    if i:
-        lineas.append(f'🩹 Imprevistos <b>{_r(d.libre(_disp.IMPREVISTOS))}</b>')
-    lineas.append(
-        f'🛒 Mercado {_r(d.mercado_gastado)} de {_r(d.mercado_gastado + d.mercado_falta)}'
-        ' (lo que falta ya está apartado)'
-    )
-    if d.hueco:
-        de = (
-            ' y '.join(
-                f'{"el " if n == _disp.APORTE else ""}{n} ({_r(v)})'
-                for n, v in d.cubierto_por
-            )
-            or 'nadie'
-        )
-        lineas.append(
-            f'🏠 A {_disp.ESENCIAL} le faltan {_r(d.hueco)} para arriendo, '
-            f'servicios y mercado: los pone {de}.'
-        )
-    else:
-        lineas.append(
-            f'🏠 {_disp.ESENCIAL} alcanza para arriendo, servicios y mercado.'
-        )
+    lineas = [
+        *_linea_bolsillo(d, _disp.DIARIO, '🍽️'),
+        *_linea_bolsillo(d, _disp.ANTOJOS, '🛋️'),
+        f'<i>{_eleccion(x.hoy)}</i>',
+        f'🛒 Mercado {_r(d.mercado_gastado)} de '
+        f'{_r(d.mercado_gastado + d.mercado_falta)}',
+    ]
     if d.sin_cubrir:
         lineas.append(
-            f'🚨 Faltan {_r(d.sin_cubrir)} que no tapa nadie: saldrían de Nu.'
+            f'🚨 Faltan {_r(d.sin_cubrir)} para lo esencial que no tapa nadie.'
         )
+    elif d.hueco:
+        de = ' y '.join(f'{_disp.etiqueta(n)} ({_r(v)})' for n, v in d.cubierto_por)
+        lineas.append(f'🏠 A lo esencial le faltan {_r(d.hueco)}: salen de {de}.')
     return lineas
 
 
 def _lineas_traslados(x: Mes) -> list[str]:
-    salida = []
-    for t in x.traslados:
-        if t.motivo == 'fin de mes':
-            salida.append(
-                f'{_dia(t.fecha)} · <b>{_r(t.monto)}</b> (deja '
-                f'{_r(x.modelo.colchon_fin_de_mes)} en {x.modelo.cuenta})'
-            )
-        elif t.monto:
-            salida.append(
-                f'{_dia(t.fecha)} · <b>{_r(t.monto)}</b> después de {t.motivo}'
-            )
-        else:
-            salida.append(f'{_dia(t.fecha)} · nada con {t.motivo}: se va en pagos')
-    return salida
+    if not x.traslados:
+        return ['Este mes ya no pases más: lo que hay es para las tarjetas.']
+    return [
+        f'{_dia(t.fecha)} · <b>{_r(t.monto)}</b>, con todo pagado'
+        if t.monto
+        else f'{_dia(t.fecha)} · nada este mes: se va en pagos'
+        for t in x.traslados
+    ]
 
 
 def _fondo(x: Mes) -> str:
@@ -675,9 +683,7 @@ def texto_mes(x: Mes) -> str:
     if del_mes:
         lineas += ['', '<b>Planes del mes</b>']
         for c in del_mes:
-            lineas.append(
-                f'{"✅" if c.hecha else "⬜"} {_e(c.nombre)} {_r(c.precio)} · {c.presupuesto}'
-            )
+            lineas.append(f'{"✅" if c.hecha else "⬜"} {_e(c.nombre)} {_r(c.precio)}')
     lineas += ['', f'<b>A {x.modelo.ahorro}</b>', *_lineas_traslados(x), _fondo(x)]
     return '\n'.join(lineas)
 
@@ -738,36 +744,55 @@ def texto_quincena(x: Mes) -> str:
     ya = [e.concepto for e in x.eventos if e.concepto in del_dia and e.hecho]
     if ya:
         lineas.append('✓ ya pagadas: ' + ', '.join(ya))
-    t = next(
-        (t for t in x.traslados if t.fecha == h and t.motivo != 'fin de mes'), None
+    lineas.append(
+        f'🐷 A {x.modelo.ahorro}, nada todavía: el {_disp.DIA_ELECCION}, con todo '
+        'pagado, te digo cuánto.'
     )
-    if t and t.monto:
-        lineas.append(f'🐷 Después pasa <b>{_p(t.monto)}</b> a {x.modelo.ahorro}.')
-    else:
-        lineas.append(
-            f'🐷 Esta quincena no pases nada a {x.modelo.ahorro}: se va en pagos.'
-        )
-        sig = next((t for t in x.traslados if t.fecha > h and t.monto), None)
-        if sig:
-            cuando = (
-                'a fin de mes' if sig.motivo == 'fin de mes' else f'con {sig.motivo}'
-            )
-            lineas.append(
-                f'   Lo próximo: {_r(sig.monto)} {cuando} ({_dia(sig.fecha)}).'
-            )
     return '\n'.join(lineas)
 
 
-def texto_fin_de_mes(x: Mes) -> str | None:
-    t = x.traslados[-1] if x.traslados else None
-    if not t or t.monto < CENTAVOS:
-        return None
-    return (
-        f'🐷 <b>Fin de mes: pasa {_p(t.monto)} a {x.modelo.ahorro}</b>\n'
-        f'Deja {_p(x.modelo.colchon_fin_de_mes)} en {x.modelo.cuenta} para la VISA '
-        f'del 2. {x.modelo.fondo}: {_r(x.fondo)} → {_r(x.fondo + t.monto)} '
-        f'de {_r(x.modelo.objetivo_fondo)}.'
+def texto_eleccion(x: Mes, ideas: list[_compras.Idea] | None = None) -> str:
+    """El 16: lo que falta por pagar, lo que va a Nu y que cosa grande elegir."""
+    h, d = x.hoy, x.disponible
+    lineas = ['🗓️ <b>Hoy se ahorra y se elige</b>']
+    faltan = [
+        e for e in x.eventos if e.tipo != 'ingreso' and not e.hecho and e.fecha <= h
+    ]
+    if faltan:
+        lineas.append(
+            '1. Primero paga: '
+            + ', '.join(f'{e.concepto} {_p(-e.monto)}' for e in faltan)
+            + '.'
+        )
+    else:
+        lineas.append('1. Todo pagado ✅')
+    monto = x.a_nu()
+    lineas.append(
+        f'2. Pasa <b>{_p(monto)}</b> a {x.modelo.ahorro}.'
+        if monto >= CENTAVOS
+        else f'2. A {x.modelo.ahorro}, nada este mes: no alcanza sin apretarte.'
     )
+    b = d.bolsillos.get(_disp.ANTOJOS)
+    # Lo que ya esta en la lista de este mes tiene su plata apartada: para
+    # elegir se mira todo el bolsillo, no lo que sobra despues de apartar.
+    hay = max(b.libre + b.reservado, 0.0) if b else 0.0
+    lineas.append(
+        f'3. {_disp.etiqueta(_disp.ANTOJOS)}: tienes <b>{_r(hay)}</b>. Elige una:'
+    )
+    mes = _compras.mes_de(h)
+    opciones = [
+        (c.nombre, c.precio)
+        for c in x.compras
+        if not c.hecha and (c.mes is None or c.mes <= mes)
+    ]
+    opciones += [(i.nombre, i.objetivo) for i in ideas or []]
+    for nombre, precio in opciones[:8]:
+        marca = '✅' if precio <= hay else '⏳'
+        lineas.append(f'{marca} {_e(nombre)} {_r(precio)}')
+    if not opciones:
+        lineas.append('La lista está vacía: «/quiero silla 600k» agrega.')
+    lineas.append('<i>Lo que no uses se suma al otro mes.</i>')
+    return '\n'.join(lineas)
 
 
 def resumen_semana(gastos: list[dict]) -> tuple[float, dict[str, float]]:
@@ -780,39 +805,65 @@ def resumen_semana(gastos: list[dict]) -> tuple[float, dict[str, float]]:
 
 
 def texto_domingo(x: Mes, sin_identificar: list[Any]) -> str:
-    """Tres lineas: la semana, lo libre, lo que viene. Y lo que no se supo."""
-    total, por = resumen_semana(x.gastos_semana)
-    partes = ', '.join(f'{n} {_r(v)}' for n, v in list(por.items())[:3])
+    """La semana, los dos bolsillos y lo que viene. Y lo que no se supo."""
+    _total, por = resumen_semana(x.gastos_semana)
     d = x.disponible
     lineas = [
         '🗓️ <b>Tu semana</b>',
-        f'1. Gastaste {_r(total)}' + (f' ({partes}).' if partes else '.'),
-        f'2. Libre de verdad: {_disp.DIARIO} {_r(d.por_dia())}/día · '
-        f'{_disp.ANTOJOS} {_r(d.libre(_disp.ANTOJOS))}.',
+        f'Vivir {_r(por.get(_disp.DIARIO, 0))} · '
+        f'{_disp.etiqueta(_disp.ANTOJOS)} {_r(por.get(_disp.ANTOJOS, 0))}',
+        '',
+        *_linea_bolsillo(d, _disp.DIARIO, '🍽️'),
+        *_linea_bolsillo(d, _disp.ANTOJOS, '🛋️'),
+        '',
     ]
-    viene = [
-        e
-        for e in x.eventos
-        if not e.hecho and x.hoy <= e.fecha <= x.hoy + timedelta(days=7)
-    ]
+    viene = [e for e in x.proximos if e.fecha <= x.hoy + timedelta(days=7)]
     if viene:
         lineas.append(
-            '3. Esta semana: '
+            '💳 Esta semana: '
             + ' · '.join(
-                f'{e.concepto} {_r(abs(e.monto))} el {e.fecha.day}' for e in viene[:3]
+                f'{e.concepto} {_r(abs(e.monto))} el {_dia(e.fecha)}' for e in viene[:3]
             )
-            + '.'
         )
     else:
-        lineas.append('3. Esta semana no vence nada.')
+        lineas.append('💳 Esta semana no vence nada.')
     if sin_identificar:
-        lineas += ['', f'❓ <b>{len(sin_identificar)}</b> sin identificar:']
-        for p in sin_identificar[:5]:
-            lineas.append(
-                f'• {_p(abs(p["valor"]))} {p["fecha"]} — {_e(p["contraparte"] or "?")[:28]}'
-            )
-        lineas.append('/pendientes para decir qué son, con un toque.')
+        lineas += [
+            '',
+            f'❓ <b>{len(sin_identificar)}</b> sin identificar. '
+            'Un toque cada una en Plata o en /pendientes.',
+        ]
     return '\n'.join(lineas)
+
+
+# Dos compras grandes en diez dias ya es una racha: asi se fueron 1,67M del 1
+# al 5 de septiembre y 2,28M del 9 al 19 de diciembre de 2026.
+DIAS_RACHA = 10
+COMPRAS_RACHA = 2
+RACHA_DESDE = date(2027, 1, 1)
+
+
+def racha(gastos: list[dict], hoy: date) -> list[dict]:
+    """Las compras grandes de los ultimos diez dias, si ya son una racha."""
+    desde = max(hoy - timedelta(days=DIAS_RACHA - 1), RACHA_DESDE)
+    grandes = [
+        g
+        for g in gastos
+        if g['tipo'] == 'withdrawal'
+        and g.get('presupuesto') == _disp.ANTOJOS
+        and g['monto'] >= _disp.GRANDE
+        and desde <= g['fecha'] <= hoy
+    ]
+    return grandes if len(grandes) >= COMPRAS_RACHA else []
+
+
+def texto_racha(grandes: list[dict], hoy: date) -> str:
+    return (
+        f'✋ <b>Van {len(grandes)} compras grandes en {DIAS_RACHA} días</b>: '
+        f'{_r(sum(g["monto"] for g in grandes))}.\n'
+        f'La próxima, a la lista: eliges el {_dia(_disp.proxima_eleccion(hoy))}. '
+        '«/quiero nombre precio»'
+    )
 
 
 def texto_alerta(d: _disp.Disponible, nombre: str, umbral: int) -> str:
@@ -824,15 +875,10 @@ def texto_alerta(d: _disp.Disponible, nombre: str, umbral: int) -> str:
     b = d.bolsillos[nombre]
     libre = d.libre(nombre)
     if umbral >= 100:
-        cabeza = f'🔴 <b>{nombre} se acabó</b> (contando lo comprometido).'
+        cabeza = f'🔴 <b>{_disp.etiqueta(nombre)} se acabó</b> por este mes.'
     else:
-        cabeza = (
-            f'🟠 <b>{nombre} va en {b.usado * 100:.0f}%</b> contando lo comprometido.'
-        )
-    cola = f'Quedan {_r(libre)}'
-    if nombre == _disp.DIARIO:
-        cola += f', {_r(d.por_dia())} al día'
-    return f'{cabeza}\n{cola}. /mes'
+        cabeza = f'🟠 <b>{_disp.etiqueta(nombre)} va en {b.usado * 100:.0f}%</b>.'
+    return f'{cabeza}\nQuedan {_r(libre)} y faltan {d.dias} días. /mes'
 
 
 # --------------------------------------------------------------- Firefly
@@ -910,7 +956,6 @@ def leer(alm: Almacen, uid: int, hoy: date | None = None, cx=None) -> Mes:
         aporte=aporte_del_mes(m, hoy),
     )
     saldos = tablero.saldos()
-    nombres = list(saldos)
     desde = hoy.replace(day=1) - timedelta(days=40)
     movs = _movimientos(desde, hoy)
     depositos = [
@@ -924,42 +969,119 @@ def leer(alm: Almacen, uid: int, hoy: date | None = None, cx=None) -> Mes:
         ids = {n: v['id'] for n, v in firefly.accounts_index().items()}
     except firefly.ApiError:
         ids = {}
-    tarjetas = []
-    for t in m.tarjetas:
-        nombre = _cuenta_de(t.patron, nombres)
-        if nombre is None:
-            continue
-        pago = t.pago_del_mes(hoy)
-        corte = t.corte_antes_de(pago)
-        deuda_al_corte = 0.0
-        if corte and nombre in ids:
-            with contextlib.suppress(firefly.ApiError, KeyError, TypeError, ValueError):
-                deuda_al_corte = -firefly.saldo_al(ids[nombre], str(corte))
-        desde_abono = (
-            (corte + timedelta(days=1)) if corte else pago - timedelta(days=12)
-        )
-        abonos = sum(
-            x['monto']
-            for x in movs
-            if x['destino'] == nombre and desde_abono <= x['fecha'] <= hoy
-        )
-        e = pago_de_tarjeta(
-            t,
-            hoy,
-            deuda_al_corte,
-            abonos,
-            -saldos.get(nombre, 0.0),
-            extractos.get(t.nombre),
-        )
-        if e:
-            tarjetas.append(e)
+    tarjetas = _pagos_de_tarjetas(m, hoy, hoy, saldos, ids, movs, extractos)
     fondo = _fondo_actual(m, saldos)
     x = armar(m, hoy, d, saldos.get(m.cuenta, 0.0), ingresos, tarjetas, fondo, lista)
+    x.proximos = _proximos(m, hoy, x.eventos, datos_plan, saldos, ids, movs)
     semana = hoy - timedelta(days=6)
     x.gastos_semana = [
         g for g in movs if g['tipo'] == 'withdrawal' and g['fecha'] >= semana
     ]
     return x
+
+
+def _pagos_de_tarjetas(
+    m: Modelo,
+    ref: date,
+    hoy: date,
+    saldos: dict[str, float],
+    ids: dict[str, str],
+    movs: list[dict],
+    extractos: dict[str, float],
+) -> list[Evento]:
+    """Lo que cobra cada tarjeta en el mes de `ref`. Si el corte aun no llega,
+    lo que se debe hoy: es lo minimo que va a cobrar."""
+    salida = []
+    for t in m.tarjetas:
+        nombre = _cuenta_de(t.patron, list(saldos))
+        if nombre is None:
+            continue
+        pago = t.pago_del_mes(ref)
+        # La Rappicard no tiene corte: pasado su dia, lo que se deba es del
+        # pago siguiente, no uno vencido.
+        if t.saldo_completo and (pago < hoy or (ref > hoy and t.pago >= hoy.day)):
+            continue
+        corte = t.corte_antes_de(pago)
+        debe_hoy = -saldos.get(nombre, 0.0)
+        deuda_al_corte = 0.0
+        if corte and corte >= hoy:
+            deuda_al_corte = debe_hoy - t.diferido_al(corte)
+        elif corte and nombre in ids:
+            with contextlib.suppress(firefly.ApiError, KeyError, TypeError, ValueError):
+                deuda_al_corte = -firefly.saldo_al(
+                    ids[nombre], str(corte)
+                ) - t.diferido_al(corte)
+        desde = (corte + timedelta(days=1)) if corte else pago - timedelta(days=12)
+        abonos = sum(
+            x['monto']
+            for x in movs
+            if x['destino'] == nombre and desde <= x['fecha'] <= hoy
+        )
+        e = pago_de_tarjeta(
+            t, ref, deuda_al_corte, abonos, debe_hoy, extractos.get(t.nombre)
+        )
+        if e:
+            salida.append(e)
+    return salida
+
+
+def _proximos(
+    m: Modelo,
+    hoy: date,
+    eventos: list[Evento],
+    datos_plan: dict[str, Any] | None,
+    saldos: dict[str, float],
+    ids: dict[str, str],
+    movs: list[dict],
+) -> list[Evento]:
+    """Lo que hay que pagar de aqui al 16 del otro mes, en orden. El 26 de
+    diciembre lo que importa es la VISA de enero, y /mes solo mira diciembre."""
+    sig = fechas.fin_de_mes(hoy) + timedelta(days=1)
+    salida = [e for e in eventos if e.tipo != 'ingreso' and not e.hecho]
+    salida += [
+        e
+        for e in _pagos_de_tarjetas(
+            m, sig, hoy, saldos, ids, movs, _extractos(datos_plan, m, sig)
+        )
+        if not e.hecho
+    ]
+    with contextlib.suppress(firefly.ApiError):
+        salida += [
+            Evento(c.vence, c.nombre, -c.monto) for c in _disp.cuentas_del_mes(sig)
+        ]
+    return sorted(salida, key=lambda e: (e.fecha, e.monto))
+
+
+def para_celular(x: Mes) -> dict[str, Any]:
+    """Lo que pinta Plata: los dos bolsillos, cuanto va del mes, lo proximo
+    que se paga y la lista del 16. Los montos en pesos redondos."""
+    d, h = x.disponible, x.hoy
+
+    def bolsillo(nombre: str) -> dict[str, int]:
+        b = d.bolsillos.get(nombre)
+        return {
+            'meta': round(b.limite) if b else 0,
+            'libre': round(d.libre(nombre)),
+        }
+
+    p = next((e for e in x.proximos if -e.monto >= MONTO_VISIBLE), None)
+    return {
+        'vivir': bolsillo(_disp.DIARIO),
+        'grandes': bolsillo(_disp.ANTOJOS),
+        'eliges': _disp.proxima_eleccion(h),
+        'eliges_hoy': _disp.se_elige(h),
+        'va_del_mes': round(h.day / fechas.fin_de_mes(h).day * 100),
+        'proximo': (
+            {'concepto': p.concepto, 'monto': round(-p.monto), 'fecha': p.fecha}
+            if p
+            else None
+        ),
+        'lista': [
+            {'nombre': c.nombre, 'precio': round(c.precio), 'mes': c.mes}
+            for c in sorted(x.compras, key=lambda c: c.mes or '9999')
+            if not c.hecha
+        ][:4],
+    }
 
 
 def _fondo_actual(m: Modelo, saldos: dict[str, float]) -> float:

@@ -220,6 +220,27 @@ class TestPendientesDeJuan:
         assert 'No hay transferencias sin identificar' in tg.enviados[-1][1]
 
 
+class TestLaRacha:
+    def test_dos_grandes_avisan_una_vez(self, mundo, monkeypatch):
+        alm, tg, *_ = mundo
+        h = datetime(2027, 2, 12, 11, 0, tzinfo=fechas.BOGOTA)
+        compras_ = [
+            {
+                'fecha': date(2027, 2, dia),
+                'monto': 200_000.0,
+                'presupuesto': 'Antojos',
+                'tipo': 'withdrawal',
+            }
+            for dia in (8, 11)
+        ]
+        monkeypatch.setattr(mes, '_movimientos', lambda *_a: compras_)
+        monkeypatch.setattr(avisos, '_ultima_revision', {})
+        assert avisos.de_juan(alm.cx, h) == ['racha:2027-02-12']
+        assert 'Van 2 compras grandes' in tg.enviados[-1][1]
+        monkeypatch.setattr(avisos, '_ultima_revision', {})
+        assert avisos.de_juan(alm.cx, h.replace(day=13)) == []
+
+
 class TestAvisos:
     @pytest.fixture
     def mes_falso(self, monkeypatch):
