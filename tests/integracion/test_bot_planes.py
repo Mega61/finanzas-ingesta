@@ -241,6 +241,47 @@ class TestLaRacha:
         assert avisos.de_juan(alm.cx, h.replace(day=13)) == []
 
 
+class TestMercadoDeLaQuincena:
+    def test_avisa_una_vez_por_quincena(self, mundo, monkeypatch):
+        alm, tg, *_ = mundo
+
+        def compra(dia, monto):
+            return {
+                'fecha': date(2027, 2, dia),
+                'monto': float(monto),
+                'categoria': 'Mercado',
+                'presupuesto': 'Esencial',
+                'tipo': 'withdrawal',
+            }
+
+        gastos = [compra(3, 350_000), compra(9, 250_000)]
+        monkeypatch.setattr(mes, '_movimientos', lambda *_a: gastos)
+
+        def revisar(dia):
+            monkeypatch.setattr(avisos, '_ultima_revision', {})
+            h = datetime(2027, 2, dia, 11, 0, tzinfo=fechas.BOGOTA)
+            return [k for k in avisos.de_juan(alm.cx, h) if k.startswith('mercado')]
+
+        assert revisar(9) == [], 'justo en el tope no avisa'
+        gastos.append(compra(11, 40_000))
+        assert revisar(11) == ['mercado:2027-02-01']
+        assert '$640.000 esta quincena' in tg.enviados[-1][1]
+        assert revisar(12) == [], 'una vez por quincena'
+        gastos.append(compra(17, 500_000))
+        assert revisar(17) == [], 'la otra quincena empieza de cero'
+        gastos.append(compra(19, 150_000))
+        assert revisar(19) == ['mercado:2027-02-16']
+
+    def test_en_diciembre_no(self):
+        g = {
+            'fecha': date(2026, 12, 20),
+            'monto': 900_000.0,
+            'categoria': 'Mercado',
+            'tipo': 'withdrawal',
+        }
+        assert mes.mercado_pasado([g], date(2026, 12, 26)) is None
+
+
 class TestAvisos:
     @pytest.fixture
     def mes_falso(self, monkeypatch):

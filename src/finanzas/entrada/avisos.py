@@ -10,7 +10,7 @@ movimiento y otra por cada producto del super. Ahora (ver aplicacion/mes.py):
   domingo     la semana y los dos bolsillos
   y una alerta cuando un presupuesto cruza el 80% o el 100% de lo libre de
   verdad, una vez por presupuesto y por mes. Y otra cuando van dos compras
-  grandes en diez dias.
+  grandes en diez dias, y otra si el mercado pasa de 600 mil en la quincena.
 
 El servicio llama `de_juan` en cada vuelta (cada 15 minutos). Cada aviso
 queda anotado en `avisos_enviados`, asi que un reinicio no lo repite. De noche
@@ -133,7 +133,8 @@ def _alertas(cx, alm: Almacen, u, ahora: datetime) -> list[str]:
         for k in claves:
             alm.marcar_aviso(uid, k)
         mandados.append(claves[-1])
-    return mandados + _racha(alm, u, ahora.date())
+    hoy = ahora.date()
+    return mandados + _racha(alm, u, hoy) + _mercado(alm, u, hoy)
 
 
 def _racha(alm: Almacen, u, hoy) -> list[str]:
@@ -153,6 +154,24 @@ def _racha(alm: Almacen, u, hoy) -> list[str]:
         return []
     clave = f'racha:{hoy}'
     telegram.enviar(u['telegram_chat_id'], _mes.texto_racha(grandes, hoy))
+    alm.marcar_aviso(u['id'], clave)
+    return [clave]
+
+
+def _mercado(alm: Almacen, u, hoy) -> list[str]:
+    """El mercado paso el tope de la quincena. Una vez por quincena."""
+    desde = _sobres.quincena(hoy)[0]
+    clave = f'mercado:{desde}'
+    if alm.aviso_enviado(u['id'], clave):
+        return []
+    try:
+        van = _mes.mercado_pasado(_mes._movimientos(desde, hoy), hoy)
+    except firefly.ApiError as ex:
+        registro.aviso(f'mercado: {ex}')
+        return []
+    if van is None:
+        return []
+    telegram.enviar(u['telegram_chat_id'], _mes.texto_mercado_pasado(van, hoy))
     alm.marcar_aviso(u['id'], clave)
     return [clave]
 
